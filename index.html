@@ -117,6 +117,10 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 .rcs .num{color:var(--red);font-weight:600}
 .rce{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px 40px;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .rce input{min-height:40px}.rce button{min-height:40px;padding:0}.rce .w{grid-column:1/4}
+.rvc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--card)}
+.rvh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.rvh button{min-height:36px;width:36px;padding:0;flex:none}
+.rvi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.rvi label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px}.rvi input{min-height:40px}
+.rvk{margin-top:8px;font-size:14px;line-height:1.7}.rvk input{width:96px;min-height:38px;display:inline-block}
 [hidden]{display:none!important}
 .lk{min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 @media(max-width:820px){.sell{grid-template-columns:1fr}.receipt{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}
@@ -244,6 +248,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    <label class="w2">ชื่อสินค้า<input name="name" required placeholder="เช่น เบียร์ลีโอ กระป๋อง 490ml"></label>
    <label>หมวด<input name="cat" list="catlist" placeholder="เบียร์"></label>
    <label>บาร์โค้ด<span class="srow"><input name="code" inputmode="numeric" placeholder="ไม่ใส่ก็ได้"><button type="button" class="cam" data-scan="form" aria-label="สแกนบาร์โค้ด"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 9v6M10 9v6M13 9v6M16 9v6"/></svg></button></span></label>
+   <div class="pbill" id="pbill" style="grid-column:1/-1;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px"><b style="font-size:14px">คิดต้นทุนจากบิล</b> <span class="hint" style="font-size:13px">ไม่ใส่ก็ได้ · ใส่แล้วระบบเติมต้นทุนให้</span><div class="rvi"><label>ราคาต่อลัง ฿<input name="bpp" type="number" step="0.01" min="0" inputmode="decimal" placeholder="ตามบิล"></label><label>ชิ้นต่อลัง<input name="bper" type="number" min="1" inputmode="numeric" placeholder="เช่น 24"></label><label id="bpkL">มีอยู่กี่ลัง<input name="bpk" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div><div class="rvk" id="bcalc"></div></div>
    <label>ราคาขาย<input name="price" type="number" step="0.01" min="0" required inputmode="decimal"></label>
    <label class="scost">ต้นทุน<input name="cost" type="number" step="0.01" min="0" inputmode="decimal"></label>
    <label class="smin">คงเหลือ<input name="stock" type="number" step="1" inputmode="numeric" value="0"></label>
@@ -380,10 +385,9 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 </div></div>
 <div class="modal" id="rvBox" hidden><div class="rv">
  <h2 style="margin:0 0 4px;font-size:20px">รับของเข้า</h2>
- <p class="hint" style="margin:0 0 10px">ค้นชื่อหรือสแกนบาร์โค้ด ใส่จำนวนกับเงินที่จ่ายรวม ทำได้หลายรายการ แล้วกดบันทึกทีเดียว</p>
+ <p class="hint" style="margin:0 0 10px">ค้นชื่อหรือสแกนบาร์โค้ด แล้วใส่ตามบิล: จำนวนลัง ชิ้นต่อลัง ราคาต่อลัง ระบบคิดทุนต่อชิ้นและแนะนำราคาขายให้ · ทำได้หลายรายการ แล้วกดบันทึกทีเดียว</p>
  <div class="srow"><input id="rvQ" list="rvList" placeholder="พิมพ์ชื่อสินค้า แล้วเลือก หรือกด Enter" autocomplete="off"><button class="cam" data-scan="recv">สแกน</button></div>
  <datalist id="rvList"></datalist>
- <div class="rvl hint" style="font-size:13px;margin-top:8px"><span>สินค้า</span><span>จำนวน</span><span>จ่ายรวม ฿</span><span></span></div>
  <div id="rvLines"></div>
  <p class="hint" id="rvLotNote" style="margin:12px 0 6px">แต่ละรายการจะเป็นล็อตใหม่ ต้นทุนต่อชิ้น = เงินที่จ่าย ÷ จำนวน · ตอนขายจะตัดล็อตเก่าก่อน (เข้าก่อนออกก่อน) · ได้เลขที่ใบรับไว้ตรวจย้อนหลัง</p>
  <label class="chk" id="rvCostWrap" style="margin:12px 0 6px"><input type="checkbox" id="rvCost" checked> ปรับต้นทุนเป็นราคาล่าสุดที่ซื้อมา (ราคาขายไม่เปลี่ยน)</label>
@@ -613,7 +617,7 @@ function calcForm(){const f=$('#pform'),price=+f.price.value||0,cost=+f.cost.val
  const pc=price?(price-cost)/price*100:0,bad=price&&pc<tgtOf(cat)-0.5;
  $('#pcalc').innerHTML=`${price?`กำไร <b class="mg ${bad?'bad':'ok'} num">฿${fm(price-cost)} (${pc.toFixed(1)}%)</b> · `:''}เป้าหมวด “${esc(cat)}” ${tgtOf(cat)}% → ราคาแนะนำ <b class="num">฿${fm(sg)}</b> ${sg!==price?`<button type="button" class="sp num" id="useSg" data-v="${sg}">ใช้ราคานี้</button>`:''}`}
 function fillForm(p){const f=$('#pform');editId=p?p.id:null;for(const k of ['name','cat','code','price','cost','stock','min'])f[k].value=p?(p[k]??''):(k==='stock'?0:k==='min'?5:'');
- f.nostock.checked=isNS(p);if(f.nostock.checked)f.min.value=5;f.cost.readOnly=!!(p&&data.lots&&lotsOf(p.id).length);f.cost.title=f.cost.readOnly?'ต้นทุนมาจากล็อตที่กำลังขาย แก้ด้วยการรับของเข้า':'';syncNS();
+ f.nostock.checked=isNS(p);if(f.nostock.checked)f.min.value=5;f.cost.readOnly=!!(p&&data.lots&&lotsOf(p.id).length);f.cost.title=f.cost.readOnly?'ต้นทุนมาจากล็อตที่กำลังขาย แก้ด้วยการรับของเข้า':'';f.bpp.value='';f.bpk.value='';f.bper.value=p&&PACK[p.id]?PACK[p.id]:'';$('#bpkL').hidden=!!p;$('#bcalc').innerHTML='';syncNS();
  $('#psave').textContent=p?'บันทึกการแก้ไข':'เพิ่มสินค้า';$('#pcancel').hidden=!p}
 
 /* ---------- สรุป ---------- */
@@ -879,15 +883,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-scan]');if
 $('#scanClose').addEventListener('click',closeScan);
 
 /* ---------- รับของเข้า ---------- */
-let rv=[];
-function rvAdd(id){const p=byId(id);if(!p)return;const l=rv.find(x=>x.id===id);if(l)l.qty=(+l.qty||0)+1;else rv.push({id,qty:1,amt:''});$('#rvQ').value='';rvRender()}
+let rv=[];const PACK=LS.get('pos-pack',{}),r2=n=>Math.round((+n||0)*100)/100;
+function rvAdd(id){const p=byId(id);if(!p)return;const l=rv.find(x=>x.id===id);if(l)l.packs=(+l.packs||0)+1;else rv.push({id,packs:1,per:PACK[id]||1,pp:'',sell:p.price||''});$('#rvQ').value='';rvRender()}
+function rvCalc(l){const p=byId(l.id)||{},q=(+l.packs||0)*(+l.per||0),amt=r2((+l.packs||0)*(+l.pp||0)),unit=q>0&&amt>0?amt/q:0,sell=+l.sell||0;
+ return {p,q,amt,unit,sg:unit?suggest(unit,p.cat):0,sell,mg:sell>0&&unit?(sell-unit)/sell*100:null}}
+function rvCalcHtml(l){const c=rvCalc(l);if(!c.q)return '<span class="hint">ใส่จำนวนลังและชิ้นต่อลัง</span>';
+ if(!c.amt)return `รวม <b class="num">${fm(c.q)}</b> ชิ้น <span class="hint">· ใส่ราคาต่อลังตามบิล เพื่อคิดทุนต่อชิ้น</span>`;
+ const old=+c.p.cost||0,df=old?c.unit-old:0;
+ return `รวม <b class="num">${fm(c.q)}</b> ชิ้น · จ่าย <b class="num">฿${fm(c.amt)}</b> · ทุนชิ้นละ <b class="num" style="color:var(--red)">฿${fm(r2(c.unit))}</b>${old?` <small class="hint">(เดิม ฿${fm(old)}${Math.abs(df)>=0.01?(df>0?' ▲ แพงขึ้น ฿':' ▼ ถูกลง ฿')+fm(r2(Math.abs(df))):''})</small>`:''}`}
+function rvSellInfo(l,i){const c=rvCalc(l);if(!c.unit)return '';const bad=c.mg!=null&&c.mg<tgtOf(c.p.cat)-0.5;
+ return `${c.mg==null?'':`<span class="mg ${bad?'bad':'ok'} num">กำไร ฿${fm(r2(c.sell-c.unit))} · ${c.mg.toFixed(0)}%</span>`} ${c.sg&&c.sg!==c.sell?`<button type="button" class="sp num" data-rvsg="${i}" data-v="${c.sg}">ใช้ราคาแนะนำ ฿${fm(c.sg)}</button>`:''}<br><small class="hint">ราคาแนะนำ = ราคาต่ำสุดที่ยังได้กำไรตามเป้าหมวด “${esc(c.p.cat||'อื่นๆ')}” ${tgtOf(c.p.cat)}%${+c.p.price&&c.sell!==+c.p.price?` · ราคาขายเดิม ฿${fm(c.p.price)}`:''}</small>`}
+function rvLineUpd(i){const l=rv[i];$(`[data-rvk="${i}"]`).innerHTML=rvCalcHtml(l);const has=!!rvCalc(l).unit;$(`[data-rvp="${i}"]`).hidden=!has;$(`[data-rvm="${i}"]`).innerHTML=rvSellInfo(l,i);rvTot()}
 function rvRender(){
  $('#rvCostWrap').hidden=!!data.lots;$('#rvLotNote').hidden=!data.lots;
  $('#rvList').innerHTML=prods().filter(p=>!isNS(p)).map(p=>`<option value="${esc(p.name)}">`).join('');
- $('#rvLines').innerHTML=rv.length?rv.map((l,i)=>{const p=byId(l.id)||{};return `<div class="rvl"><span><b>${esc(p.name||'?')}</b><br><small class="hint">เหลือ ${fm(p.stock)} · ทุนเดิม ฿${fm(p.cost)}/ชิ้น</small></span><input type="number" inputmode="numeric" min="1" data-rvq="${i}" value="${esc(l.qty)}" aria-label="จำนวน"><input type="number" inputmode="decimal" min="0" data-rva="${i}" value="${esc(l.amt)}" placeholder="0" aria-label="เงินที่จ่ายรวม"><button data-rvx="${i}" aria-label="ลบรายการ">×</button></div>`}).join(''):'<p class="empty">ยังไม่มีรายการ</p>';
+ $('#rvLines').innerHTML=rv.length?rv.map((l,i)=>{const p=byId(l.id)||{};return `<div class="rvc"><div class="rvh"><span><b>${esc(p.name||'?')}</b><br><small class="hint">เหลือ ${fm(p.stock)} · ทุนเดิม ฿${fm(p.cost)} · ขาย ฿${fm(p.price)}</small></span><button data-rvx="${i}" aria-label="ลบรายการ">×</button></div>
+ <div class="rvi"><label>จำนวนลัง/แพ็ก<input type="number" inputmode="numeric" min="0" data-rvf="packs" data-ri="${i}" value="${esc(l.packs)}"></label><label>ชิ้นต่อลัง<input type="number" inputmode="numeric" min="1" data-rvf="per" data-ri="${i}" value="${esc(l.per)}"></label><label>ราคาต่อลัง ฿<input type="number" inputmode="decimal" min="0" data-rvf="pp" data-ri="${i}" value="${esc(l.pp)}" placeholder="ตามบิล"></label></div>
+ <div class="rvk" data-rvk="${i}">${rvCalcHtml(l)}</div>
+ <div class="rvk" data-rvp="${i}"${rvCalc(l).unit?'':' hidden'}>ราคาขาย ฿ <input type="number" inputmode="decimal" min="0" data-rvf="sell" data-ri="${i}" value="${esc(l.sell)}"> <span data-rvm="${i}">${rvSellInfo(l,i)}</span></div></div>`}).join(''):'<p class="empty">ยังไม่มีรายการ</p>';
  rvTot()}
 let rvPayTouched=false;
-function rvTot(){const t=rv.reduce((a,l)=>a+(+l.amt||0),0);$('#rvTot').textContent='฿'+fm(t);$('#rvSave').disabled=!rv.length;
+function rvTot(){const t=r2(rv.reduce((a,l)=>a+rvCalc(l).amt,0));$('#rvTot').textContent='฿'+fm(t);$('#rvSave').disabled=!rv.length;
  $('#rvPay').hidden=!data.lots;if(!rvPayTouched){$('#rvPD').value=t||'';$('#rvPT').value='';$('#rvPP').value=''}
  const ps=(+$('#rvPD').value||0)+(+$('#rvPT').value||0)+(+$('#rvPP').value||0),df=t-ps;
  $('#rvPMsg').textContent=Math.abs(df)<0.01?((+$('#rvPP').value||0)>0?`เงินส่วนตัว ฿${fm(+$('#rvPP').value)} จะนับเป็นทุนที่คุณควักเพิ่ม`:''):df>0?`ยังขาดอีก ฿${fm(df)}`:`เกินมา ฿${fm(-df)}`;
@@ -900,24 +916,32 @@ $('#rvOpen').addEventListener('click',()=>{rv=[];rvPayTouched=false;rvRender();$
 $('#rvClose').addEventListener('click',()=>{$('#rvBox').hidden=true});
 $('#rvQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rvPick(e.target.value)}});
 $('#rvQ').addEventListener('change',e=>{if(data.products.some(p=>p.name===e.target.value))rvPick(e.target.value)});
-$('#rvLines').addEventListener('input',e=>{const q=e.target.dataset.rvq,a=e.target.dataset.rva;if(q!=null)rv[+q].qty=e.target.value;if(a!=null)rv[+a].amt=e.target.value;rvTot()});
-$('#rvLines').addEventListener('click',e=>{const x=e.target.closest('[data-rvx]');if(x){rv.splice(+x.dataset.rvx,1);rvRender()}});
+$('#rvLines').addEventListener('input',e=>{const t=e.target,i=t.dataset.ri,f=t.dataset.rvf;if(i==null||!f)return;rv[+i][f]=t.value;rvLineUpd(+i)});
+$('#rvLines').addEventListener('click',e=>{const x=e.target.closest('[data-rvx]');if(x){rv.splice(+x.dataset.rvx,1);rvRender();return}
+ const s=e.target.closest('[data-rvsg]');if(s){const i=+s.dataset.rvsg;rv[i].sell=s.dataset.v;const inp=$(`[data-rvf="sell"][data-ri="${i}"]`);if(inp)inp.value=s.dataset.v;rvLineUpd(i)}});
 $('#rvSave').addEventListener('click',async()=>{
- const rows=rv.filter(l=>+l.qty>0);if(!rows.length){toast('ใส่จำนวนอย่างน้อย 1 รายการ');return}
+ const rows=rv.map(l=>({l,c:rvCalc(l)})).filter(x=>x.c.q>0);if(!rows.length){toast('ใส่จำนวนอย่างน้อย 1 รายการ');return}
+ rows.forEach(({l})=>{PACK[l.id]=+l.per||1});LS.set('pos-pack',PACK);
+ const reprice=async()=>{let n=0;for(const {l} of rows){const np=byId(l.id),v=+l.sell;if(np&&v>0&&Math.abs(v-(+np.price||0))>=0.01){await save('saveProduct',{product:{...np,price:v}});n++}}return n};
  const upd=$('#rvCost').checked,from=$('#rvFrom').value;let done=0;
  if(data.lots){
-  if(rows.some(l=>!(+l.amt>0))){toast('ใส่เงินที่จ่ายรวมให้ครบทุกรายการ ระบบใช้คิดต้นทุนของล็อต');return}
-  const pay={drawer:+$('#rvPD').value||0,transfer:+$('#rvPT').value||0,personal:+$('#rvPP').value||0},tt=rows.reduce((a,l)=>a+(+l.amt||0),0);
+  if(rows.some(x=>!(x.c.amt>0))){toast('ใส่ราคาต่อลังให้ครบทุกรายการ ระบบใช้คิดต้นทุนของล็อต');return}
+  const pay={drawer:+$('#rvPD').value||0,transfer:+$('#rvPT').value||0,personal:+$('#rvPP').value||0},tt=r2(rows.reduce((a,x)=>a+x.c.amt,0));
   if(Math.abs(pay.drawer+pay.transfer+pay.personal-tt)>0.01){toast('ยอดที่แยกจ่ายรวมกันไม่เท่ายอดจ่าย');return}
-  try{const r=await save('receiveBatch',{items:rows.map(l=>({id:l.id,qty:+l.qty,amount:+l.amt})),from:pay.drawer?'drawer':pay.transfer?'transfer':'personal',pay});rv=[];$('#rvBox').hidden=true;if(r&&r.id){toast('บันทึกใบรับ '+r.id+' แล้ว');showReceipt(r.id)}}catch(e){}
+  try{const r=await save('receiveBatch',{items:rows.map(({l,c})=>({id:l.id,qty:c.q,amount:c.amt})),from:pay.drawer?'drawer':pay.transfer?'transfer':'personal',pay});rv=[];$('#rvBox').hidden=true;
+   let n=0;try{n=await reprice()}catch(e){toast('รับของเข้าแล้ว แต่ปรับราคาขายไม่สำเร็จ ลองแก้ราคาที่ตารางสินค้า')}
+   if(r&&r.id){toast('บันทึกใบรับ '+r.id+' แล้ว'+(n?` · ปรับราคาขาย ${n} รายการ`:''));showReceipt(r.id)}}catch(e){}
   return}
- try{for(const l of rows){const n=+l.qty,amt=+l.amt||0;
-   await save('receive',{id:l.id,qty:n,amount:amt,from});
-   if(upd&&amt>0){const unit=Math.round(amt/n*100)/100,np=byId(l.id);if(np&&Math.abs(unit-(+np.cost||0))>=0.01)await save('saveProduct',{product:{...np,cost:unit}})}
+ try{for(const {l,c} of rows){await save('receive',{id:l.id,qty:c.q,amount:c.amt,from});
+   if(upd&&c.amt>0){const unit=r2(c.unit),np=byId(l.id);if(np&&Math.abs(unit-(+np.cost||0))>=0.01)await save('saveProduct',{product:{...np,cost:unit}})}
    done++}
-  toast(`รับของเข้า ${done} รายการแล้ว`);rv=[];$('#rvBox').hidden=true}
- catch(e){rv=rows.slice(done);rvRender();toast(`บันทึกได้ ${done} รายการ ที่เหลือยังอยู่ในหน้าต่างนี้ ลองกดบันทึกอีกครั้ง`)}});
-function syncNS(){const ns=$('#pform').nostock.checked;document.querySelectorAll('#pform .smin,#pform .scost').forEach(x=>x.hidden=ns);calcForm()}
+  const n=await reprice().catch(()=>0);toast(`รับของเข้า ${done} รายการแล้ว`+(n?` · ปรับราคาขาย ${n} รายการ`:''));rv=[];$('#rvBox').hidden=true}
+ catch(e){rv=rows.slice(done).map(x=>x.l);rvRender();toast(`บันทึกได้ ${done} รายการ ที่เหลือยังอยู่ในหน้าต่างนี้ ลองกดบันทึกอีกครั้ง`)}});
+function syncNS(){const ns=$('#pform').nostock.checked;document.querySelectorAll('#pform .smin,#pform .scost').forEach(x=>x.hidden=ns);$('#pbill').hidden=ns||$('#pform').cost.readOnly;calcForm()}
+function billCalc(){const f=$('#pform'),pp=+f.bpp.value||0,per=+f.bper.value||0,pk=+f.bpk.value||0;
+ if(!(pp>0&&per>0)){$('#bcalc').innerHTML=pp||per?'<span class="hint">ใส่ทั้งราคาต่อลังและชิ้นต่อลัง</span>':'';calcForm();return}
+ const unit=r2(pp/per);f.cost.value=unit;if(!editId&&pk>0)f.stock.value=r2(pk*per);
+ $('#bcalc').innerHTML=`ทุนชิ้นละ <b class="num" style="color:var(--red)">฿${fm(unit)}</b> <span class="hint">(฿${fm(pp)} ÷ ${fm(per)} ชิ้น)</span>${!editId&&pk>0?` · ตั้งคงเหลือ <b class="num">${fm(r2(pk*per))}</b> ชิ้น`:''}`;calcForm()}
 $('#pform').nostock.addEventListener('change',syncNS);
 $('#scats').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){scat=b.dataset.sc;renderStock()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-recv]')){go('stock');$('#rvOpen').click()}});
@@ -997,9 +1021,10 @@ $('#shopName').addEventListener('change',e=>LS.set('pos-shop',e.target.value.tri
 
 $('#pform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  const ns=f.nostock.checked,product={id:editId,name:f.name.value.trim(),cat:f.cat.value.trim(),code:f.code.value.trim(),price:f.price.value,cost:ns?0:f.cost.value,stock:ns?0:f.stock.value,min:ns?-1:f.min.value};
- try{await save('saveProduct',{product},editId?'บันทึกแล้ว':'เพิ่ม '+product.name+' แล้ว');fillForm(null)}catch(x){}});
+ const per=+f.bper.value||0,wasEdit=editId;
+ try{await save('saveProduct',{product},editId?'บันทึกแล้ว':'เพิ่ม '+product.name+' แล้ว');const id=wasEdit||(data.products.find(p=>p.name===product.name)||{}).id;if(per>0&&id){PACK[id]=per;LS.set('pos-pack',PACK)}fillForm(null)}catch(x){}});
 $('#pcancel').addEventListener('click',()=>{fillForm(null);calcForm()});
-$('#pform').addEventListener('input',e=>{if(['price','cost','cat'].includes(e.target.name))calcForm()});
+$('#pform').addEventListener('input',e=>{if(['bpp','bper','bpk'].includes(e.target.name))billCalc();else if(['price','cost','cat'].includes(e.target.name))calcForm()});
 $('#pform').addEventListener('click',e=>{if(e.target.id==='useSg'){$('#pform').price.value=e.target.dataset.v;calcForm()}});
 $('#mkp').addEventListener('click',e=>{if(e.target.id==='lowMgBtn'){lowMg=!lowMg;renderStock()}});
 $('#tgts').addEventListener('change',e=>{const c=e.target.dataset.tg;if(!c)return;const v=Math.max(0,Math.min(90,+e.target.value||0));tgt[c]=v;LS.set('pos-targets',tgt);e.target.blur();renderStock()});
