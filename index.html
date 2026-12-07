@@ -191,7 +191,19 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  </section>
 
  <section id="v-cash" hidden>
-  <div class="sec"><h2>เงินในร้าน</h2><input type="date" id="cday" style="max-width:200px"></div>
+  <div class="sec"><h2>เงินในร้าน</h2><span class="rowb"><input type="date" id="cday" style="max-width:200px"><input type="month" id="cmon" style="max-width:200px" hidden></span></div>
+  <div class="seg" id="cmode" style="margin:0 0 12px"><button data-cm="day" aria-pressed="true">รายวัน</button><button data-cm="mon" aria-pressed="false">รายเดือน</button></div>
+  <div id="cMonV" hidden>
+   <h3 style="margin:0 0 6px">รับ-จ่ายเงินทั้งเดือน</h3>
+   <div class="kpis" id="cmk"></div>
+   <h3 style="margin:14px 0 6px">แยกรายวัน <small class="hint">(กดวันที่เพื่อดูรายละเอียดวันนั้น)</small></h3>
+   <table class="stack"><thead><tr><th>วันที่</th><th class="r">รับเงินสด</th><th class="r">รับเงินโอน</th><th class="r">ขายเงินเชื่อ</th><th class="r">จ่ายเงินสด</th><th class="r">จ่ายเงินโอน</th><th class="r">ฝากเข้าบัญชี</th><th class="r">เงินสดสุทธิ</th><th class="r">เงินโอนสุทธิ</th></tr></thead><tbody id="cmrows"></tbody></table>
+   <p class="hint">เงินสดสุทธิ = รับเงินสด − จ่ายเงินสด − ฝากเข้าบัญชี · เงินโอนสุทธิ = รับเงินโอน − จ่ายเงินโอน + ฝากเข้าบัญชี · เงินโอนจากแอปเดลิเวอรีหัก GP แล้ว · จ่ายด้วยเงินส่วนตัวไม่นับ</p>
+  </div>
+  <div id="cDayV">
+  <h3 style="margin:0 0 6px">รับ-จ่ายเงินของวันนี้</h3>
+  <div class="kpis" id="cin"></div>
+  <h3 style="margin:14px 0 6px">เงินที่ควรมีตอนนี้</h3>
   <div class="kpis" id="ckpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
   <div class="cols" style="margin-bottom:18px">
    <div class="receipt" style="position:static" id="drawer"></div>
@@ -211,6 +223,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
     <h3 style="margin:0 0 6px">เงินเข้า-ออกลิ้นชักวันนี้</h3>
     <div id="cmoves"></div>
    </div>
+  </div>
   </div>
  </section>
 
@@ -312,7 +325,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    <div class="sec"><h2>สรุปรายเดือน</h2><input type="month" id="mon" style="max-width:200px"></div>
    <div class="kpis" id="mkpis"></div>
    <details class="tgt"><summary>ยอดแยกรายวันในเดือนนี้ <small class="hint">(กดตัวเลขเพื่อดูรายละเอียด)</small></summary>
-   <table class="stack"><thead><tr><th>วันที่</th><th class="r">ยอดขาย</th><th class="r">ต้นทุนสินค้า</th><th class="r">กำไรขั้นต้น</th><th class="r">ค่าใช้จ่ายร้าน</th><th class="r">กำไรสุทธิ</th></tr></thead><tbody id="mrows"></tbody></table>
+   <table class="stack"><thead><tr><th>วันที่</th><th class="r">ยอดขาย</th><th class="r">เงินสด</th><th class="r">เงินโอน</th><th class="r">เชื่อ/แอป</th><th class="r">ต้นทุนสินค้า</th><th class="r">กำไรขั้นต้น</th><th class="r">ค่าใช้จ่ายร้าน</th><th class="r">กำไรสุทธิ</th></tr></thead><tbody id="mrows"></tbody></table>
    </details>
    <div style="margin-top:18px"><b>ยอดขายสะสมปีนี้</b> <span class="num" id="ytdTxt"></span><div class="ytd"><i id="ytdBar"></i></div><p class="hint">เทียบเกณฑ์ต้องจด VAT 1.8 ล้านบาท/ปี</p></div>
    <p class="hint" id="rangeNote"></p>
@@ -691,10 +704,11 @@ function renderReport(){
  $('#bills').innerHTML=ss.length?ss.map(s=>`<tr class="${s.void?'void':''}"><td class="num">${new Date(s.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.items.map(l=>l.name+'×'+l.qty).join(', '))}</td><td>${saleCh(s)!=='store'?esc(saleChN(s)):s.pay==='cash'?'เงินสด':s.pay==='credit'?'เชื่อ: '+esc(s.customer):'โอน'}</td><td class="r num">฿${fm(s.total)}</td><td><span class="rowb"><button data-sl="${esc(s.id)}">ดูบิล</button>${s.void?`<button data-rs2="${esc(s.id)}">กู้บิล</button>`:`<button data-vd="${esc(s.id)}">ยกเลิก</button>`}</span>${s.void?`<small style="color:var(--bad);display:block">ยกเลิกแล้ว${s.voidReason?' · '+esc(s.voidReason):''}</small>`:s.restoreReason?`<small class="hint" style="display:block">กู้คืนแล้ว · ${esc(s.restoreReason)}</small>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่มีบิลในวันนี้</td></tr>';
  // เดือน
  const mon=$('#mon').value||day.slice(0,7),[y,mo]=mon.split('-').map(Number),nd=new Date(y,mo,0).getDate();
- const rows=[];let T={sales:0,cogs:0,gross:0,opex:0,loss:0,bad:0,draw:0,cr:0,net:0,buy:0,gp:0};
+ const rows=[];let T={sales:0,cogs:0,gross:0,opex:0,loss:0,bad:0,draw:0,cr:0,net:0,buy:0,gp:0,cash:0,tr:0,appSales:0};
  for(let i=1;i<=nd;i++){const k=mon+'-'+String(i).padStart(2,'0'),x=RS(k);if(!x.n&&!x.allEx&&!x.loss&&!x.bad)continue;rows.push([k,x]);for(const f in T)T[f]+=x[f]}
  const pend=Math.min(T.cr,balances().reduce((a,c)=>a+Math.max(0,c.bal),0));
  $('#mkpis').innerHTML=`<div class="kpi main"><span>ยอดขายทั้งเดือน</span><b class="num">฿${fm(T.sales)}</b></div><div class="kpi"><span>กำไรขั้นต้น</span><b class="num">฿${fm(T.gross)}</b><span>ต้นทุนสินค้า ฿${fm(T.cogs)}${T.sales?' · กำไร '+(T.gross/T.sales*100).toFixed(1)+'%':''}</span></div><div class="kpi"><span>ค่าใช้จ่ายร้าน</span><b class="num" style="color:var(--bad)">฿${fm(T.opex)}</b><span>ซื้อของเข้าร้าน ฿${fm(T.buy)}${T.loss?` · ของเสีย ฿${fm(T.loss)}`:''}${T.bad?` · หนี้สูญ ฿${fm(T.bad)}`:''}${T.gp?` · GP แอป ฿${fm(T.gp)}`:''}</span></div><div class="kpi"><span>กำไรสุทธิ</span><b class="num" style="color:${T.net<0?'var(--bad)':'var(--ok)'}">฿${fm(T.net)}</b>${pend>0||T.draw?`<span>${[pend>0?`ในนี้เป็นเงินเชื่อค้างรับ ฿${fm(pend)}`:'',T.draw?`ถอนเงินเจ้าของ ฿${fm(T.draw)}`:''].filter(Boolean).join(' · ')}</span>`:''}</div>`;
+ $('#mkpis').insertAdjacentHTML('beforeend',`<div class="kpi"><span>รับเงินผ่าน (ทั้งเดือน)</span><b class="num" style="font-size:18px;line-height:1.6">สด ฿${fm(T.cash)}<br>โอน ฿${fm(T.tr)}<br>เชื่อ ฿${fm(T.cr)}${T.appSales?`<br>แอป ฿${fm(T.appSales)}`:''}</b></div>`);
  {const inMon=t=>dkey(t).slice(0,7)===mon;
  const ex=(data.expenses||[]).filter(e=>!e.void&&inMon(e.t)&&e.kind!=='stock'&&!/^น้ำแข็ง|^เงินลงทุน|^ถอนเงิน|^ฝากเงิน/.test(e.cat||'')),byCat=new Map();ex.forEach(e=>byCat.set(e.cat||'อื่นๆ',(byCat.get(e.cat||'อื่นๆ')||0)+(+e.amt||0)));
  const byWhy=new Map();(data.adjusts||[]).filter(a=>inMon(a.t)&&!isOpen(a)).forEach(a=>byWhy.set(a.why,(byWhy.get(a.why)||0)+(+a.loss||0)));
@@ -703,7 +717,7 @@ function renderReport(){
  const bd=(data.ledger||[]).filter(x=>x.type==='ตัดหนี้สูญ'&&inMon(x.t));
  $('#mbad').innerHTML=`<h3 style="margin:0 0 6px">หนี้สูญเดือนนี้</h3>`+(bd.length?bd.map(x=>`<div class="er"><span><b>${esc(x.name)}</b> <small class="hint">${new Date(x.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span><span class="num" style="color:var(--bad)">฿${fm(-x.amt)}</span><span></span></div>`).join(''):'<p class="empty" style="padding:8px 0">ไม่มีหนี้สูญ</p>');
  $('#mon2').value=mon}
- $('#mrows').innerHTML=rows.length?rows.map(([k,x])=>`<tr><td><button class="lk" data-dd="sales" data-k="${k}">${new Date(k+'T12:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</button></td><td class="r"><button class="lk num" data-dd="sales" data-k="${k}">฿${fm(x.sales)}</button></td><td class="r"><button class="lk num" data-dd="cogs" data-k="${k}">฿${fm(x.cogs)}</button></td><td class="r num">฿${fm(x.gross)}</td><td class="r"><button class="lk num" data-dd="opex" data-k="${k}">฿${fm(x.opex)}</button></td><td class="r"><button class="lk num" data-dd="net" data-k="${k}" style="color:${x.net<0?'var(--bad)':''}">฿${fm(x.net)}</button></td></tr>`).join('')+`<tr style="font-weight:700;background:var(--card)"><td>รวมทั้งเดือน</td><td class="r num">฿${fm(T.sales)}</td><td class="r num">฿${fm(T.cogs)}</td><td class="r num">฿${fm(T.gross)}</td><td class="r num">฿${fm(T.opex)}</td><td class="r num" style="color:${T.net<0?'var(--bad)':''}">฿${fm(T.net)}</td></tr>`:'<tr><td colspan="6" class="empty">ไม่มีข้อมูลเดือนนี้</td></tr>';
+ $('#mrows').innerHTML=rows.length?rows.map(([k,x])=>`<tr><td><button class="lk" data-dd="sales" data-k="${k}">${new Date(k+'T12:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</button></td><td class="r"><button class="lk num" data-dd="sales" data-k="${k}">฿${fm(x.sales)}</button></td><td class="r num">฿${fm(x.cash)}</td><td class="r num">฿${fm(x.tr)}</td><td class="r num">฿${fm(x.cr+x.appSales)}</td><td class="r"><button class="lk num" data-dd="cogs" data-k="${k}">฿${fm(x.cogs)}</button></td><td class="r num">฿${fm(x.gross)}</td><td class="r"><button class="lk num" data-dd="opex" data-k="${k}">฿${fm(x.opex)}</button></td><td class="r"><button class="lk num" data-dd="net" data-k="${k}" style="color:${x.net<0?'var(--bad)':''}">฿${fm(x.net)}</button></td></tr>`).join('')+`<tr style="font-weight:700;background:var(--card)"><td>รวมทั้งเดือน</td><td class="r num">฿${fm(T.sales)}</td><td class="r num">฿${fm(T.cash)}</td><td class="r num">฿${fm(T.tr)}</td><td class="r num">฿${fm(T.cr+T.appSales)}</td><td class="r num">฿${fm(T.cogs)}</td><td class="r num">฿${fm(T.gross)}</td><td class="r num">฿${fm(T.opex)}</td><td class="r num" style="color:${T.net<0?'var(--bad)':''}">฿${fm(T.net)}</td></tr>`:'<tr><td colspan="9" class="empty">ไม่มีข้อมูลเดือนนี้</td></tr>';
  $('#ytdTxt').textContent='฿'+fm(data.ytd||0)+' / ฿1,800,000';$('#ytdBar').style.width=Math.min(100,(data.ytd||0)/18000)+'%';
  $('#rangeNote').textContent=`หน้านี้แสดงข้อมูลย้อนหลัง ${data.days||70} วัน ข้อมูลทั้งหมดดูได้ใน Google Sheets (ชีต “สรุปรายเดือน”, “บิลขาย”, “รายจ่าย”)`;
  renderInv();renderDeptRep();
@@ -845,7 +859,23 @@ function renderBank(drawerExpect){
  $('#ckpis').innerHTML=`<div class="kpi"><span>เงินในลิ้นชัก (ควรมี)</span><b class="num">฿${fm(dr)}</b><span>${hasF?'':'ยังไม่ใส่เงินทอนตั้งต้นของวันนี้'}</span></div><div class="kpi"><span>เงินในบัญชีร้าน</span><b class="num">${bal==null?'–':'฿'+fm(bal)}</b><span>${bal==null?'ยังไม่ตั้งยอดตั้งต้น':'คำนวณจากระบบ'}</span></div><div class="kpi main"><span>รวมเงินของร้าน</span><b class="num">฿${fm(dr+(bal||0))}</b><span>ลิ้นชัก + บัญชี</span></div>`;
  $('#bank').dataset.bal=bal==null?'':bal;
 }
+let cmode='day';
+function moneyDay(k){const d=dayStats(k),ex=(data.expenses||[]).filter(e=>!e.void&&dkey(e.t)===k),app=d.appSales-d.gp,dep=d.moveDrawer||0;
+ const outBank=ex.filter(e=>e.from==='transfer'&&!isMove(e)).reduce((a,e)=>a+(+e.amt||0),0);
+ return {cashSale:d.cash,debtCash:d.debtCash,trSale:d.tr,app,debtTr:d.debtTr,cr:d.cr,cashIn:d.cash+d.debtCash,trIn:d.tr+app+d.debtTr,outCash:d.drawerOut-dep,outBank,dep}}
+const moneyKpis=(m,lab)=>`<div class="kpi"><span>💵 รับเงินสด${lab}</span><b class="num">฿${fm(m.cashIn)}</b><span>ขาย ฿${fm(m.cashSale)}${m.debtCash?` · ชำระหนี้ ฿${fm(m.debtCash)}`:''}</span></div><div class="kpi"><span>📲 รับเงินโอน${lab}</span><b class="num">฿${fm(m.trIn)}</b><span>ขาย ฿${fm(m.trSale)}${m.app?` · แอป ฿${fm(m.app)}`:''}${m.debtTr?` · ชำระหนี้ ฿${fm(m.debtTr)}`:''}</span></div><div class="kpi"><span>📝 ขายเงินเชื่อ${lab}</span><b class="num">฿${fm(m.cr)}</b><span>ยังไม่ได้รับเงิน</span></div><div class="kpi"><span>จ่ายออก${lab}</span><b class="num" style="color:var(--bad)">฿${fm(m.outCash+m.outBank)}</b><span>เงินสด ฿${fm(m.outCash)} · โอน ฿${fm(m.outBank)}${m.dep?` · ฝากเข้าบัญชี ฿${fm(m.dep)}`:''}</span></div>`;
+function renderCashMon(){const mon=$('#cmon').value||dkey(Date.now()).slice(0,7);$('#cmon').value=mon;const [y,mo]=mon.split('-').map(Number),nd=new Date(y,mo,0).getDate();
+ const T={cashSale:0,debtCash:0,trSale:0,app:0,debtTr:0,cr:0,cashIn:0,trIn:0,outCash:0,outBank:0,dep:0},rows=[];
+ for(let i=1;i<=nd;i++){const k=mon+'-'+String(i).padStart(2,'0'),m=moneyDay(k);if(!(m.cashIn||m.trIn||m.cr||m.outCash||m.outBank||m.dep))continue;rows.push([k,m]);for(const f in T)T[f]+=m[f]}
+ const nc=T.cashIn-T.outCash-T.dep,nb=T.trIn-T.outBank+T.dep,sg=v=>`<b class="num" style="color:${v<0?'var(--bad)':'var(--ok)'}">${v<0?'−':'+'}฿${fm(Math.abs(v))}</b>`;
+ $('#cmk').innerHTML=moneyKpis(T,'')+`<div class="kpi"><span>เงินสดสุทธิทั้งเดือน</span>${sg(nc)}<span>รับสด − จ่ายสด − ฝากเข้าบัญชี</span></div><div class="kpi"><span>เงินโอนสุทธิทั้งเดือน</span>${sg(nb)}<span>รับโอน − จ่ายโอน + ฝากเข้าบัญชี</span></div>`;
+ const c=v=>`<td class="r num">${v?'฿'+fm(v):'–'}</td>`,cs=v=>`<td class="r num" style="color:${v<0?'var(--bad)':''}">${v<0?'−':''}฿${fm(Math.abs(v))}</td>`;
+ $('#cmrows').innerHTML=rows.length?rows.map(([k,m])=>`<tr><td><button class="lk" data-cd="${k}">${new Date(k+'T12:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</button></td>${c(m.cashIn)}${c(m.trIn)}${c(m.cr)}${c(m.outCash)}${c(m.outBank)}${c(m.dep)}${cs(m.cashIn-m.outCash-m.dep)}${cs(m.trIn-m.outBank+m.dep)}</tr>`).join('')+`<tr style="font-weight:700;background:var(--card)"><td>รวมทั้งเดือน</td>${c(T.cashIn)}${c(T.trIn)}${c(T.cr)}${c(T.outCash)}${c(T.outBank)}${c(T.dep)}${cs(nc)}${cs(nb)}</tr>`:'<tr><td colspan="9" class="empty">ไม่มีข้อมูลเดือนนี้</td></tr>';
+}
+function setCMode(m){cmode=m;document.querySelectorAll('#cmode [data-cm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));$('#cDayV').hidden=m!=='day';$('#cMonV').hidden=m!=='mon';$('#cday').hidden=m!=='day';$('#cmon').hidden=m!=='mon';renderCash()}
 function renderCash(){
+ if(cmode==='mon'){renderCashMon();return}
+ $('#cin').innerHTML=moneyKpis(moneyDay($('#cday').value||dkey(Date.now())),'');
  const day=$('#cday').value||dkey(Date.now()),d=dayStats(day);
  const fl=LS.get('pos-float-'+day,'');
  const expect=(+fl||0)+d.cash+d.debtCash-d.drawerOut;
@@ -1106,6 +1136,9 @@ $('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');i
  document.querySelectorAll('#v-report [data-rp]').forEach(x=>x.hidden=x.dataset.rp!==k);window.scrollTo(0,0)});
 $('#eday').value=dkey(Date.now());$('#eday').addEventListener('change',renderExp);
 $('#cday').value=dkey(Date.now());$('#cday').addEventListener('change',renderCash);
+$('#cmon').addEventListener('change',renderCash);
+$('#cmode').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)setCMode(b.dataset.cm)});
+$('#cmrows').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b){$('#cday').value=b.dataset.cd;setCMode('day');window.scrollTo(0,0)}});
 $('#bank').addEventListener('input',e=>{if(e.target.id!=='bankReal')return;const v=e.target.value,b=$('#bank').dataset.bal;if(v===''||b===''){$('#bankDiff').textContent='';return}
  const df=+v-(+b);$('#bankDiff').textContent=Math.abs(df)<0.01?'✓ ตรงกับระบบ':df>0?`ในแอปมากกว่าระบบ ฿${fm(df)}`:`ในแอปน้อยกว่าระบบ ฿${fm(-df)}`;$('#bankDiff').style.color=Math.abs(df)<0.01?'var(--ok)':'var(--bad)'});
 $('#bank').addEventListener('click',e=>{if(e.target.id!=='bankSet')return;const v=$('#bankReal').value;if(v===''){$('#bankReal').focus();toast('ใส่ยอดเงินที่เห็นในแอปธนาคารก่อน');return}
