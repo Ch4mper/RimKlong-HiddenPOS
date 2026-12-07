@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#006AA7">
-<title>ระบบขายหน้าร้าน (ทดลอง)</title>
+<title>พิกัดลับริมคลอง · ระบบขาย</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1076,8 +1076,8 @@ $('#recv').addEventListener('input',()=>{pending=null;renderSell()});
 $('#checkout').addEventListener('click',checkout);
 $('#barGo').addEventListener('click',()=>$('#cart').scrollIntoView({behavior:'smooth'}));
 $('#modal').addEventListener('click',e=>{if(e.target.id==='slipOk'||e.target.id==='modal')$('#modal').hidden=true});
-{const sv=LS.get('pos-shop','');$('#shopName').value=sv&&sv!=='ร้านน้ำ แชมป์'&&sv!=='ร้านของฉัน'?sv:'พิกัดลับริมคลอง';$('#shopName').readOnly=true;$('#shopName').tabIndex=-1;$('#shopIn').value=$('#shopName').value}
-$('#shopForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#shopIn').value.trim()||'พิกัดลับริมคลอง';$('#shopName').value=v;$('#shopIn').value=v;LS.set('pos-shop',v);$('#shopMsg').textContent='บันทึกชื่อร้านแล้ว ✓'});
+{const sv=LS.get('pos-shop','');$('#shopName').value=sv&&sv!=='ร้านน้ำ แชมป์'&&sv!=='ร้านของฉัน'?sv:'พิกัดลับริมคลอง';$('#shopName').readOnly=true;document.title=$('#shopName').value+' · ระบบขาย';$('#shopName').tabIndex=-1;$('#shopIn').value=$('#shopName').value}
+$('#shopForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#shopIn').value.trim()||'พิกัดลับริมคลอง';$('#shopName').value=v;$('#shopIn').value=v;LS.set('pos-shop',v);document.title=v+' · ระบบขาย';$('#shopMsg').textContent='บันทึกชื่อร้านแล้ว ✓'});
 $('#shopName').addEventListener('change',e=>LS.set('pos-shop',e.target.value.trim()||'ร้านของฉัน'));
 
 $('#pform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
