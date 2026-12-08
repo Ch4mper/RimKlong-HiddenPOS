@@ -129,6 +129,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 .lt{font-size:12px;border-radius:99px;padding:1px 8px;margin-left:6px;color:#fff;background:#D97706;font-weight:600;white-space:nowrap}.lv.out .lt{background:var(--bad)}
 .p,.pg{border-left:5px solid var(--cc,var(--line))}.p{position:relative}.p b .em,.pg>b .em{margin-right:4px}
 #cats .cc{border:2px solid var(--cc)}#cats .cc[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:#fff}#cats .ce{margin-right:4px}
+#plist .psep{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:0 2px 4px;border-bottom:2px solid var(--cc);font-weight:700;font-size:14px;color:var(--cc)}#plist .psep:first-child{margin-top:0}#plist .psep span{color:var(--ink,inherit)}#plist .psep small{margin-left:auto;font-weight:600;font-size:11.5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--cc) 16%,transparent)}
 @media(max-width:520px){#plist.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#plist .p{padding:7px 6px 7px 8px;min-height:76px;border-radius:10px}#plist .p b{font-size:13.5px;line-height:1.25;word-break:break-word}#plist .p small{font-size:11px;line-height:1.3}#plist .p .num{font-size:16px}
  #plist .pg{padding:7px 6px 7px 8px;gap:5px;min-height:76px}#plist .pg>b{font-size:13.5px;padding-right:26px}#plist .pg .rc{min-height:26px;width:26px;top:3px;right:3px;font-size:13px}#plist .pg .vb{flex-direction:column;gap:4px}#plist .pg .vb button{min-height:34px;flex-direction:row;gap:4px;font-size:12px}#plist .pg .vb .num{font-size:14px}}
 [hidden]{display:none!important}
@@ -571,7 +572,8 @@ function renderSell(){
  $('#cats').innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat&&!q}"${c==='ทั้งหมด'?'':` style="--cc:${catColor(c)}" class="cc"`}>${c==='ทั้งหมด'?'':`<span class="ce">${catEmo(c)}</span>`}${esc(c)}</button>`).join('');
  const qq=q.replace(/\s+/g,''),match=p=>p.name.toLowerCase().replace(/\s+/g,'').includes(qq)||String(p.code||'')===q||(p.cat||'').toLowerCase().includes(q);
  const list=q?ps.filter(match):ps.filter(p=>cat==='ทั้งหมด'||(p.cat||'อื่นๆ')===cat);
- $('#plist').innerHTML=list.length?groupMenu(list).map(g=>g.prod?pCard(g.prod):gCard(g)).join(''):(q?`<p class="empty" style="grid-column:1/-1">ไม่พบ “${esc(q)}”</p>`:'');
+ const cards=l=>groupMenu(l).map(g=>g.prod?pCard(g.prod):gCard(g)).join(''),lc=[...new Set(list.map(p=>p.cat||'อื่นๆ'))];
+ $('#plist').innerHTML=list.length?(lc.length>1?cats.filter(c=>lc.includes(c)).map(c=>{const l=list.filter(p=>(p.cat||'อื่นๆ')===c);return `<div class="psep" style="--cc:${catColor(c)}"><span>${catEmo(c)} ${esc(c)}</span><small class="num">${l.length}</small></div>`+cards(l)}).join(''):cards(list)):(q?`<p class="empty" style="grid-column:1/-1">ไม่พบ “${esc(q)}”</p>`:'');
  $('#noProd').hidden=ps.length>0;
  const n=cart.reduce((s,l)=>s+l.qty,0),tot=cartTotal();
  $('#lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="ln"><span>${esc(l.name)}<br><small class="hint num">฿${fm(l.price)} × ${l.qty}</small></span><span class="num" style="text-align:right">฿${fm(l.price*l.qty)}</span><span class="q"><button data-dec="${i}" aria-label="ลด">−</button><b class="num">${l.qty}</b><button data-inc="${i}" aria-label="เพิ่ม">+</button></span><span></span></div>`).join(''):'<div class="empty">แตะสินค้า หรือกดสแกน เพื่อเพิ่มลงบิล</div>';
