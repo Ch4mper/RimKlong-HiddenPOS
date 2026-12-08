@@ -485,6 +485,7 @@ const fm=n=>(+n||0).toLocaleString('th-TH',{maximumFractionDigits:2});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let OUTBOX=LS.get('pos-outbox',[]),flushing=false;
 let cfg=LS.get('pos-cfg',{}),pp=LS.get('pos-pp',{}),data=LS.get('pos-cache',{products:[],sales:[],ledger:[],expenses:[],ytd:0,days:70}),cart=[],pay='cash',cat='ทั้งหมด',editId=null,tab='home',pending=null,saving=0;
 
 /* ---------- เชื่อมต่อ Google Sheets ---------- */
@@ -500,20 +501,38 @@ async function api(action,body,useCfg){
  if(!j.ok)throw new Error(j.error||'เกิดข้อผิดพลาด');
  data={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days};if(c.url)LS.set('pos-cache',data);
  $('#demoBar').hidden=!!c.url;$('#demoReset').hidden=!!c.url||stab!=='data';
- $('#sync').textContent=c.url?'● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'● โหมดทดลอง';
+ applyOutbox();
+ $('#sync').textContent=c.url?'● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'● โหมดทดลอง';obStatus();
  return j.result;
 }
-async function save(action,body,okMsg){
+async function save(action,body,okMsg,opt){
  saving++;$('#busy').hidden=false;$('#sync').textContent='กำลังบันทึก…';
  try{const r=await api(action,body);if(okMsg)toast(okMsg);return r}
- catch(e){e.shown=true;$('#sync').textContent=e.net?'⚠ เชื่อมต่อไม่ได้':'⚠ บันทึกไม่สำเร็จ';showErr('บันทึกไม่สำเร็จ',e.message,action);throw e}
+ catch(e){e.shown=true;$('#sync').textContent=e.net?'⚠ เชื่อมต่อไม่ได้':'⚠ บันทึกไม่สำเร็จ';if(!(opt&&opt.queueNet&&e.net))showErr('บันทึกไม่สำเร็จ',e.message+(e.net?' · ถ้าเน็ตล่ม การขายยังทำได้ ระบบจะเก็บบิลไว้ในเครื่องแล้วส่งให้ทีหลัง ส่วนรายการอื่นต้องรอเน็ตกลับมาก่อน':''),action);throw e}
  finally{saving--;if(!saving)$('#busy').hidden=true;try{render()}catch(x){showErr('หน้าเว็บแสดงผลผิดพลาด',x.message,'render')}}
 }
 async function refresh(quiet){
- if(saving)return;
+ if(saving||flushing)return;
+ if(OUTBOX.length&&cfg.url){await flushOutbox();if(OUTBOX.length)return}
  if(!quiet)$('#sync').textContent='กำลังโหลด…';
- try{await api();render()}catch(e){$('#sync').textContent='⚠ เชื่อมต่อไม่ได้';if(!quiet)toast(e.message)}
+ try{await api();render()}catch(e){$('#sync').textContent='⚠ เชื่อมต่อไม่ได้';obStatus();if(!quiet)toast(e.message)}
 }
+/* ---------- โหมดออฟไลน์: เก็บบิลไว้ในเครื่องแล้วส่งทีหลัง ---------- */
+function applyOutbox(){if(!OUTBOX.length)return;const P=id=>data.products.find(p=>p.id===id);
+ for(const q of OUTBOX){if(data.sales.some(s=>s.id===q.sale.id))continue;let total=0,cost=0;
+  for(const l of q.sale.items){total+=l.price*l.qty;const p=P(l.pid);if(!p)continue;
+   if(p.parts&&p.parts.length){for(const x of p.parts){const pp=P(x.pid);if(!pp)continue;if(+pp.min>=0)pp.stock-=x.qty*l.qty;cost+=(+pp.min<0?0:(+pp.cost||0))*x.qty*l.qty}}
+   else if(+p.min>=0){p.stock-=l.qty;cost+=(+p.cost||0)*l.qty}}
+  data.sales.push({...q.sale,items:q.sale.items.map(l=>({...l})),t:q.t,total,cost,change:q.sale.pay==='cash'?(+q.sale.recv||total)-total:0,void:false,pending:true});
+  if(q.sale.pay==='credit')data.ledger.push({t:q.t,name:q.sale.customer,type:'ซื้อเชื่อ',amt:total,bill:q.sale.id,note:'',pending:true})}}
+function obStatus(){if(OUTBOX.length)$('#sync').textContent='⏳ รอส่ง '+OUTBOX.length+' บิล (แตะเพื่อส่ง)'}
+async function flushOutbox(manual){if(flushing||!OUTBOX.length||!cfg.url)return;flushing=true;let sent=0,err=null;
+ try{while(OUTBOX.length){try{await api('sale',{sale:OUTBOX[0].sale})}catch(e){err=e;break}OUTBOX.shift();LS.set('pos-outbox',OUTBOX);sent++}}
+ finally{flushing=false}
+ if(err&&!err.net)showErr('ส่งบิลที่ค้างไม่สำเร็จ',err.message+' · บิลยังเก็บอยู่ในเครื่อง ไม่หาย','outbox');
+ if(sent)toast(`ส่งบิลที่ค้าง ${sent} บิลขึ้น Google Sheets แล้ว ✓`+(OUTBOX.length?` · เหลืออีก ${OUTBOX.length}`:''));else if(manual&&err)toast('ยังส่งไม่ได้ เน็ตยังไม่กลับมา บิลยังอยู่ในเครื่อง');
+ if(OUTBOX.length){$('#sync').textContent='⚠ เชื่อมต่อไม่ได้';obStatus()}else if(sent)$('#sync').textContent='● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});try{render()}catch(x){}}
+window.addEventListener('online',()=>flushOutbox());
 const CAT_ORDER=['เบียร์','เหล้า','มิกเซอร์','น้ำแข็ง','ขนม/กับแกล้ม'],co=c=>{const i=CAT_ORDER.indexOf(c||'');return i<0?99:i};
 const prods=()=>[...data.products].sort((a,b)=>co(a.cat)-co(b.cat)||(a.cat||'').localeCompare(b.cat||'','th')||a.name.localeCompare(b.name,'th'));
 const byId=id=>data.products.find(p=>p.id===id);
@@ -615,13 +634,15 @@ async function checkout(){
 async function commitSale(){
  const app=ch!=='store',py=app?'transfer':pay,tot=cartTotal(),recv=py==='cash'?(+$('#recv').value||tot):py==='credit'?0:tot,gpr=app?(+dcfg.ch[ch].gp||0):0;
  pending=pending||{id:'s_'+uid(),items:cart.map(l=>({...l,dept:deptOf(byId(l.pid)),ch,chn:CHS[ch],gp:Math.round(l.price*l.qty*gpr)/100})),pay:py,recv,customer:py==='credit'?$('#cust').value.trim():''}; // ใช้เลขบิลเดิมถ้ากดซ้ำหลังเน็ตหลุด
- try{await save('sale',{sale:pending})}catch(e){return}
- const slip={...pending,t:Date.now(),total:tot,change:pay==='cash'?recv-tot:0};
+ let offline=false;const queue=()=>{if(!OUTBOX.some(q=>q.sale.id===pending.id)){OUTBOX.push({sale:pending,t:Date.now()});LS.set('pos-outbox',OUTBOX)}applyOutbox();obStatus();offline=true};
+ if(cfg.url&&navigator.onLine===false)queue();
+ else try{await save('sale',{sale:pending},null,{queueNet:true})}catch(e){if(e.net&&cfg.url)queue();else return}
+ const slip={...pending,t:Date.now(),total:tot,change:pay==='cash'?recv-tot:0,offline};
  if(pay==='credit')$('#cust').value='';
- cart=[];pending=null;$('#recv').value='';render();showSlip(slip);
+ cart=[];pending=null;$('#recv').value='';render();showSlip(slip);if(offline)obStatus();
 }
 function showSlip(s){
- $('#slip').innerHTML=`<h2><span>${esc($('#shopName').value)}</span><span class="hint">${new Date(s.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</span></h2>${s.void?`<p style="color:var(--bad);margin:6px 0 0"><b>บิลนี้ยกเลิกแล้ว</b>${s.voidReason?' · เหตุผล: '+esc(s.voidReason):''}</p>`:s.restoreReason?`<p class="hint" style="margin:6px 0 0">กู้คืนแล้ว · เหตุผล: ${esc(s.restoreReason)}</p>`:''}
+ $('#slip').innerHTML=`<h2><span>${esc($('#shopName').value)}</span><span class="hint">${new Date(s.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</span></h2>${s.offline||s.pending?`<p style="margin:6px 0 0;padding:6px 10px;border-radius:8px;background:light-dark(#fff3d6,#3a2c10);border:1px solid var(--gold)">📴 <b>เน็ตไม่ดี · เก็บบิลไว้ในเครื่องแล้ว</b><br><small>ขายต่อได้เลย ระบบจะส่งขึ้น Google Sheets ให้เองเมื่อเน็ตกลับมา</small></p>`:''}${s.void?`<p style="color:var(--bad);margin:6px 0 0"><b>บิลนี้ยกเลิกแล้ว</b>${s.voidReason?' · เหตุผล: '+esc(s.voidReason):''}</p>`:s.restoreReason?`<p class="hint" style="margin:6px 0 0">กู้คืนแล้ว · เหตุผล: ${esc(s.restoreReason)}</p>`:''}
  <div class="lines">${s.items.map(l=>`<div class="ln"><span>${esc(l.name)} × ${l.qty}${l.lots&&l.lots.length?`<br><small class="hint">ทุนจาก ${l.lots.map(u=>esc(u.rid)+' ×'+u.qty+' @฿'+fm(u.unit)).join(', ')}</small>`:''}</span><span class="num">฿${fm(l.price*l.qty)}</span></div>`).join('')}</div>
  <div class="total"><span>รวม</span><span class="num">฿${fm(s.total)}</span></div>
  ${s.pay==='cash'?`<div class="change"><span>รับ ฿${fm(s.recv)}</span><b class="num">ทอน ฿${fm(s.change)}</b></div>`:s.pay==='credit'?`<p><b>เงินเชื่อ:</b> ${esc(s.customer)}</p>`:saleCh(s)!=='store'?`<p class="hint">ออเดอร์ ${esc(saleChN(s))} · GP ฿${fm(saleGP(s))} · แอปโอนเข้าบัญชี ฿${fm(s.total-saleGP(s))}</p>`:'<p class="hint">ชำระด้วยการโอน/QR</p>'}
@@ -717,7 +738,7 @@ function renderReport(){
  const top=[...m].sort((a,b)=>b[1].v-a[1].v).slice(0,8),mx=top[0]?.[1].v||1;
  $('#top').innerHTML=top.length?top.map(([n,x])=>`<div class="hb"><span>${esc(n)}</span><i style="width:${Math.max(3,x.v/mx*100)}%"></i><span class="num">${fm(x.q)} ชิ้น · ฿${fm(x.v)}</span></div>`).join(''):'<p class="empty">ยังไม่มียอดขายวันนี้</p>';
  $('#billN').textContent=ss.length;
- $('#bills').innerHTML=ss.length?ss.map(s=>`<tr class="${s.void?'void':''}"><td class="num">${new Date(s.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.items.map(l=>l.name+'×'+l.qty).join(', '))}</td><td>${saleCh(s)!=='store'?esc(saleChN(s)):s.pay==='cash'?'เงินสด':s.pay==='credit'?'เชื่อ: '+esc(s.customer):'โอน'}</td><td class="r num">฿${fm(s.total)}</td><td><span class="rowb"><button data-sl="${esc(s.id)}">ดูบิล</button>${s.void?`<button data-rs2="${esc(s.id)}">กู้บิล</button>`:`<button data-vd="${esc(s.id)}">ยกเลิก</button>`}</span>${s.void?`<small style="color:var(--bad);display:block">ยกเลิกแล้ว${s.voidReason?' · '+esc(s.voidReason):''}</small>`:s.restoreReason?`<small class="hint" style="display:block">กู้คืนแล้ว · ${esc(s.restoreReason)}</small>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่มีบิลในวันนี้</td></tr>';
+ $('#bills').innerHTML=ss.length?ss.map(s=>`<tr class="${s.void?'void':''}"><td class="num">${new Date(s.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.items.map(l=>l.name+'×'+l.qty).join(', '))}</td><td>${saleCh(s)!=='store'?esc(saleChN(s)):s.pay==='cash'?'เงินสด':s.pay==='credit'?'เชื่อ: '+esc(s.customer):'โอน'}${s.pending?'<br><small style="color:#D97706">⏳ รอส่ง</small>':''}</td><td class="r num">฿${fm(s.total)}</td><td><span class="rowb"><button data-sl="${esc(s.id)}">ดูบิล</button>${s.void?`<button data-rs2="${esc(s.id)}">กู้บิล</button>`:`<button data-vd="${esc(s.id)}">ยกเลิก</button>`}</span>${s.void?`<small style="color:var(--bad);display:block">ยกเลิกแล้ว${s.voidReason?' · '+esc(s.voidReason):''}</small>`:s.restoreReason?`<small class="hint" style="display:block">กู้คืนแล้ว · ${esc(s.restoreReason)}</small>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่มีบิลในวันนี้</td></tr>';
  // เดือน
  const mon=$('#mon').value||day.slice(0,7),[y,mo]=mon.split('-').map(Number),nd=new Date(y,mo,0).getDate();
  const rows=[];let T={sales:0,cogs:0,gross:0,opex:0,loss:0,bad:0,draw:0,cr:0,net:0,buy:0,gp:0,cash:0,tr:0,appSales:0};
@@ -1224,6 +1245,7 @@ $('#bills').addEventListener('click',async e=>{
  const sl=e.target.closest('[data-sl]'),vd=e.target.closest('[data-vd]'),rs=e.target.closest('[data-rs2]');
  if(sl)showSlip(data.sales.find(s=>s.id===sl.dataset.sl));
  const bs=id=>{const s=data.sales.find(x=>x.id===id);return s?`฿${fm(s.total)} · ${s.items.map(l=>l.name+'×'+l.qty).join(', ')}`:''};
+ if(vd&&OUTBOX.some(q=>q.sale.id===vd.dataset.vd)){toast('บิลนี้ยังรอส่งขึ้น Google Sheets รอเน็ตกลับมาก่อนค่อยยกเลิก');return}
  if(vd){const r=await askReason('ยกเลิกบิล',bs(vd.dataset.vd),['คิดเงินผิด','กดบิลซ้ำ','ลูกค้าเปลี่ยนใจ','ลูกค้าคืนสินค้า','ทดสอบระบบ'],'ยกเลิกบิลและคืนสต็อก');
   if(r)save('voidSale',{id:vd.dataset.vd,reason:r},'ยกเลิกบิลและคืนสต็อกแล้ว').catch(()=>{})}
  if(rs){const r=await askReason('กู้บิลกลับมา',bs(rs.dataset.rs2)+' · ระบบจะนับยอดขายและตัดสต็อกบิลนี้อีกครั้ง',['ยกเลิกผิดบิล','ลูกค้ารับของไปแล้ว'],'กู้บิล');
@@ -1522,7 +1544,10 @@ setInterval(()=>{if(!document.hidden&&tab!=='setup')refresh(true)},45000);
 $('#capIn').value=LS.get('pos-close',{}).capS||'';
 $('#capForm').addEventListener('submit',e=>{e.preventDefault();const c=LS.get('pos-close',{});c.capS=$('#capIn').value;LS.set('pos-close',c);$('#capMsg').textContent='บันทึกแล้ว ✓ ดูผลได้ที่เมนูปิดงบเดือน'});
 $('#cUrl').value=cfg.url||'';$('#cKey').value=cfg.key||'';
-go('home');refresh();
+applyOutbox();
+$('#sync').addEventListener('click',()=>{if(OUTBOX.length)flushOutbox(true)});$('#sync').style.cursor='pointer';
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(x){}
+go('home');obStatus();refresh();
 }
 </script>
 </body>
