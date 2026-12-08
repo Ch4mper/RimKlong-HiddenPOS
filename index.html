@@ -195,40 +195,34 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  </section>
 
  <section id="v-cash" hidden>
-  <div class="sec"><h2>เงินในร้าน</h2><span class="rowb"><input type="date" id="cday" style="max-width:200px"><input type="month" id="cmon" style="max-width:200px" hidden></span></div>
-  <div class="seg" id="cmode" style="margin:0 0 12px"><button data-cm="day" aria-pressed="true">รายวัน</button><button data-cm="mon" aria-pressed="false">รายเดือน</button></div>
+  <div class="sec"><h2>เงินในร้าน</h2></div>
+  <div class="kpis" id="mNow"></div>
+  <div class="inv" id="chkBox" hidden style="margin:0 0 16px"></div>
+  <div class="cols" style="margin-bottom:18px">
+   <form class="f" id="mvForm" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0">
+    <h3 class="w2" style="margin:0">ย้ายเงิน / แลกเงิน</h3>
+    <div class="seg w2" id="mvDir" style="margin:0"><button type="button" data-mv="dep" aria-pressed="true">💵 → 🏦 เงินสดเข้าบัญชี</button><button type="button" data-mv="wd" aria-pressed="false">🏦 → 💵 เงินในบัญชีมาเป็นเงินสด</button></div>
+    <p class="w2 hint" id="mvHint" style="margin:0"></p>
+    <label>จำนวนเงิน<input name="amt" type="number" inputmode="decimal" min="1" step="0.01" required></label>
+    <label>หมายเหตุ<input name="note" placeholder="เช่น ลูกค้าโอนมาแลกเงินสด" autocomplete="off"></label>
+    <div class="acts"><button class="pri">บันทึก</button></div>
+   </form>
+   <div class="inv" id="mPersonal" style="margin:0"></div>
+  </div>
+  <div class="sec" style="margin-top:6px"><div class="seg" id="cmode" style="margin:0"><button data-cm="day" aria-pressed="true">รายวัน</button><button data-cm="mon" aria-pressed="false">รายเดือน</button></div><span class="rowb"><input type="date" id="cday" style="max-width:200px"><input type="month" id="cmon" style="max-width:200px" hidden></span></div>
+  <div id="cDayV">
+   <div class="kpis" id="cin"></div>
+   <h3 style="margin:14px 0 6px">เงินเข้า-ออกของวันนี้ <small class="hint">(เรียงตามเวลา)</small></h3>
+   <div id="cmoves"></div>
+  </div>
   <div id="cMonV" hidden>
-   <h3 style="margin:0 0 6px">รับ-จ่ายเงินทั้งเดือน</h3>
    <div class="kpis" id="cmk"></div>
    <h3 style="margin:14px 0 6px">แยกรายวัน <small class="hint">(กดวันที่เพื่อดูรายละเอียดวันนั้น)</small></h3>
-   <table class="stack"><thead><tr><th>วันที่</th><th class="r">รับเงินสด</th><th class="r">รับเงินโอน</th><th class="r">ขายเงินเชื่อ</th><th class="r">จ่ายเงินสด</th><th class="r">จ่ายเงินโอน</th><th class="r">ฝากเข้าบัญชี</th><th class="r">เงินสดสุทธิ</th><th class="r">เงินโอนสุทธิ</th></tr></thead><tbody id="cmrows"></tbody></table>
-   <p class="hint">เงินสดสุทธิ = รับเงินสด − จ่ายเงินสด − ฝากเข้าบัญชี · เงินโอนสุทธิ = รับเงินโอน − จ่ายเงินโอน + ฝากเข้าบัญชี · เงินโอนจากแอปเดลิเวอรีหัก GP แล้ว · จ่ายด้วยเงินส่วนตัวไม่นับ</p>
+   <table class="stack"><thead><tr><th>วันที่</th><th class="r">รับเงินสด</th><th class="r">รับเงินโอน</th><th class="r">ขายเงินเชื่อ</th><th class="r">จ่ายเงินสด</th><th class="r">จ่ายเงินโอน</th><th class="r">ย้ายสด→บัญชี</th><th class="r">เงินสดสุทธิ</th><th class="r">เงินโอนสุทธิ</th></tr></thead><tbody id="cmrows"></tbody></table>
+   <p class="hint">เงินสดสุทธิ = รับสด − จ่ายสด − ย้ายเข้าบัญชี (+ ถอนจากบัญชีมาเป็นเงินสด) · เงินโอนจากแอปเดลิเวอรีหัก GP แล้ว · จ่ายด้วยเงินส่วนตัวไม่นับ</p>
   </div>
-  <div id="cDayV">
-  <h3 style="margin:0 0 6px">รับ-จ่ายเงินของวันนี้</h3>
-  <div class="kpis" id="cin"></div>
-  <h3 style="margin:14px 0 6px">เงินที่ควรมีตอนนี้</h3>
-  <div class="kpis" id="ckpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
-  <div class="cols" style="margin-bottom:18px">
-   <div class="receipt" style="position:static" id="drawer"></div>
-   <div class="receipt" style="position:static" id="bank"></div>
-  </div>
-  <div class="cols">
-   <div>
-    <form class="f" id="depForm" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-     <h3 class="w2" style="margin:0">ฝากเงินเข้าบัญชีร้าน</h3>
-     <label>จำนวนเงิน<input name="amt" type="number" inputmode="decimal" min="1" step="0.01" required></label>
-     <label>หมายเหตุ<input name="note" placeholder="ไม่ใส่ก็ได้" autocomplete="off"></label>
-     <p class="w2 hint" style="margin:0">ย้ายเงินสดจากลิ้นชักไปบัญชีร้าน ไม่นับเป็นรายจ่าย กำไรไม่เปลี่ยน · ยอดที่ควรมีในลิ้นชักจะลดลงตาม</p>
-     <div class="acts"><button class="pri">บันทึกการฝาก</button></div>
-    </form>
-   </div>
-   <div>
-    <h3 style="margin:0 0 6px">เงินเข้า-ออกลิ้นชักวันนี้</h3>
-    <div id="cmoves"></div>
-   </div>
-  </div>
-  </div>
+  <h3 style="margin:22px 0 6px">ประวัติการนับเงิน / เช็กยอด</h3>
+  <div id="chkList"></div>
  </section>
 
  <section id="v-exp" hidden>
@@ -504,7 +498,7 @@ async function api(action,body,useCfg){
   }catch(x){const e=new Error('ต่ออินเทอร์เน็ตหรือ Google Sheets ไม่ได้ ('+x.message+')');e.net=true;throw e}
   const txt=await r.text();try{j=JSON.parse(txt)}catch(x){const e=new Error('Google Sheets ตอบกลับมาไม่ใช่ข้อมูลที่ระบบอ่านได้ อาจเป็นเพราะโค้ดใน Apps Script มีข้อผิดพลาด: '+txt.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,200));e.net=true;throw e}}
  if(!j.ok)throw new Error(j.error||'เกิดข้อผิดพลาด');
- data={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],ytd:j.ytd||0,days:j.days};if(c.url)LS.set('pos-cache',data);
+ data={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days};if(c.url)LS.set('pos-cache',data);
  $('#demoBar').hidden=!!c.url;$('#demoReset').hidden=!!c.url||stab!=='data';
  $('#sync').textContent=c.url?'● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'● โหมดทดลอง';
  return j.result;
@@ -524,7 +518,7 @@ const CAT_ORDER=['เบียร์','เหล้า','มิกเซอร�
 const prods=()=>[...data.products].sort((a,b)=>co(a.cat)-co(b.cat)||(a.cat||'').localeCompare(b.cat||'','th')||a.name.localeCompare(b.name,'th'));
 const byId=id=>data.products.find(p=>p.id===id);
 const isNS=p=>!!p&&+p.min<0;
-const isMove=e=>/^ฝากเงินเข้าบัญชี/.test(e.cat||''); // ไม่นับสต็อก (เก็บเป็น min = -1)
+const isMove=e=>/^(ฝากเงินเข้าบัญชี|ถอนเงินเข้าลิ้นชัก)/.test(e.cat||''); // ไม่นับสต็อก (เก็บเป็น min = -1)
 const sales=()=>[...data.sales].sort((a,b)=>b.t-a.t);
 /* ---------- แผนก / ช่องทางขาย ---------- */
 const DEPTS={bottle:'Mart',brew:'Café'},CHS=new Proxy({},{get:(o,k)=>k==='store'?'หน้าร้าน':(dcfg.ch&&dcfg.ch[k]&&dcfg.ch[k].name)||String(k)});
@@ -729,7 +723,7 @@ function renderReport(){
  const rows=[];let T={sales:0,cogs:0,gross:0,opex:0,loss:0,bad:0,draw:0,cr:0,net:0,buy:0,gp:0,cash:0,tr:0,appSales:0};
  for(let i=1;i<=nd;i++){const k=mon+'-'+String(i).padStart(2,'0'),x=RS(k);if(!x.n&&!x.allEx&&!x.loss&&!x.bad)continue;rows.push([k,x]);for(const f in T)T[f]+=x[f]}
  const pend=Math.min(T.cr,balances().reduce((a,c)=>a+Math.max(0,c.bal),0));
- $('#mkpis').innerHTML=`<div class="kpi main"><span>ยอดขายทั้งเดือน</span><b class="num">฿${fm(T.sales)}</b></div><div class="kpi"><span>กำไรขั้นต้น</span><b class="num">฿${fm(T.gross)}</b><span>ต้นทุนสินค้า ฿${fm(T.cogs)}${T.sales?' · กำไร '+(T.gross/T.sales*100).toFixed(1)+'%':''}</span></div><div class="kpi"><span>ค่าใช้จ่ายร้าน</span><b class="num" style="color:var(--bad)">฿${fm(T.opex)}</b><span>ซื้อของเข้าร้าน ฿${fm(T.buy)}${T.loss?` · ของเสีย ฿${fm(T.loss)}`:''}${T.bad?` · หนี้สูญ ฿${fm(T.bad)}`:''}${T.gp?` · GP แอป ฿${fm(T.gp)}`:''}</span></div><div class="kpi"><span>กำไรสุทธิ</span><b class="num" style="color:${T.net<0?'var(--bad)':'var(--ok)'}">฿${fm(T.net)}</b>${pend>0||T.draw?`<span>${[pend>0?`ในนี้เป็นเงินเชื่อค้างรับ ฿${fm(pend)}`:'',T.draw?`ถอนเงินเจ้าของ ฿${fm(T.draw)}`:''].filter(Boolean).join(' · ')}</span>`:''}</div>`;
+ $('#mkpis').innerHTML=`<div class="kpi main"><span>ยอดขายทั้งเดือน</span><b class="num">฿${fm(T.sales)}</b></div><div class="kpi" data-mk="cogs" style="cursor:pointer"><span>กำไรขั้นต้น <u>ดูที่มา ›</u></span><b class="num">฿${fm(T.gross)}</b><span>ต้นทุนสินค้า ฿${fm(T.cogs)}${T.sales?' · กำไร '+(T.gross/T.sales*100).toFixed(1)+'%':''}</span></div><div class="kpi" data-mk="opex" style="cursor:pointer"><span>ค่าใช้จ่ายร้าน <u>ดูที่มา ›</u></span><b class="num" style="color:var(--bad)">฿${fm(T.opex)}</b><span>${[T.loss?`ของเสีย ฿${fm(T.loss)}`:'',T.bad?`หนี้สูญ ฿${fm(T.bad)}`:'',T.gp?`GP แอป ฿${fm(T.gp)}`:''].filter(Boolean).join(' · ')||'ค่าไฟ ถุง แก้ว ฯลฯ'}${''}</span></div><div class="kpi"><span>ซื้อของเข้าร้าน</span><b class="num">฿${fm(T.buy)}</b><span>ไม่หักกำไร · คิดเป็นต้นทุนตอนขายออก</span></div><div class="kpi"><span>กำไรสุทธิ</span><b class="num" style="color:${T.net<0?'var(--bad)':'var(--ok)'}">฿${fm(T.net)}</b>${pend>0||T.draw?`<span>${[pend>0?`ในนี้เป็นเงินเชื่อค้างรับ ฿${fm(pend)}`:'',T.draw?`ถอนเงินเจ้าของ ฿${fm(T.draw)}`:''].filter(Boolean).join(' · ')}</span>`:''}</div>`;
  $('#mkpis').insertAdjacentHTML('beforeend',`<div class="kpi"><span>รับเงินผ่าน (ทั้งเดือน)</span><b class="num" style="font-size:18px;line-height:1.6">สด ฿${fm(T.cash)}<br>โอน ฿${fm(T.tr)}<br>เชื่อ ฿${fm(T.cr)}${T.appSales?`<br>แอป ฿${fm(T.appSales)}`:''}</b></div>`);
  {const inMon=t=>dkey(t).slice(0,7)===mon;
  const ex=(data.expenses||[]).filter(e=>!e.void&&inMon(e.t)&&e.kind!=='stock'&&!/^น้ำแข็ง|^เงินลงทุน|^ถอนเงิน|^ฝากเงิน/.test(e.cat||'')),byCat=new Map();ex.forEach(e=>byCat.set(e.cat||'อื่นๆ',(byCat.get(e.cat||'อื่นๆ')||0)+(+e.amt||0)));
@@ -849,7 +843,7 @@ function renderExp(){
  const q=quickList();
  $('#eq').innerHTML=q.map((x,i)=>`<button type="button" data-eq="${i}">${esc(x.desc)}${x.amt?` <span class="num hint">฿${fm(x.amt)}</span>`:''}</button>`).join('');
  $('#edesc').innerHTML=q.map(x=>`<option value="${esc(x.desc)}">`).join('');
- $('#ekpis').innerHTML=`<div class="kpi main"><span>เงินเข้าวันนี้</span><b class="num">฿${fm(d.moneyIn)}</b><span>ขาย ฿${fm(d.cash+d.tr)}${d.debtCash+d.debtTr?` · รับชำระหนี้ ฿${fm(d.debtCash+d.debtTr)}`:''}</span></div><div class="kpi"><span>จ่ายออกวันนี้</span><b class="num" style="color:var(--red)">฿${fm(d.allEx)}</b></div><div class="kpi"><span>เข้า − ออก</span><b class="num" style="color:${d.moneyIn-d.allEx<0?'var(--bad)':'var(--ok)'}">฿${fm(d.moneyIn-d.allEx)}</b></div><div class="kpi"><span>กำไรสุทธิ (ตามบัญชี)</span><b class="num">฿${fm(d.net)}</b></div>`;
+ $('#ekpis').innerHTML=`<div class="kpi main"><span>เงินเข้าวันนี้</span><b class="num">฿${fm(d.moneyIn)}</b><span>ขาย ฿${fm(d.cash+d.tr)}${d.debtCash+d.debtTr?` · รับชำระหนี้ ฿${fm(d.debtCash+d.debtTr)}`:''}</span></div><div class="kpi"><span>ค่าใช้จ่ายร้าน</span><b class="num" style="color:var(--red)">฿${fm(d.opex+d.direct)}</b><span>หักจากกำไร${d.direct?` · รวมน้ำแข็ง ฿${fm(d.direct)}`:''}</span></div><div class="kpi"><span>ซื้อของเข้าร้าน</span><b class="num">฿${fm(d.buy)}</b><span>ไม่หักกำไร · คิดเป็นต้นทุนตอนขายออก${(()=>{const pv=(data.expenses||[]).filter(e=>!e.void&&e.kind==='stock'&&e.from==='personal'&&dkey(e.t)===day).reduce((a,e)=>a+(+e.amt||0),0);return pv?` · เงินส่วนตัว ฿${fm(pv)}`:''})()}</span></div><div class="kpi"><span>กำไรสุทธิวันนี้</span><b class="num" style="color:${d.net<0?'var(--bad)':'var(--ok)'}">฿${fm(d.net)}</b><span>ขาย − ต้นทุนของที่ขาย − ค่าใช้จ่าย</span></div>`;
  const ex=(data.expenses||[]).filter(e=>dkey(e.t)===day);
  $('#elist').innerHTML=ex.length?ex.map(e=>`<div class="er ${e.void?'void':''}"><span><b>${esc(e.desc)}</b><br><small class="hint">${esc(e.cat)} · ${FROM_TH[e.from]||''}${e.pid&&e.qty?` · +${fm(e.qty)} เข้าสต็อก`:''}${e.note?' · '+esc(e.note):''}</small>${e.void?`<small style="color:var(--bad);display:block">ยกเลิกแล้ว${e.voidReason?' · '+esc(e.voidReason):''}</small>`:e.edits&&e.edits.length?`<small class="hint" style="display:block">แก้ไขแล้ว · ${esc(e.edits[e.edits.length-1].reason)}</small>`:''}</span><span class="num">฿${fm(e.amt)}</span>${e.void?'<span></span>':`<span class="rowb">${canEditExp(e)?`<button data-eed="${esc(e.id)}" style="min-height:36px">แก้ไข</button>`:''}<button data-edl="${esc(e.id)}" style="min-height:36px">ลบ</button></span>`}</div>`).join(''):'<p class="empty">ยังไม่มีรายจ่ายวันนี้</p>';
  renderETab();
@@ -863,63 +857,63 @@ function renderETab(){
  const ls=all.filter(e=>ecat==='ทั้งหมด'||(e.cat||'อื่นๆ')===ecat),tot=ls.reduce((a,e)=>a+(+e.amt||0),0);
  $('#etab').innerHTML=ls.length?ls.map(e=>`<tr><td>${new Date(e.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</td><td>${esc(e.desc)}${e.note?`<br><small class="hint">${esc(e.note)}</small>`:''}</td><td>${esc(e.cat)}</td><td>${FROM_TH[e.from]||''}</td><td class="r num">฿${fm(e.amt)}</td></tr>`).join('')+`<tr style="font-weight:700"><td>รวม</td><td>${ls.length} รายการ</td><td>${esc(ecat)}</td><td></td><td class="r num">฿${fm(tot)}</td></tr>`:'<tr><td colspan="5" class="empty">ไม่มีรายจ่ายในเดือนนี้</td></tr>';
 }
-function bankCalc(){const b=LS.get('pos-bank0',null);if(!b)return null;const after=t=>t>b.t;
- const trS=data.sales.filter(s=>!s.void&&s.pay==='transfer'&&after(s.t)).reduce((a,s)=>a+s.total-saleGP(s),0),apS=0;
- const trD=(data.ledger||[]).filter(x=>x.type==='ชำระหนี้'&&x.note==='โอน/QR'&&after(x.t)).reduce((a,x)=>a-x.amt,0);
- const ex=(data.expenses||[]).filter(e=>!e.void&&after(e.t));
- const dep=ex.filter(e=>isMove(e)&&e.from==='drawer').reduce((a,e)=>a+(+e.amt||0),0);
- const out=ex.filter(e=>e.from==='transfer'&&!isMove(e)).reduce((a,e)=>a+(+e.amt||0),0);
- return {b,trS,apS,trD,dep,out,bal:(+b.amt||0)+trS+apS+trD+dep-out}}
-function renderBank(drawerExpect){
- const c=bankCalc(),old=c&&Date.now()-c.b.t>68*864e5;
- $('#bank').innerHTML=`<h2><span>เงินในบัญชีร้าน</span></h2>`+(c?`<p class="hint" style="margin:4px 0 0">นับต่อจากยอดตั้งต้นเมื่อ ${new Date(c.b.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</p>
-  <div class="lines"><div class="ln"><span>ยอดตั้งต้น</span><span class="num">฿${fm(c.b.amt)}</span></div><div class="ln"><span>+ ขายแบบโอน/QR และแอป (หัก GP)</span><span class="num">฿${fm(c.trS)}</span></div>${c.apS?`<div class="ln"><span>+ เงินโอนจากแอปเดลิเวอรี (หัก GP)</span><span class="num">฿${fm(c.apS)}</span></div>`:''}${c.trD?`<div class="ln"><span>+ รับชำระหนี้ (โอน)</span><span class="num">฿${fm(c.trD)}</span></div>`:''}${c.dep?`<div class="ln"><span>+ ฝากจากลิ้นชัก</span><span class="num">฿${fm(c.dep)}</span></div>`:''}<div class="ln"><span>− จ่ายจากบัญชีร้าน</span><span class="num">฿${fm(c.out)}</span></div></div>
-  <div class="total"><span>ควรมีในบัญชี</span><span class="num" style="font-size:32px">฿${fm(c.bal)}</span></div>${old?'<p class="hint" style="color:var(--bad)">ยอดตั้งต้นเก่าเกิน 70 วัน ข้อมูลช่วงแรกอาจไม่ครบ ควรตั้งยอดใหม่ให้ตรงกับแอปธนาคาร</p>':''}`:'<p class="hint">ยังไม่ได้ตั้งยอดตั้งต้น ใส่ยอดเงินที่เห็นในแอปธนาคารตอนนี้ แล้วระบบจะคำนวณต่อให้เองจากการขายแบบโอน การฝาก และรายจ่ายที่จ่ายจากบัญชี</p>')+`
-  <label class="hint" for="bankReal" style="display:block;margin-top:10px">ยอดจริงในแอปธนาคารตอนนี้</label><div class="srow"><input id="bankReal" type="number" inputmode="decimal" min="0" placeholder="0"><button id="bankSet" type="button">${c?'ตั้งเป็นยอดใหม่':'ตั้งยอดตั้งต้น'}</button></div>
-  <p id="bankDiff" class="num" style="font-weight:600;margin:8px 0 0"></p>`;
- const bal=c?c.bal:null,dr=+drawerExpect||0,hasF=LS.get('pos-float-'+($('#cday').value||dkey(Date.now())),'')!=='';
- $('#ckpis').innerHTML=`<div class="kpi"><span>เงินในลิ้นชัก (ควรมี)</span><b class="num">฿${fm(dr)}</b><span>${hasF?'':'ยังไม่ใส่เงินทอนตั้งต้นของวันนี้'}</span></div><div class="kpi"><span>เงินในบัญชีร้าน</span><b class="num">${bal==null?'–':'฿'+fm(bal)}</b><span>${bal==null?'ยังไม่ตั้งยอดตั้งต้น':'คำนวณจากระบบ'}</span></div><div class="kpi main"><span>รวมเงินของร้าน</span><b class="num">฿${fm(dr+(bal||0))}</b><span>ลิ้นชัก + บัญชี</span></div>`;
- $('#bank').dataset.bal=bal==null?'':bal;
-}
 let cmode='day';
 function moneyDay(k){const d=dayStats(k),ex=(data.expenses||[]).filter(e=>!e.void&&dkey(e.t)===k),app=d.appSales-d.gp,dep=d.moveDrawer||0;
- const outBank=ex.filter(e=>e.from==='transfer'&&!isMove(e)).reduce((a,e)=>a+(+e.amt||0),0);
- return {cashSale:d.cash,debtCash:d.debtCash,trSale:d.tr,app,debtTr:d.debtTr,cr:d.cr,cashIn:d.cash+d.debtCash,trIn:d.tr+app+d.debtTr,outCash:d.drawerOut-dep,outBank,dep}}
-const moneyKpis=(m,lab)=>`<div class="kpi"><span>💵 รับเงินสด${lab}</span><b class="num">฿${fm(m.cashIn)}</b><span>ขาย ฿${fm(m.cashSale)}${m.debtCash?` · ชำระหนี้ ฿${fm(m.debtCash)}`:''}</span></div><div class="kpi"><span>📲 รับเงินโอน${lab}</span><b class="num">฿${fm(m.trIn)}</b><span>ขาย ฿${fm(m.trSale)}${m.app?` · แอป ฿${fm(m.app)}`:''}${m.debtTr?` · ชำระหนี้ ฿${fm(m.debtTr)}`:''}</span></div><div class="kpi"><span>📝 ขายเงินเชื่อ${lab}</span><b class="num">฿${fm(m.cr)}</b><span>ยังไม่ได้รับเงิน</span></div><div class="kpi"><span>จ่ายออก${lab}</span><b class="num" style="color:var(--bad)">฿${fm(m.outCash+m.outBank)}</b><span>เงินสด ฿${fm(m.outCash)} · โอน ฿${fm(m.outBank)}${m.dep?` · ฝากเข้าบัญชี ฿${fm(m.dep)}`:''}</span></div>`;
+ const outBank=ex.filter(e=>e.from==='transfer'&&!isMove(e)).reduce((a,e)=>a+(+e.amt||0),0),wd=ex.filter(e=>e.from==='transfer'&&isMove(e)).reduce((a,e)=>a+(+e.amt||0),0);
+ return {cashSale:d.cash,debtCash:d.debtCash,trSale:d.tr,app,debtTr:d.debtTr,cr:d.cr,cashIn:d.cash+d.debtCash,trIn:d.tr+app+d.debtTr,outCash:d.drawerOut-dep,outBank,dep,wd}}
+const moneyKpis=(m,lab)=>`<div class="kpi"><span>💵 รับเงินสด${lab}</span><b class="num">฿${fm(m.cashIn)}</b><span>ขาย ฿${fm(m.cashSale)}${m.debtCash?` · ชำระหนี้ ฿${fm(m.debtCash)}`:''}</span></div><div class="kpi"><span>📲 รับเงินโอน${lab}</span><b class="num">฿${fm(m.trIn)}</b><span>ขาย ฿${fm(m.trSale)}${m.app?` · แอป ฿${fm(m.app)}`:''}${m.debtTr?` · ชำระหนี้ ฿${fm(m.debtTr)}`:''}</span></div><div class="kpi"><span>📝 ขายเงินเชื่อ${lab}</span><b class="num">฿${fm(m.cr)}</b><span>ยังไม่ได้รับเงิน</span></div><div class="kpi"><span>จ่ายออกจากเงินร้าน${lab}</span><b class="num" style="color:var(--bad)">฿${fm(m.outCash+m.outBank)}</b><span>เงินสด ฿${fm(m.outCash)} · โอน ฿${fm(m.outBank)}${m.dep?` · ย้ายสดเข้าบัญชี ฿${fm(m.dep)}`:''}${m.wd?` · ถอนจากบัญชีมาเป็นสด ฿${fm(m.wd)}`:''}</span></div>`;
+function moneyEvents(from,to){const ev=[],inR=t=>t>from&&t<=to;
+ for(const s of data.sales){if(s.void||!inR(s.t))continue;const lbl='ขาย '+s.items.map(l=>l.name+(l.qty>1?' ×'+l.qty:'')).join(', ');
+  if(saleCh(s)!=='store')ev.push({t:s.t,label:lbl+' ('+saleChN(s)+')',c:0,b:s.total-saleGP(s)});else if(s.pay==='cash')ev.push({t:s.t,label:lbl,c:s.total,b:0});else if(s.pay==='transfer')ev.push({t:s.t,label:lbl+' (โอน)',c:0,b:s.total})}
+ for(const x of data.ledger||[]){if(x.type!=='ชำระหนี้'||!inR(x.t))continue;const v=-x.amt;ev.push(x.note==='โอน/QR'?{t:x.t,label:'รับชำระหนี้ '+x.name+' (โอน)',c:0,b:v}:{t:x.t,label:'รับชำระหนี้ '+x.name,c:v,b:0})}
+ for(const e of data.expenses||[]){if(e.void||!inR(e.t)||e.from==='personal')continue;const a=+e.amt||0;
+  if(e.from==='drawer')ev.push({t:e.t,label:e.desc,c:-a,b:isMove(e)?a:0,mv:isMove(e)});else if(e.from==='transfer')ev.push({t:e.t,label:e.desc,c:isMove(e)?a:0,b:-a,mv:isMove(e)})}
+ return ev.sort((a,b)=>a.t-b.t)}
+function moneyBal(acct){if(data.money&&data.money[acct])return data.money[acct];
+ const cs=(data.checks||[]).filter(c=>c.acct===acct).sort((a,b)=>a.t-b.t),last=cs[cs.length-1],t0=last?last.t:0;let bal=last?+last.actual:0;
+ for(const e of moneyEvents(t0,Infinity))bal+=acct==='cash'?e.c:e.b;return {bal,since:t0}}
+function personalMoney(){if(data.money&&data.money.personal)return data.money.personal;
+ const o={stock:0,invest:0,other:0};for(const e of data.expenses||[]){if(e.void||e.from!=='personal')continue;const a=+e.amt||0;if(e.kind==='stock')o.stock+=a;else if(/^เงินลงทุน/.test(e.cat||''))o.invest+=a;else o.other+=a}o.total=o.stock+o.invest+o.other;return o}
 function renderCashMon(){const mon=$('#cmon').value||dkey(Date.now()).slice(0,7);$('#cmon').value=mon;const [y,mo]=mon.split('-').map(Number),nd=new Date(y,mo,0).getDate();
- const T={cashSale:0,debtCash:0,trSale:0,app:0,debtTr:0,cr:0,cashIn:0,trIn:0,outCash:0,outBank:0,dep:0},rows=[];
- for(let i=1;i<=nd;i++){const k=mon+'-'+String(i).padStart(2,'0'),m=moneyDay(k);if(!(m.cashIn||m.trIn||m.cr||m.outCash||m.outBank||m.dep))continue;rows.push([k,m]);for(const f in T)T[f]+=m[f]}
- const nc=T.cashIn-T.outCash-T.dep,nb=T.trIn-T.outBank+T.dep,sg=v=>`<b class="num" style="color:${v<0?'var(--bad)':'var(--ok)'}">${v<0?'−':'+'}฿${fm(Math.abs(v))}</b>`;
- $('#cmk').innerHTML=moneyKpis(T,'')+`<div class="kpi"><span>เงินสดสุทธิทั้งเดือน</span>${sg(nc)}<span>รับสด − จ่ายสด − ฝากเข้าบัญชี</span></div><div class="kpi"><span>เงินโอนสุทธิทั้งเดือน</span>${sg(nb)}<span>รับโอน − จ่ายโอน + ฝากเข้าบัญชี</span></div>`;
+ const T={cashSale:0,debtCash:0,trSale:0,app:0,debtTr:0,cr:0,cashIn:0,trIn:0,outCash:0,outBank:0,dep:0,wd:0},rows=[];
+ for(let i=1;i<=nd;i++){const k=mon+'-'+String(i).padStart(2,'0'),m=moneyDay(k);if(!(m.cashIn||m.trIn||m.cr||m.outCash||m.outBank||m.dep||m.wd))continue;rows.push([k,m]);for(const f in T)T[f]+=m[f]}
+ const nc=T.cashIn-T.outCash-T.dep+T.wd,nb=T.trIn-T.outBank+T.dep-T.wd,sg=v=>`<b class="num" style="color:${v<0?'var(--bad)':'var(--ok)'}">${v<0?'−':'+'}฿${fm(Math.abs(v))}</b>`;
+ $('#cmk').innerHTML=moneyKpis(T,'')+`<div class="kpi"><span>เงินสดเพิ่ม/ลด ทั้งเดือน</span>${sg(nc)}</div><div class="kpi"><span>เงินในบัญชีเพิ่ม/ลด ทั้งเดือน</span>${sg(nb)}</div>`;
  const c=v=>`<td class="r num">${v?'฿'+fm(v):'–'}</td>`,cs=v=>`<td class="r num" style="color:${v<0?'var(--bad)':''}">${v<0?'−':''}฿${fm(Math.abs(v))}</td>`;
- $('#cmrows').innerHTML=rows.length?rows.map(([k,m])=>`<tr><td><button class="lk" data-cd="${k}">${new Date(k+'T12:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</button></td>${c(m.cashIn)}${c(m.trIn)}${c(m.cr)}${c(m.outCash)}${c(m.outBank)}${c(m.dep)}${cs(m.cashIn-m.outCash-m.dep)}${cs(m.trIn-m.outBank+m.dep)}</tr>`).join('')+`<tr style="font-weight:700;background:var(--card)"><td>รวมทั้งเดือน</td>${c(T.cashIn)}${c(T.trIn)}${c(T.cr)}${c(T.outCash)}${c(T.outBank)}${c(T.dep)}${cs(nc)}${cs(nb)}</tr>`:'<tr><td colspan="9" class="empty">ไม่มีข้อมูลเดือนนี้</td></tr>';
+ $('#cmrows').innerHTML=rows.length?rows.map(([k,m])=>`<tr><td><button class="lk" data-cd="${k}">${new Date(k+'T12:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</button></td>${c(m.cashIn)}${c(m.trIn)}${c(m.cr)}${c(m.outCash)}${c(m.outBank)}${c(m.dep-m.wd)}${cs(m.cashIn-m.outCash-m.dep+m.wd)}${cs(m.trIn-m.outBank+m.dep-m.wd)}</tr>`).join('')+`<tr style="font-weight:700;background:var(--card)"><td>รวมทั้งเดือน</td>${c(T.cashIn)}${c(T.trIn)}${c(T.cr)}${c(T.outCash)}${c(T.outBank)}${c(T.dep-T.wd)}${cs(nc)}${cs(nb)}</tr>`:'<tr><td colspan="9" class="empty">ไม่มีข้อมูลเดือนนี้</td></tr>';
 }
 function setCMode(m){cmode=m;document.querySelectorAll('#cmode [data-cm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));$('#cDayV').hidden=m!=='day';$('#cMonV').hidden=m!=='mon';$('#cday').hidden=m!=='day';$('#cmon').hidden=m!=='mon';renderCash()}
+let mvDir='dep',chkAcct=null;
+const sinceTxt=x=>x.since?'นับต่อจากที่นับ/เช็กล่าสุด '+new Date(x.since).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'นับตั้งแต่เริ่มใช้ระบบ · ยังไม่เคยนับ';
+function renderChk(){const box=$('#chkBox');if(!chkAcct){box.hidden=true;return}const m=moneyBal(chkAcct),isC=chkAcct==='cash';box.hidden=false;
+ box.innerHTML=`<h2 style="margin:0 0 6px;font-size:20px">${isC?'💵 นับเงินสดในลิ้นชัก':'🏦 เช็กยอดกับแอปธนาคาร'}</h2><p class="hint" style="margin:0 0 8px">${isC?'นับเงินสดในลิ้นชักตอนนี้แล้วใส่ตัวเลข':'เปิดแอปธนาคาร ดูยอดเงินในบัญชีร้านตอนนี้แล้วใส่ตัวเลข'} · ระบบจะใช้ยอดนี้เป็นจุดเริ่มนับใหม่</p>
+ <div class="srow"><input id="chkIn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="ยอดจริง"><button class="pri" id="chkSave" type="button" style="flex:none">บันทึกยอดจริง</button><button id="chkX" type="button" style="flex:none">ปิด</button></div>
+ <label class="hint" for="chkNote" style="display:block;margin-top:8px">หมายเหตุ (ไม่ใส่ก็ได้)</label><input id="chkNote" autocomplete="off" placeholder="เช่น นับตอนปิดร้าน">
+ <p class="num" id="chkDiff" style="font-weight:600;margin:10px 0 0">ระบบคิดว่าควรมี ฿${fm(r2(m.bal))}</p>`;$('#chkIn').focus()}
 function renderCash(){
+ const C=moneyBal('cash'),B=moneyBal('bank'),P=personalMoney(),neg=v=>v<0?'color:var(--bad)':'';
+ $('#mNow').innerHTML=`<div class="kpi"><span>💵 เงินสดในลิ้นชัก (ควรมี)</span><b class="num" style="${neg(C.bal)}">฿${fm(r2(C.bal))}</b><span>${sinceTxt(C)}</span><button data-chk="cash" style="margin-top:8px;min-height:38px">นับเงินจริง</button></div><div class="kpi"><span>🏦 เงินในบัญชีร้าน (ควรมี)</span><b class="num" style="${neg(B.bal)}">฿${fm(r2(B.bal))}</b><span>${sinceTxt(B)}</span><button data-chk="bank" style="margin-top:8px;min-height:38px">เช็กกับแอปธนาคาร</button></div><div class="kpi main"><span>รวมเงินของร้าน</span><b class="num">฿${fm(r2(C.bal+B.bal))}</b><span>ลิ้นชัก + บัญชี</span></div>`;
+ $('#mPersonal').innerHTML=`<h3 style="margin:0 0 6px">💼 เงินส่วนตัวที่ลงไปในร้าน</h3><div class="total"><span>รวม</span><span class="num" style="font-size:30px">฿${fm(r2(P.total))}</span></div><div class="lines" style="margin-bottom:0"><div class="ln"><span>ซื้อของเข้าร้าน</span><span class="num">฿${fm(r2(P.stock))}</span></div><div class="ln"><span>อุปกรณ์ / เงินลงทุน</span><span class="num">฿${fm(r2(P.invest))}</span></div><div class="ln"><span>ค่าใช้จ่ายอื่น</span><span class="num">฿${fm(r2(P.other))}</span></div></div><p class="hint" style="margin:6px 0 0">นับจากรายการที่เลือก “จ่ายจาก: เงินส่วนตัว” · ไม่ได้หักจากเงินในลิ้นชักหรือบัญชี</p>`;
+ $('#mvHint').textContent=mvDir==='dep'?'ใช้ตอนเอาเงินสดไปฝากธนาคาร หรือลูกค้าโอนเข้าบัญชีแล้วขอแลกเป็นเงินสด · เงินสดลด เงินในบัญชีเพิ่ม':'ใช้ตอนถอนเงินจากบัญชีร้านมาใส่ลิ้นชัก เช่น เอามาเป็นเงินทอน · เงินในบัญชีลด เงินสดเพิ่ม';
+ document.querySelectorAll('#mvDir [data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===mvDir));
+ const cks=[...(data.checks||[])].sort((a,b)=>b.t-a.t).slice(0,15);
+ $('#chkList').innerHTML=cks.length?cks.map(c=>`<div class="er"><span><b>${c.acct==='cash'?'💵 นับเงินสด':'🏦 เช็กบัญชี'}</b> <small class="hint">${new Date(c.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}${c.note?' · '+esc(c.note):''}</small><br><small class="hint">ระบบ ฿${fm(r2(c.expected))} · จริง ฿${fm(r2(c.actual))}</small></span><span class="num" style="color:${Math.abs(c.diff)<0.01?'var(--ok)':'var(--bad)'}">${Math.abs(c.diff)<0.01?'ตรง ✓':(c.diff>0?'เกิน ฿':'ขาด ฿')+fm(r2(Math.abs(c.diff)))}</span><span></span></div>`).join(''):'<p class="hint">ยังไม่เคยนับเงิน · กด “นับเงินจริง” หรือ “เช็กกับแอปธนาคาร” ด้านบน เมื่ออยากให้ตัวเลขตรงกับของจริง</p>';
+ renderChk();
  if(cmode==='mon'){renderCashMon();return}
- $('#cin').innerHTML=moneyKpis(moneyDay($('#cday').value||dkey(Date.now())),'');
- const day=$('#cday').value||dkey(Date.now()),d=dayStats(day);
- const fl=LS.get('pos-float-'+day,'');
- const expect=(+fl||0)+d.cash+d.debtCash-d.drawerOut;
- $('#drawer').innerHTML=`<h2><span>เงินในลิ้นชัก</span></h2>
-  <label class="hint" for="float">เงินทอนตั้งต้นตอนเปิดร้าน</label><input id="float" type="number" inputmode="decimal" min="0" value="${esc(fl)}" placeholder="0">
-  <div class="lines"><div class="ln"><span>+ ขายเงินสด</span><span class="num">฿${fm(d.cash)}</span></div>${d.debtCash?`<div class="ln"><span>+ รับชำระหนี้ (สด)</span><span class="num">฿${fm(d.debtCash)}</span></div>`:''}<div class="ln"><span>− จ่ายจากลิ้นชัก</span><span class="num">฿${fm(d.drawerOut-(d.moveDrawer||0))}</span></div>${d.moveDrawer?`<div class="ln"><span>− ฝากเข้าบัญชีร้าน</span><span class="num">฿${fm(d.moveDrawer)}</span></div>`:''}</div>
-  <div class="total"><span>ควรมีในลิ้นชัก</span><span class="num" style="font-size:32px">฿${fm(expect)}</span></div>
-  <label class="hint" for="counted" style="display:block;margin-top:10px">นับได้จริง</label><input id="counted" type="number" inputmode="decimal" min="0" placeholder="นับเงินแล้วใส่ตรงนี้">
-  <p id="diff" class="num" style="font-weight:600;margin:8px 0 0"></p>`;
- $('#drawer').dataset.expect=expect;
-
- const ex=(data.expenses||[]).filter(e=>!e.void&&e.from==='drawer'&&dkey(e.t)===day).sort((a,b)=>a.t-b.t);
- const mv=[[ 'ขายเงินสด',d.cash,1],...(d.debtCash?[['รับชำระหนี้ (เงินสด)',d.debtCash,1]]:[]),...ex.map(e=>[e.desc+(isMove(e)?' (ย้ายเข้าบัญชี)':''),e.amt,0])];
-renderBank(expect);
- $('#cmoves').innerHTML=mv.map(([n,v,inn])=>`<div class="er"><span>${esc(n)}</span><span class="num" style="color:${inn?'var(--ok)':'var(--bad)'}">${inn?'+':'−'}฿${fm(v)}</span><span></span></div>`).join('');
+ const day=$('#cday').value||dkey(Date.now()),[y,mo,dd]=day.split('-').map(Number),t0=new Date(y,mo-1,dd).getTime(),t1=t0+864e5-1;
+ $('#cin').innerHTML=moneyKpis(moneyDay(day),'');
+ const ev=moneyEvents(t0-1,t1),tm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+ const amt=(v,ic)=>v?`<span class="num" style="color:${v>0?'var(--ok)':'var(--bad)'};white-space:nowrap">${ic} ${v>0?'+':'−'}฿${fm(r2(Math.abs(v)))}</span>`:'';
+ const rows=[...ev,...(data.checks||[]).filter(c=>c.t>=t0&&c.t<=t1).map(c=>({t:c.t,ck:c}))].sort((a,b)=>a.t-b.t);
+ $('#cmoves').innerHTML=rows.length?rows.map(e=>e.ck?`<div class="er" style="grid-template-columns:44px minmax(0,1fr) auto;background:var(--card);padding:8px 6px;border-radius:8px"><small class="num hint">${tm(e.t)}</small><span><b>${e.ck.acct==='cash'?'💵 นับเงินสด':'🏦 เช็กบัญชี'}</b> ได้ ฿${fm(r2(e.ck.actual))}</span><span class="num" style="color:${Math.abs(e.ck.diff)<0.01?'var(--ok)':'var(--bad)'}">${Math.abs(e.ck.diff)<0.01?'ตรง':(e.ck.diff>0?'เกิน ':'ขาด ')+'฿'+fm(r2(Math.abs(e.ck.diff)))}</span></div>`
+  :`<div class="er" style="grid-template-columns:44px minmax(0,1fr) auto"><small class="num hint">${tm(e.t)}</small><span>${esc(e.label)}${e.mv?' <small class="hint">(ย้ายเงิน)</small>':''}</span><span style="text-align:right;display:flex;flex-direction:column;gap:2px">${amt(e.c,'💵')}${amt(e.b,'🏦')}</span></div>`).join(''):'<p class="empty">ไม่มีเงินเข้า-ออกในวันนี้</p>';
 }
 
 const IC=d=>`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const HI={sell:IC('<path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'),recv:IC('<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'),box:IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h3"/>'),exp:IC('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'),debt:IC('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 8h4M19 6v4"/>'),chart:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),cash:IC('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),wallet:IC('<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/>'),gear:IC('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>')};
 function renderHome(){
  const d=dayStats(dkey(Date.now())),low=data.products.filter(p=>!isNS(p)&&p.stock<=p.min).length,ow=balances().filter(c=>c.bal>0),od=ow.reduce((a,c)=>a+c.bal,0);
- const t=[['sell','ขายหน้าร้าน',`วันนี้ ฿${fm(d.sales)} · ${d.n} บิล`,HI.sell,1],['recv','รับของเข้า','ออกเลขใบรับ เพิ่มล็อต',HI.recv],['stock','สินค้า/สต็อก · ของเหลือ',(()=>{const o=data.products.filter(p=>!isNS(p)&&p.stock<=0).length,l=low-o;return o||l?[o?`หมด ${o}`:'',l?`ใกล้หมด ${l}`:''].filter(Boolean).join(' · ')+' รายการ':'สต็อกปกติ'})(),HI.box,0,low],['cash','เงินในร้าน','เงินในลิ้นชัก · ฝากเข้าบัญชี',HI.cash],['exp','รายจ่าย',`จ่ายวันนี้ ฿${fm(d.allEx)}`,HI.exp],['debt','ลูกหนี้',ow.length?`ค้าง ${ow.length} คน · ฿${fm(od)}`:'ไม่มียอดค้าง',HI.debt,0,ow.length],['report','สรุปยอด',`กำไรสุทธิวันนี้ ฿${fm(d.net)}`,HI.chart],['close','ปิดงบเดือน','กองกำไร · ถอนเงินเจ้าของ',HI.wallet],['setup','ตั้งค่า','ชื่อร้าน · Google Sheets · QR',HI.gear]];
+ const t=[['sell','ขายหน้าร้าน',`วันนี้ ฿${fm(d.sales)} · ${d.n} บิล`,HI.sell,1],['recv','รับของเข้า','ออกเลขใบรับ เพิ่มล็อต',HI.recv],['stock','สินค้า/สต็อก · ของเหลือ',(()=>{const o=data.products.filter(p=>!isNS(p)&&p.stock<=0).length,l=low-o;return o||l?[o?`หมด ${o}`:'',l?`ใกล้หมด ${l}`:''].filter(Boolean).join(' · ')+' รายการ':'สต็อกปกติ'})(),HI.box,0,low],['cash','เงินในร้าน','เงินในลิ้นชัก · ฝากเข้าบัญชี',HI.cash],['exp','รายจ่าย',`ค่าใช้จ่ายวันนี้ ฿${fm(d.opex+d.direct)}`,HI.exp],['debt','ลูกหนี้',ow.length?`ค้าง ${ow.length} คน · ฿${fm(od)}`:'ไม่มียอดค้าง',HI.debt,0,ow.length],['report','สรุปยอด',`กำไรสุทธิวันนี้ ฿${fm(d.net)}`,HI.chart],['close','ปิดงบเดือน','กองกำไร · ถอนเงินเจ้าของ',HI.wallet],['setup','ตั้งค่า','ชื่อร้าน · Google Sheets · QR',HI.gear]];
  $('#homeGrid').innerHTML=t.map(([k,n,s,ic,main,warn])=>`<button class="tile${main?' main':''}" ${k==='recv'?'data-recv':`data-go="${k}"`}>${ic}<b>${n}</b><small${warn?' class="warn"':''}>${s}</small></button>`).join('');
  $('#homeDate').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
@@ -1141,6 +1135,19 @@ $('#stbody').addEventListener('click',e=>{
  if(dl){if(dl.dataset.sure)save('deleteProduct',{id:dl.dataset.dl},'ลบแล้ว').catch(()=>{});
   else{dl.dataset.sure=1;dl.textContent='ยืนยันลบ?';dl.style.color='var(--bad)';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.textContent='ลบ';dl.style.color=''}},3000)}}});
 $('#day').value=dkey(Date.now());$('#day').addEventListener('change',renderReport);$('#mon').addEventListener('change',renderReport);
+function monthBreak(kind){
+ const mon=$('#mon').value||dkey(Date.now()).slice(0,7),inM=t=>dkey(t).slice(0,7)===mon,ml=new Date(mon+'-15').toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+ const ex=(data.expenses||[]).filter(e=>!e.void&&inM(e.t)),isI=e=>/^เงินลงทุน/.test(e.cat||''),isD=e=>/^ถอนเงินเจ้าของ/.test(e.cat||''),isIce=e=>e.kind!=='stock'&&/^น้ำแข็ง/.test(e.cat||'');
+ const dl=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'}),note=rdp?'แสดงรวมทุกแผนก':'';
+ if(kind==='opex'){const ls=ex.filter(e=>e.kind!=='stock'&&!isI(e)&&!isD(e)&&!isIce(e)&&!isMove(e)).sort((a,b)=>a.t-b.t);
+  showDD('ค่าใช้จ่ายร้าน · '+ml,'รายการที่หักจากกำไร (ไม่รวมการซื้อของเข้าสต็อก)',ls.map(e=>[esc(e.desc),'฿'+fm(e.amt),dl(e.t)+' · '+esc(e.cat)+' · '+(FROM_TH[e.from]||'')]),'รวม','฿'+fm(ls.reduce((a,e)=>a+(+e.amt||0),0)),note||'แก้หรือยกเลิกรายการได้ที่หน้ารายจ่าย');return}
+ const m=new Map();for(const s of data.sales){if(s.void||!inM(s.t))continue;for(const l of s.items){const x=m.get(l.name)||{q:0,c:0,v:0};x.q+=l.qty;x.c+=(+l.cost||0)*l.qty;x.v+=l.price*l.qty;m.set(l.name,x)}}
+ const rows=[...m].sort((a,b)=>b[1].c-a[1].c).map(([n,x])=>[esc(n)+' × '+fm(x.q),'฿'+fm(Math.round(x.c*100)/100),`ทุนชิ้นละ ฿${fm(x.q?Math.round(x.c/x.q*100)/100:0)} · ขายได้ ฿${fm(x.v)}${x.c>x.v?' · <b style="color:var(--bad)">ทุนสูงกว่าราคาขาย</b>':''}`]);
+ const ice=ex.filter(isIce);ice.forEach(e=>rows.push(['🧊 '+esc(e.desc),'฿'+fm(e.amt),dl(e.t)+' · น้ำแข็งที่ลงรายจ่าย นับเป็นต้นทุนทันที']));
+ (data.adjusts||[]).filter(a=>isOpen(a)&&inM(a.t)).forEach(a=>rows.push(['☕ เปิดใช้ '+esc(a.items.map(l=>l.name).join(', ')),'฿'+fm(a.loss),dl(a.t)]));
+ const tot=[...m.values()].reduce((a,x)=>a+x.c,0)+ice.reduce((a,e)=>a+(+e.amt||0),0)+(data.adjusts||[]).filter(a=>isOpen(a)&&inM(a.t)).reduce((a,x)=>a+(+x.loss||0),0);
+ showDD('ต้นทุนสินค้า · '+ml,'ต้นทุนของที่ขายออกไปแล้ว (คิดจากทุนของล็อตที่ขาย)',rows,'รวม','฿'+fm(Math.round(tot*100)/100),note||'ถ้าทุนชิ้นละดูผิด ให้เช็กต้นทุนของสินค้านั้นที่หน้าสินค้า/สต็อก')}
+$('#mkpis').addEventListener('click',e=>{const k=e.target.closest('[data-mk]');if(k)monthBreak(k.dataset.mk)});
 function showDD(title,sub,rows,totL,tot,note){
  $('#slip').innerHTML=`<h2><span>${title}</span></h2><p class="hint" style="margin:4px 0 0">${sub}</p><div class="lines">${rows.length?rows.map(([n,v,h])=>`<div class="ln"><span>${n}${h?`<br><small class="hint">${h}</small>`:''}</span><span class="num">${v}</span></div>`).join(''):'<p class="empty">ไม่มีรายการ</p>'}</div>
  <div class="total"><span>${totL}</span><span class="num" style="font-size:30px">${tot}</span></div>${note?`<p class="hint">${note}</p>`:''}<button class="go" id="slipOk">ปิด</button>`;$('#modal').hidden=false}
@@ -1179,17 +1186,19 @@ $('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');i
 $('#eday').value=dkey(Date.now());$('#eday').addEventListener('change',renderExp);
 $('#cday').value=dkey(Date.now());$('#cday').addEventListener('change',renderCash);
 $('#cmon').addEventListener('change',renderCash);
+$('#mNow').addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b){chkAcct=b.dataset.chk;renderChk();$('#chkBox').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#chkBox').addEventListener('input',e=>{if(e.target.id!=='chkIn')return;const m=moneyBal(chkAcct),v=e.target.value;if(v===''){$('#chkDiff').textContent='ระบบคิดว่าควรมี ฿'+fm(r2(m.bal));$('#chkDiff').style.color='';return}const df=r2(+v-m.bal);
+ $('#chkDiff').textContent=`ระบบ ฿${fm(r2(m.bal))} · จริง ฿${fm(+v)} → `+(Math.abs(df)<0.01?'ตรงพอดี ✓':df>0?`เกิน ฿${fm(df)}`:`ขาด ฿${fm(-df)}`);$('#chkDiff').style.color=Math.abs(df)<0.01?'var(--ok)':'var(--bad)'});
+$('#chkBox').addEventListener('click',async e=>{if(e.target.id==='chkX'){chkAcct=null;renderChk();return}if(e.target.id!=='chkSave')return;const v=$('#chkIn').value;if(v===''||+v<0){$('#chkIn').focus();toast('ใส่ยอดจริงก่อน');return}
+ const acct=chkAcct;try{await save('moneyCheck',{acct,actual:+v,note:$('#chkNote').value.trim()},acct==='cash'?'บันทึกยอดเงินสดแล้ว':'บันทึกยอดบัญชีแล้ว');chkAcct=null;renderCash()}catch(x){}});
+$('#mvDir').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){mvDir=b.dataset.mv;renderCash()}});
+$('#mvForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,amt=+f.amt.value;if(!(amt>0))return;const dep=mvDir==='dep';
+ const expense={date:dkey(Date.now()),desc:dep?'ย้ายเงินสดเข้าบัญชี':'ถอนเงินจากบัญชีมาเป็นเงินสด',amt,cat:dep?'ฝากเงินเข้าบัญชีร้าน':'ถอนเงินเข้าลิ้นชัก',from:dep?'drawer':'transfer',pid:'',qty:0,note:f.note.value.trim()};
+ try{await save('addExpense',{expense},`บันทึกย้ายเงิน ฿${fm(amt)} แล้ว`);f.reset()}catch(x){}});
 $('#cmode').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)setCMode(b.dataset.cm)});
 $('#cmrows').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b){$('#cday').value=b.dataset.cd;setCMode('day');window.scrollTo(0,0)}});
-$('#bank').addEventListener('input',e=>{if(e.target.id!=='bankReal')return;const v=e.target.value,b=$('#bank').dataset.bal;if(v===''||b===''){$('#bankDiff').textContent='';return}
- const df=+v-(+b);$('#bankDiff').textContent=Math.abs(df)<0.01?'✓ ตรงกับระบบ':df>0?`ในแอปมากกว่าระบบ ฿${fm(df)}`:`ในแอปน้อยกว่าระบบ ฿${fm(-df)}`;$('#bankDiff').style.color=Math.abs(df)<0.01?'var(--ok)':'var(--bad)'});
-$('#bank').addEventListener('click',e=>{if(e.target.id!=='bankSet')return;const v=$('#bankReal').value;if(v===''){$('#bankReal').focus();toast('ใส่ยอดเงินที่เห็นในแอปธนาคารก่อน');return}
- LS.set('pos-bank0',{amt:+v,t:Date.now()});toast('ตั้งยอดบัญชีร้าน ฿'+fm(+v)+' แล้ว');renderCash()});
 $('#emon').addEventListener('change',renderETab);
 $('#ecats').addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(b){ecat=b.dataset.ec;renderETab()}});
-$('#depForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,amt=+f.amt.value;if(!(amt>0))return;
- const expense={date:$('#cday').value||dkey(Date.now()),desc:'ฝากเงินเข้าบัญชีร้าน',amt,cat:'ฝากเงินเข้าบัญชีร้าน',from:'drawer',pid:'',qty:0,note:f.note.value.trim()};
- try{await save('addExpense',{expense},`บันทึกฝากเงิน ฿${fm(amt)} เข้าบัญชีร้านแล้ว`);f.reset()}catch(x){}});
 $('#eform').cat.addEventListener('change',renderExp);
 $('#eq').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;const x=quickList()[+b.dataset.eq],f=$('#eform');
  f.desc.value=x.desc;f.cat.value=x.cat||'อื่นๆ';f.from.value=x.from||'drawer';f.amt.value=x.amt||'';renderExp();f.amt.focus();f.amt.select()});
@@ -1211,10 +1220,6 @@ function endEditExp(){eEdit=null;const f=$('#eform');f.reset();$('#eEditMsg').hi
 $('#ecancel').addEventListener('click',endEditExp);
 $('#elist').addEventListener('click',async e=>{const ed=e.target.closest('[data-eed]');if(ed){startEditExp(ed.dataset.eed);return}const b=e.target.closest('[data-edl]');if(!b)return;const x=(data.expenses||[]).find(y=>y.id===b.dataset.edl);
  const r=await askReason('ยกเลิกรายจ่าย',x?`${x.desc} · ฿${fm(x.amt)}`:'',['ลงผิด','ลงซ้ำ','ไม่ได้จ่ายจริง'],'ยกเลิกรายจ่าย');if(r)save('deleteExpense',{id:b.dataset.edl,reason:r},'ยกเลิกรายจ่ายแล้ว').catch(()=>{})});
-$('#drawer').addEventListener('input',e=>{const day=$('#cday').value||dkey(Date.now());
- if(e.target.id==='float'){LS.set('pos-float-'+day,e.target.value);const c=$('#counted').value;renderCash();if(c){$('#counted').value=c}$('#float').focus()}
- const c=$('#counted').value;if(c===''){$('#diff').textContent='';return}const df=+c-(+$('#drawer').dataset.expect);
- $('#diff').textContent=Math.abs(df)<0.01?'✓ ตรงพอดี':df>0?`เกิน ฿${fm(df)}`:`ขาด ฿${fm(-df)}`;$('#diff').style.color=Math.abs(df)<0.01?'var(--ok)':'var(--bad)'});
 $('#bills').addEventListener('click',async e=>{
  const sl=e.target.closest('[data-sl]'),vd=e.target.closest('[data-vd]'),rs=e.target.closest('[data-rs2]');
  if(sl)showSlip(data.sales.find(s=>s.id===sl.dataset.sl));
@@ -1321,7 +1326,7 @@ function simulateDemo(){
  return {D,capS:Math.round(capS),start};
 }
 function demoSeed(){return {products:DEMO_ITEMS.map((x,i)=>({id:'p_demo'+i,name:x[0],cat:x[1],code:'',price:x[2],cost:x[1]==='น้ำแข็ง'||x[1]==='น้ำชง'?0:x[3],stock:x[1]==='น้ำแข็ง'||x[1]==='น้ำชง'?0:x[4],min:x[1]==='น้ำแข็ง'||x[1]==='น้ำชง'?-1:(x[5]??5)})),sales:[],ledger:[],expenses:[]}}
-const noonOf=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3],12).getTime():Date.now()};
+const noonOf=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return !m||s===dkey(Date.now())?Date.now():new Date(+m[1],+m[2]-1,+m[3],12).getTime()};
 function demoExp(D,e){D.expenses.push({id:'e_'+uid(),t:noonOf(e.date),cat:e.cat||'อื่นๆ',desc:e.desc,amt:+e.amt,from:e.from||'drawer',kind:(e.pid||e.cat==='ซื้อสินค้าเข้าร้าน')?'stock':'opex',pid:e.pid||'',qty:e.pid?+e.qty||0:0,note:e.note||'',void:false})}
 function demoApi(action,b){
  const D=LS.get('pos-demo',null)||demoSeed(),P=id=>D.products.find(p=>p.id===id);let result=true;D.expenses=D.expenses||[];D.lots=D.lots||[];D.receipts=D.receipts||[];D.adjusts=D.adjusts||[];D.seq=D.seq||{};syncLots(D);
@@ -1371,6 +1376,9 @@ function demoApi(action,b){
    if(!ls.length||ls.some(l=>l.qty<l.qty0))throw new Error('ของในใบรับนี้ขายไปแล้ว ยกเลิกไม่ได้');
    ls.forEach(l=>{const p=P(l.pid);if(p)p.stock-=l.qty});D.lots=D.lots.filter(l=>l.rid!==r.id);r.void=true;r.voidReason=b.reason;r.voidAt=Date.now();D.expenses.forEach(e=>{if(e.rid===r.id){e.void=true;e.voidReason=b.reason}})}}
   else if(action==='simulate'){const r=simulateDemo();for(const k of Object.keys(D))delete D[k];Object.assign(D,r.D);result={capS:r.capS,start:r.start}}
+  else if(action==='moneyCheck'){const acct=b.acct==='bank'?'bank':'cash';if(!(+b.actual>=0))throw new Error('ยอดเงินไม่ถูกต้อง');D.checks=D.checks||[];
+   const save0=data;data={...D,money:null,checks:D.checks};const exp=moneyBal(acct).bal;data=save0;
+   D.checks.push({id:'m_'+uid(),t:Date.now(),acct,expected:Math.round(exp*100)/100,actual:+b.actual,diff:Math.round((+b.actual-exp)*100)/100,note:b.note||''})}
   else if(action==='writeOff'){const bal=D.ledger.filter(x=>x.name===b.name).reduce((a,x)=>a+x.amt,0);if(!(bal>0.001))throw new Error('ไม่มียอดค้าง');
    D.ledger.push({t:Date.now(),name:b.name,type:'ตัดหนี้สูญ',amt:-Math.round(bal*100)/100,bill:'',note:''})}
   else if(action==='seed'){if(!D.products.length)D.products=demoSeed().products}
@@ -1378,7 +1386,7 @@ function demoApi(action,b){
  }catch(e){return {ok:false,error:e.message}}
  LS.set('pos-demo',D);
  const yr=new Date().getFullYear();
- return {ok:true,result,products:D.products,lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
+ return {ok:true,result,checks:D.checks||[],products:D.products,lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
 }
 $('#resetDemo').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';return}
  LS.set('pos-demo',demoSeed());for(const k of ['pos-inv','pos-draw','pos-capadd','pos-close'])LS.set(k,k==='pos-close'?{}:[]);LS.set('pos-bank0',null);$('#capIn').value='';cart=[];delete b.dataset.sure;b.textContent='ล้างข้อมูลทดลอง';refresh(true);toast('เริ่มข้อมูลทดลองใหม่แล้ว')});
