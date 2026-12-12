@@ -141,6 +141,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  .bar .num{font-size:24px;font-weight:700}.bar button{background:var(--gold);color:#1d1512;border:0;font-weight:600}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.rowb{justify-content:flex-start}}
 .toast{z-index:15;pointer-events:none}.v3bill{padding:10px 0;border-bottom:1px solid var(--line)}.v3bill .sec{margin:0}.v3sort{display:grid;grid-template-columns:minmax(0,1fr) 80px 42px 44px 44px;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.v3sort button{padding:0}.v3sort input{padding:0 4px;min-height:40px}.v3sort b{font-size:14px}.v3sort[draggable=true]{cursor:grab}
+.voice-repeat{font:500 14px "IBM Plex Sans Thai",sans-serif;min-height:36px;padding:0 8px;vertical-align:middle}.sound-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#soundVolume{padding:0;accent-color:var(--red)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -177,7 +178,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    <aside class="receipt" id="cart">
     <h2><span>บิลปัจจุบัน</span><button id="clear" style="min-height:32px;font-size:14px">ล้าง</button></h2>
     <div class="lines" id="lines"></div>
-    <div class="total"><span>รวม</span><span class="num" id="tot">฿0</span></div>
+    <div class="total"><span>รวม <button type="button" id="speakTotal" class="voice-repeat" aria-label="ฟังยอดเงินซ้ำ" title="ฟังยอดเงินซ้ำ">🔊</button></span><span class="num" id="tot">฿0</span></div>
     <div class="seg" id="chSeg" hidden style="margin-bottom:0"></div>
     <div class="seg" id="pay"><button data-p="cash" aria-pressed="true">เงินสด</button><button data-p="transfer" aria-pressed="false">โอน/QR</button><button data-p="credit" aria-pressed="false">เงินเชื่อ</button><button data-p="split" aria-pressed="false">แบ่งชำระ</button></div>
     <div id="splitBox" hidden style="padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px">
@@ -375,7 +376,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
   <div id="drList"></div>
  </section>
  <section id="v-setup" hidden>
-  <div class="chips" id="stabs" style="max-width:520px;margin:0 auto;flex-wrap:wrap"><button data-st="shop" aria-pressed="true">ร้านและการเงิน</button><button data-st="dept" aria-pressed="false">หมวด สี สัญลักษณ์</button><button data-st="ch" aria-pressed="false">ช่องทางขาย</button><button data-st="layout" aria-pressed="false">จัดการหน้าขาย</button><button data-st="data" aria-pressed="false">เชื่อมต่อ/ข้อมูล</button></div>
+  <div class="chips" id="stabs" style="max-width:520px;margin:0 auto;flex-wrap:wrap"><button data-st="shop" aria-pressed="true">ร้านและการเงิน</button><button data-st="dept" aria-pressed="false">หมวด สี สัญลักษณ์</button><button data-st="ch" aria-pressed="false">ช่องทางขาย</button><button data-st="layout" aria-pressed="false">จัดการหน้าขาย</button><button data-st="sound" aria-pressed="false">เสียงแจ้งเตือน</button><button data-st="data" aria-pressed="false">เชื่อมต่อ/ข้อมูล</button></div>
   <form class="setup" id="shopForm" data-sp="shop" style="margin-top:12px">
    <h2 style="margin:0 0 4px">ชื่อร้าน</h2>
    <p class="hint">ชื่อนี้ขึ้นบนแถบด้านบนและในใบเสร็จ ล็อกไว้ไม่ให้เผลอแก้ จะเปลี่ยนได้เฉพาะตรงนี้</p>
@@ -402,7 +403,24 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    <div id="deptChs"></div>
    <p><button class="pri">บันทึก</button></p><p class="hint" id="chMsg">ตั้งค่านี้เก็บในเครื่องนี้ ต้องตั้งทุกเครื่องที่ใช้ขาย</p>
   </form>
-  <div class="setup" data-sp="layout" id="layoutPanel" style="max-width:760px" hidden><h2>จัดการหน้าขาย</h2><p class="hint">ลากแถวหรือกดลูกศร · สีและสัญลักษณ์ที่ตั้งตรงนี้มีผลเหนือค่าหมวดเดิม · กดบันทึกเพื่อซิงค์ทุกเครื่อง · เมนูร้อน/เย็นที่จับกลุ่มใช้ไอคอนของรายการแรก</p><label class="chk"><input type="checkbox" id="layoutEmoji"> แสดงอิโมจิ</label><div id="layoutCats"></div><label>สินค้าในหมวด<select id="layoutCat"></select></label><div id="layoutItems"></div><p><button id="layoutSave" class="pri">บันทึกหน้าขาย</button> <button id="layoutReset">คืนค่าเริ่มต้น</button></p><hr><h3>การขายด่วน (เฉพาะเครื่องนี้)</h3><label class="chk"><input type="checkbox" id="fastMode"> โหมดขายด่วน</label><label class="chk"><input type="checkbox" id="fastSlip"> แสดงใบเสร็จหลังขาย</label><label class="chk"><input type="checkbox" id="fastSound"> เสียงเมื่อเก็บบิลสำเร็จ</label></div>
+  <div class="setup" data-sp="layout" id="layoutPanel" style="max-width:760px" hidden><h2>จัดการหน้าขาย</h2><p class="hint">ลากแถวหรือกดลูกศร · สีและสัญลักษณ์ที่ตั้งตรงนี้มีผลเหนือค่าหมวดเดิม · กดบันทึกเพื่อซิงค์ทุกเครื่อง · เมนูร้อน/เย็นที่จับกลุ่มใช้ไอคอนของรายการแรก</p><label class="chk"><input type="checkbox" id="layoutEmoji"> แสดงอิโมจิ</label><div id="layoutCats"></div><label>สินค้าในหมวด<select id="layoutCat"></select></label><div id="layoutItems"></div><p><button id="layoutSave" class="pri">บันทึกหน้าขาย</button> <button id="layoutReset">คืนค่าเริ่มต้น</button></p><hr><h3>การขายด่วน (เฉพาะเครื่องนี้)</h3><label class="chk"><input type="checkbox" id="fastMode"> โหมดขายด่วน</label><label class="chk"><input type="checkbox" id="fastSlip"> แสดงใบเสร็จหลังขาย</label><p><button type="button" id="openSoundSettings">🔊 ตั้งค่าเสียงแจ้งเตือน</button></p></div>
+  <div class="setup" id="soundPanel" data-sp="sound" hidden>
+   <h2 style="margin:0 0 4px">เสียงแจ้งเตือน</h2>
+   <p class="hint">ตั้งค่าเฉพาะอุปกรณ์นี้ · บันทึกอัตโนมัติ · เสียงไม่ทำให้ระบบต้องรอพูดจบหรือรอ Google Sheets</p>
+   <label class="chk"><input type="checkbox" data-sound="pick"> เสียงติ๊ดเมื่อเลือก / เพิ่มสินค้า</label>
+   <label class="chk"><input type="checkbox" data-sound="total"> เสียงพูดราคา เช่น 100 บาท</label>
+   <label for="soundTiming">จังหวะพูดราคา</label><select id="soundTiming"><option value="checkout">เมื่อกดคิดเงิน</option><option value="each">ทุกครั้งที่เปลี่ยนสินค้า</option><option value="idle">เมื่อหยุดเลือกสินค้า 2 วินาที</option></select>
+   <label class="chk"><input type="checkbox" data-sound="qr"> สแกนได้เลย 100 บาท (เมื่อแสดง QR)</label>
+   <label class="chk"><input type="checkbox" data-sound="change"> เงินทอน 20 บาท</label>
+   <label class="chk"><input type="checkbox" data-sound="credit"> ค้างชำระ 30 บาท</label>
+   <label class="chk"><input type="checkbox" data-sound="success"> เสียงเครื่องแคชเชียร์เมื่อเก็บบิลสำเร็จ</label>
+   <label class="chk"><input type="checkbox" data-sound="error"> เสียงเตือนเมื่อบันทึกไม่สำเร็จ</label>
+   <label for="soundVolume">ระดับเสียง <b id="soundVolumeLabel"></b></label><input type="range" id="soundVolume" min="0" max="100" step="5">
+   <label for="soundRate">ความเร็วในการพูด</label><select id="soundRate"><option value="0.85">ช้า</option><option value="1">ปกติ</option><option value="1.15">เร็ว</option></select>
+   <h3 style="margin-bottom:4px">ทดลองฟัง</h3><div class="sound-tests"><button type="button" data-voice-test="pick">ติ๊ดเลือกสินค้า</button><button type="button" data-voice-test="total">100 บาท</button><button type="button" data-voice-test="qr">สแกนได้เลย</button><button type="button" data-voice-test="change">เงินทอน</button><button type="button" data-voice-test="credit">ค้างชำระ</button><button type="button" data-voice-test="success">💰 แคชเชียร์</button><button type="button" data-voice-test="error">เสียงเตือน</button><button type="button" id="soundStop">หยุดเสียงพูด</button></div>
+   <p class="hint" id="soundStatus" role="status" aria-live="polite"></p><p class="hint">หาก iPhone ไม่ดัง ให้ลองกดทดลองฟัง ตรวจระดับเสียง และตรวจเสียงภาษาไทยของเครื่อง · เสียงพูดขึ้นกับเบราว์เซอร์และเสียงที่ติดตั้งไว้ · เสียงเอฟเฟกต์สร้างในเครื่อง ไม่ต้องดาวน์โหลดเสียง</p>
+   <p><button type="button" id="soundReset">คืนค่าเสียงเริ่มต้น</button></p>
+  </div>
   <form class="setup" id="cfg" data-sp="data" style="margin-top:12px">
    <h2 style="margin:0 0 4px">เชื่อมต่อ Google Sheets</h2>
    <p class="hint">วางลิงก์ Web app ที่ได้จาก Apps Script และรหัส API ที่ตั้งไว้ในโค้ด (บันทึกไว้ในเครื่องนี้ ต้องตั้งครั้งเดียวต่อเครื่อง)</p>
@@ -430,7 +448,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  <h2 style="justify-content:center">สแกนจ่ายด้วยแอปธนาคาร</h2>
  <div id="qrImg" style="background:#fff;border-radius:10px;padding:10px;margin:12px auto;width:min(260px,100%)"></div>
  <div class="num" id="qrAmt" style="font-size:40px;font-weight:700;color:var(--red)"></div>
- <p class="hint" id="qrName"></p>
+ <p class="hint" id="qrName"></p><p><button type="button" id="speakQR" class="voice-repeat" aria-label="ฟังยอดโอนซ้ำ">🔊 ฟังยอดโอน</button></p>
  <button class="go" id="qrOk">ได้รับเงินแล้ว · บันทึก</button>
  <p><button id="qrCancel" style="width:100%">ยกเลิก</button></p>
 </div></div>
@@ -501,6 +519,56 @@ const fm=n=>(+n||0).toLocaleString('th-TH',{maximumFractionDigits:2});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- เสียงหน้าร้าน V3.1 (ไม่เชื่อมต่อระบบบัญชี) ---------- */
+const SOUND_DEFAULT={pick:true,total:true,timing:'checkout',qr:true,change:true,credit:true,success:true,error:true,volume:80,rate:1};
+let soundCfg={...SOUND_DEFAULT,...LS.get('pos-sound-v1',{})},audioCtx=null,priceTimer=null,qrVoiceAmount=0;
+const voiceRefs=new Set();
+function soundStatus(msg){const el=$('#soundStatus');if(el)el.textContent=msg;}
+function soundVolume(){return Math.max(0,Math.min(1,(Number(soundCfg.volume)||0)/100));}
+function unlockSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx||audioCtx.state==='closed')audioCtx=new C();if(audioCtx.state==='suspended'||audioCtx.state==='interrupted'){const p=audioCtx.resume();if(p&&p.catch)p.catch(()=>{});}return audioCtx;}catch(e){return null;}}
+// Unlock within a genuine tap/key event for Safari/iOS; no network or awaited audio work.
+for(const event of ['pointerdown','touchend','keydown','click'])document.addEventListener(event,()=>{if(soundVolume()&&(soundCfg.pick||soundCfg.success||soundCfg.error))unlockSound();},{capture:true,passive:true});
+function effect(kind,force=false){try{
+ if(!force&&!soundCfg[kind])return;if(!soundVolume()){if(force)soundStatus('ระดับเสียง 0%');return;}
+ const a=unlockSound();if(!a){soundStatus('อุปกรณ์นี้ไม่รองรับเสียงเอฟเฟกต์');return;}
+ const now=a.currentTime,vol=soundVolume();
+ function tone(freq,delay,duration,amp,type='sine',end=freq){const o=a.createOscillator(),g=a.createGain(),t=now+delay;o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp*vol),t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(a.destination);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+duration+.01);}
+ function click(delay,duration,amp){const count=Math.max(1,Math.floor(a.sampleRate*duration)),b=a.createBuffer(1,count,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<count;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/count,2);const src=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();src.buffer=b;f.type='bandpass';f.frequency.value=1900;f.Q.value=.7;g.gain.value=amp*vol;src.connect(f);f.connect(g);g.connect(a.destination);src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};src.start(now+delay);}
+ if(kind==='pick')tone(1550,0,.075,.12,'sine',1300);
+ if(kind==='error'){tone(320,0,.16,.13,'triangle',220);tone(230,.18,.19,.12,'triangle',165);}
+ if(kind==='success'){// drawer snap + metallic bell, synthesized offline
+  click(0,.07,.32);tone(150,0,.09,.10,'triangle',65);click(.075,.045,.20);
+  for(const [freq,amp] of [[1318,.14],[1978,.065],[2637,.045],[3520,.027],[4181,.014]])tone(freq,.11,.58,amp);
+  for(const [freq,amp] of [[1760,.105],[2640,.045],[3520,.025]])tone(freq,.20,.46,amp);
+ }
+ if(force)soundStatus('ทดลองเล่นเสียงแล้ว · หากไม่ได้ยิน ตรวจระดับเสียงและโหมดเงียบของเครื่อง');
+ }catch(e){soundStatus('เล่นเสียงเอฟเฟกต์ไม่ได้: '+e.message);}}
+function stopSpeech(){try{window.speechSynthesis?.cancel();}catch(e){}voiceRefs.clear();}
+function cancelPriceTimer(){clearTimeout(priceTimer);priceTimer=null;}
+// Use Thai words for baht/satang via numeric utterances; no polite suffix or prefix for the total.
+function amountVoice(n){const v=Math.round(Number(n)*100);if(!Number.isFinite(v)||v<0)return '';const b=Math.floor(v/100),st=v%100;return b+' บาท'+(st?' '+st+' สตางค์':'');}
+function speakText(text,replace=false,force=false){try{
+ if(!text||!soundVolume()){if(force)soundStatus('ระดับเสียง 0% หรือไม่มียอด');return;}
+ const synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance){soundStatus('เบราว์เซอร์นี้ไม่รองรับเสียงพูด');return;}
+ if(replace)stopSpeech();const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=[.85,1,1.15].includes(Number(soundCfg.rate))?Number(soundCfg.rate):1;u.volume=soundVolume();
+ const voices=synth.getVoices(),thai=voices.filter(v=>/^th(?:[-_]|$)/i.test(v.lang));const voice=thai.find(v=>v.localService)||thai[0];if(voice)u.voice=voice;
+ if(!voice&&voices.length)soundStatus('ยังไม่พบเสียงภาษาไทยในเครื่อง ระบบจะลองใช้เสียงภาษาไทยของเบราว์เซอร์');
+ u.onend=()=>voiceRefs.delete(u);u.onerror=e=>{voiceRefs.delete(u);if(!['canceled','interrupted'].includes(e.error))soundStatus('เล่นเสียงพูดไม่ได้ ('+e.error+') · ลองกดทดลองฟัง / ตรวจเสียงภาษาไทยของเครื่อง');};
+ voiceRefs.add(u);synth.speak(u);if(force&&voice)soundStatus('เสียงพูดภาษาไทย: '+voice.name);
+ }catch(e){soundStatus('เล่นเสียงพูดไม่ได้: '+e.message);}}
+function sayAmount(kind,n,replace=false,force=false){if(!force&&!soundCfg[kind])return;const a=amountVoice(n);if(!a)return;const prefix={total:'',qr:'สแกนได้เลย ',change:'เงินทอน ',credit:'ค้างชำระ '}[kind]||'';speakText(prefix+a,replace,force);}
+function priceChanged(){cancelPriceTimer();if(!soundCfg.total||soundCfg.timing==='checkout')return;if(!cart.length){stopSpeech();return;}if(soundCfg.timing==='each'){sayAmount('total',cartTotal(),true);return;}if(soundCfg.timing==='idle'){stopSpeech();priceTimer=setTimeout(()=>{priceTimer=null;if(tab==='sell'&&cart.length&&!checkingOut)sayAmount('total',cartTotal(),true);},2000);}}
+function initSoundPanel(){const p=$('#soundPanel');if(!p)return;function update(){for(const el of p.querySelectorAll('[data-sound]'))el.checked=!!soundCfg[el.dataset.sound];$('#soundTiming').value=soundCfg.timing;$('#soundTiming').disabled=!soundCfg.total;$('#soundRate').value=String(soundCfg.rate);$('#soundVolume').value=soundVolume()*100;$('#soundVolumeLabel').textContent=Math.round(soundVolume()*100)+'%';}
+ function saveSound(){LS.set('pos-sound-v1',soundCfg);cancelPriceTimer();update();}
+ for(const el of p.querySelectorAll('[data-sound]'))el.onchange=()=>{soundCfg[el.dataset.sound]=el.checked;stopSpeech();saveSound();};
+ $('#soundTiming').onchange=()=>{soundCfg.timing=$('#soundTiming').value;stopSpeech();saveSound();};$('#soundRate').onchange=()=>{soundCfg.rate=Number($('#soundRate').value);stopSpeech();saveSound();};
+ $('#soundVolume').oninput=()=>{soundCfg.volume=Number($('#soundVolume').value);stopSpeech();saveSound();};
+ p.addEventListener('click',e=>{const b=e.target.closest('[data-voice-test]');if(!b)return;const k=b.dataset.voiceTest;stopSpeech();cancelPriceTimer();if(['pick','success','error'].includes(k))effect(k,true);else sayAmount(k,{total:100,qr:100,change:20,credit:30}[k],true,true);});
+ $('#soundStop').onclick=()=>{stopSpeech();cancelPriceTimer();};$('#soundReset').onclick=()=>{stopSpeech();soundCfg={...SOUND_DEFAULT};saveSound();soundStatus('คืนค่าเสียงเริ่มต้นแล้ว');};
+ $('#openSoundSettings').onclick=()=>setSt('sound');$('#speakTotal').onclick=()=>{cancelPriceTimer();if(cart.length)sayAmount('total',cartTotal(),true,true);};$('#speakQR').onclick=()=>{if(qrVoiceAmount>0)sayAmount('qr',qrVoiceAmount,true,true);};update();
+ try{window.speechSynthesis?.getVoices();}catch(e){}
+}
+
 let OUTBOX=LS.get('pos-outbox',[]),flushing=false,queueReady=false,queueError='',queueDB=null,apiTail=Promise.resolve(),baseData=null,queueWriting=false,refreshing=false,layoutDraft=null,layoutBase='null';
 let layout=LS.get('pos-layout',null),fastCfg={fast:true,slip:false,sound:false,...LS.get('pos-fast',{})};
 function queueTx(mode,fn){return new Promise((resolve,reject)=>{let tx;try{tx=queueDB.transaction('queue',mode,{durability:mode==='readwrite'?'strict':'default'})}catch(e){tx=queueDB.transaction('queue',mode)}const store=tx.objectStore('queue');let req;try{req=fn(store)}catch(e){reject(e);return}tx.oncomplete=()=>resolve(req?.result);tx.onerror=tx.onabort=()=>reject(tx.error||new Error('บันทึกคิวในเครื่องไม่สำเร็จ'));});}
@@ -661,7 +729,7 @@ const lineDept=l=>l.dept||deptOf(byId(l.pid))||'bottle',saleCh=s=>(s.items&&s.it
 const chRow=(k,x)=>`<div class="er" data-dh="${esc(k)}" style="grid-template-columns:auto minmax(0,1fr) 72px 72px auto;align-items:end"><label class="chk" title="เปิดใช้"><input type="checkbox" data-k="on"${x.on?' checked':''}></label><label class="hint">ชื่อช่องทาง<input data-k="name" value="${esc(x.name||'')}" placeholder="เช่น ShopeeFood" autocomplete="off"></label><label class="hint">GP %<input type="number" data-k="gp" min="0" max="60" inputmode="decimal" value="${esc(x.gp)}"></label><label class="hint">บวกราคา %<input type="number" data-k="up" min="0" max="100" inputmode="decimal" value="${esc(x.up)}"></label><button type="button" data-chx aria-label="ลบช่องทาง">×</button></div>`;
 const chPrice=(p,c)=>{if(c==='store'||!dcfg.ch[c])return +p.price;const raw=(+p.price)*(1+(+dcfg.ch[c].up||0)/100);return raw<30?Math.ceil(raw-1e-9):Math.ceil(raw/5-1e-9)*5};
 const isOpen=a=>a.why==='open',exDept=e=>{const m=/^#(Café|น้ำชง|Mart|ร้านชำ|เครื่องดื่มขวด)/.exec(e.note||'');return m?(m[1]==='น้ำชง'||m[1]==='Café'?'brew':'bottle'):''};
-function setCh(c){if(c===ch)return;ch=c;pending=null;cart=cart.filter(l=>{const p=byId(l.pid);if(c!=='store'&&noApp(p)){toast('เอา '+l.name+' ออก · ขายผ่านแอปไม่ได้');return false}return true});cart.forEach(l=>{const p=byId(l.pid);if(p)l.price=chPrice(p,c)})}
+function setCh(c){if(c===ch)return;ch=c;pending=null;cart=cart.filter(l=>{const p=byId(l.pid);if(c!=='store'&&noApp(p)){toast('เอา '+l.name+' ออก · ขายผ่านแอปไม่ได้');return false}return true});cart.forEach(l=>{const p=byId(l.pid);if(p)l.price=chPrice(p,c)});priceChanged()}
 function showErr(title,msg,where){$('#slip').innerHTML=`<h2><span style="color:var(--bad)">⚠ ${esc(title)}</span></h2><p style="margin:10px 0;font-size:16px;line-height:1.6">${esc(msg||'ไม่ทราบสาเหตุ')}</p><p class="hint" style="margin:0 0 12px">ถ่ายรูปหน้าจอนี้ส่งให้คนดูแลระบบได้ · ${esc(where||'')} · ${new Date().toLocaleString('th-TH')}</p><button class="go" id="slipOk">ปิด</button>`;$('#modal').hidden=false}
 window.addEventListener('error',e=>{if(e.message)showErr('หน้าเว็บทำงานผิดพลาด',e.message+(e.lineno?' (บรรทัด '+e.lineno+')':''),'script')});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.shown)return;showErr('หน้าเว็บทำงานผิดพลาด',(r&&r.message)||String(r),'async')});
@@ -741,7 +809,7 @@ function cfRender(){$('#cfLines').innerHTML=CF_MENU.map(([n,c],i)=>`<div class="
 function addToCart(id){const p=byId(id);if(!p)return;if(isIng(p)){toast(p.name+' เป็นวัตถุดิบ ไม่ได้ขายหน้าร้าน');return}if(ch!=='store'&&noApp(p)){toast(p.name+' ขายผ่าน '+CHS[ch]+' ไม่ได้');return}pending=null;const l=cart.find(x=>x.pid===id);
  if(isSet(p)){const sc=setCan(p);if(sc!=null&&(l?l.qty:0)+1>sc)toast(`${p.name} ของในชุดเหลือพอทำได้ ${fm(sc)} ชุด (ขายได้ แต่สต็อกจะติดลบ)`)}
  else if(!isNS(p)&&(l?l.qty:0)+1>p.stock)toast(`${p.name} ในสต็อกเหลือ ${fm(p.stock)} (ขายได้ แต่สต็อกจะติดลบ)`);
- if(l)l.qty++;else cart.push({pid:id,name:p.name,price:chPrice(p,ch),qty:1});render()}
+ if(l)l.qty++;else cart.push({pid:id,name:p.name,price:chPrice(p,ch),qty:1});effect('pick');priceChanged();render()}
 let checkingOut=false;
 async function checkout(){
  if(checkingOut||saving||queueWriting||!queueReady||!cart.length||$('#checkout').disabled)return;
@@ -750,6 +818,7 @@ async function checkout(){
   const sp=ch==='store'&&pay==='split'?splitInput():null;
   if(sp&&(sp.error||(cfg.url&&!data.splitPayment)||(sp.payments.credit>0&&!$('#cust').value.trim()))){toast(sp.error||'กรุณาตรวจสอบข้อมูลแบ่งชำระ');return}
   const qr=ch==='store'?(sp?sp.payments.transfer:pay==='transfer'?cartTotal():0):0;
+  cancelPriceTimer();stopSpeech();if(soundCfg.timing==='checkout')sayAmount('total',cartTotal());
   if(qr>0&&pp.id){const ok=await showQR(qr);if(!ok)return}
   await commitSale(sp);
  }finally{checkingOut=false;$('#v-sell').inert=false;$('#bar').inert=false;}
@@ -757,13 +826,13 @@ async function checkout(){
 async function commitSale(sp){
  const app=ch!=='store',py=app?'transfer':pay,tot=cartTotal(),recv=sp?sp.recv:py==='cash'?(+$('#recv').value||tot):py==='credit'?0:tot,gpr=app?(+dcfg.ch[ch].gp||0):0;
  const draft={id:'s_'+uid(),items:cart.map(l=>({...l,dept:deptOf(byId(l.pid)),ch,chn:CHS[ch],gp:Math.round(l.price*l.qty*gpr)/100})),pay:py,recv,customer:py==='credit'||(sp&&sp.payments.credit>0)?$('#cust').value.trim():'',...(sp?{payments:sp.payments}:{})};
- let payment;try{payment=salePayment(draft,tot)}catch(e){toast(e.message);return}
+ let payment;try{payment=salePayment(draft,tot)}catch(e){effect('error');toast(e.message);return}
  const t=Date.now();pending={...draft,...payment,t};
  try{if(cfg.url){if(!data.posV3)throw new Error('ต้องอัปเดต Code.gs v3 และรีเฟรชก่อนขาย');queueWriting=true;try{const next=[...OUTBOX,{sale:pending,t}];await persistQueue(next);OUTBOX=next;try{rebase()}catch(e){queueError='บิลถูกเก็บแล้ว แต่ยอดจำลองผิดพลาด: '+e.message;}}finally{queueWriting=false;}}
  else {await api('sale',{sale:pending});}}
- catch(e){toast('ยังไม่ได้บันทึกบิล: '+e.message+' · ตะกร้ายังอยู่');return;}
+ catch(e){effect('error');toast('ยังไม่ได้บันทึกบิล: '+e.message+' · ตะกร้ายังอยู่');return;}
  const slip={...pending,t,total:tot,pending:!!cfg.url};$('#cust').value='';cart=[];pending=null;$('#recv').value='';clearSplit();try{render()}catch(e){queueError='บิลถูกเก็บแล้ว แต่หน้าจอแสดงผลผิดพลาด: '+e.message;}
- $('#lastSaleNote').textContent='บิลล่าสุด ฿'+fm(tot)+' · '+(payment.change>0?'ทอน ฿'+fm(payment.change):'ทอน ฿0')+' · '+(cfg.url?'เก็บในเครื่องแล้ว':'บันทึกแล้ว');if(!fastCfg.fast||fastCfg.slip)showSlip(slip);else toast('เก็บบิลแล้ว ฿'+fm(tot)+(payment.change>0?' · ทอน ฿'+fm(payment.change):'')+' · ขายต่อได้');if(fastCfg.sound)beep();obStatus();if(cfg.url)void flushOutbox();
+ $('#lastSaleNote').textContent='บิลล่าสุด ฿'+fm(tot)+' · '+(payment.change>0?'ทอน ฿'+fm(payment.change):'ทอน ฿0')+' · '+(cfg.url?'เก็บในเครื่องแล้ว':'บันทึกแล้ว');if(!fastCfg.fast||fastCfg.slip)showSlip(slip);else toast('เก็บบิลแล้ว ฿'+fm(tot)+(payment.change>0?' · ทอน ฿'+fm(payment.change):'')+' · ขายต่อได้');effect('success');if(payment.change>0)sayAmount('change',payment.change);const cr=saleParts(slip).credit;if(cr>0)sayAmount('credit',cr);obStatus();if(cfg.url)void flushOutbox();
 }
 function showSlip(s){
  $('#slip').innerHTML=`<h2><span>${esc($('#shopName').value)}</span><span class="hint">${new Date(s.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</span></h2>${s.offline||s.pending?`<p style="margin:6px 0 0;padding:6px 10px;border-radius:8px;background:light-dark(#fff3d6,#3a2c10);border:1px solid var(--gold)"><b>เก็บบิลไว้ในเครื่องแล้ว · รอซิงค์</b><br><small>ขายต่อได้เลย ระบบจะส่งขึ้น Google Sheets ให้เองเมื่อเชื่อมต่อได้</small></p>`:''}${s.void?`<p style="color:var(--bad);margin:6px 0 0"><b>บิลนี้ยกเลิกแล้ว</b>${s.voidReason?' · เหตุผล: '+esc(s.voidReason):''}</p>`:s.restoreReason?`<p class="hint" style="margin:6px 0 0">กู้คืนแล้ว · เหตุผล: ${esc(s.restoreReason)}</p>`:''}
@@ -1072,14 +1141,14 @@ function render(){
  const nd=balances().filter(c=>c.bal>0).length;$('#debtBadge').hidden=!nd;$('#debtBadge').textContent=nd;
  if(tab==='home')renderHome();else if(tab==='sell')renderSell();else if(tab==='stock')renderStock();else if(tab==='report')renderReport();else if(tab==='debt')renderDebt();else if(tab==='exp')renderExp();else if(tab==='cash')renderCash();else if(tab==='close')renderClose();else if(tab==='setup')renderDeptCfg();
 }
-function go(t){if(t==='left'){ssub='left';t='stock'}tab=t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.tab===t));
+function go(t){if(t!=='sell')cancelPriceTimer();if(t==='left'){ssub='left';t='stock'}tab=t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.tab===t));
  const nb=document.querySelector(`nav [data-tab="${t}"]`);$('#pgTitle').textContent=t==='home'||!nb?'':'› '+nb.firstChild.textContent.trim();
  for(const k of ['home','sell','cash','exp','stock','debt','report','close','setup'])$('#v-'+k).hidden=k!==t;window.scrollTo(0,0);$('#bar').style.visibility=t==='sell'?'':'hidden';if(t==='stock')setSub(ssub);else render()}
 
 /* ---------- สแกนสดด้วยกล้อง ---------- */
 let scanner=null,scanMode='sell',lastCode='',lastAt=0;
 function loadLib(){return window.Html5Qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวสแกนไม่ได้ ตรวจสอบอินเทอร์เน็ต'));document.head.appendChild(s)})}
-function beep(){try{const a=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=1500;g.gain.value=.12;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch(e){}}
+function beep(){effect('pick')}
 async function openScan(mode){
  scanMode=mode;$('#scanBox').hidden=false;$('#scanMsg').textContent='กำลังเปิดกล้อง…';
  try{
@@ -1094,7 +1163,7 @@ async function closeScan(){$('#scanBox').hidden=true;if(scanner){try{await scann
 function onCode(code){
  code=String(code).trim();const now=Date.now();
  if(code===lastCode&&now-lastAt<1800)return; // กันสแกนชิ้นเดียวซ้ำรัวๆ
- lastCode=code;lastAt=now;beep();if(navigator.vibrate)navigator.vibrate(60);
+ lastCode=code;lastAt=now;if(scanMode!=='sell')beep();if(navigator.vibrate)navigator.vibrate(60);
  if(scanMode==='form'){$('#pform').code.value=code;closeScan();toast('ได้บาร์โค้ด '+code);return}
  if(scanMode==='recv'){closeScan();const rp=data.products.find(x=>x.code===code);if(rp&&!isNS(rp))rvAdd(rp.id);else toast('ไม่พบสินค้าบาร์โค้ด '+code+' — เพิ่มสินค้าที่ฟอร์มก่อน');return}
  if(scanMode==='adj'){closeScan();const ap=data.products.find(x=>x.code===code);if(ap&&!isNS(ap))ajAdd(ap.id);else toast('ไม่พบสินค้าบาร์โค้ด '+code);return}
@@ -1250,8 +1319,8 @@ $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.targe
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;if($('#q').value){$('#q').value=''}renderSell()}});
 $('#plist').addEventListener('click',e=>{const r=e.target.closest('[data-rcp]');if(r){openRecipe(r.dataset.rcp);return}const b=e.target.closest('[data-add]');if(b)addToCart(b.dataset.add)});
 $('#lines').addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(!i&&!d)return;pending=null;
- if(i)cart[+i.dataset.inc].qty++;if(d){const k=+d.dataset.dec;if(--cart[k].qty<=0)cart.splice(k,1)}renderSell()});
-$('#clear').addEventListener('click',()=>{cart=[];pending=null;$('#recv').value='';$('#cust').value='';clearSplit();renderSell()});
+ if(i){cart[+i.dataset.inc].qty++;effect('pick');}if(d){const k=+d.dataset.dec;if(--cart[k].qty<=0)cart.splice(k,1)}priceChanged();renderSell()});
+$('#clear').addEventListener('click',()=>{cancelPriceTimer();stopSpeech();cart=[];pending=null;$('#recv').value='';$('#cust').value='';clearSplit();renderSell()});
 $('#pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pay=b.dataset.p;pending=null;renderSell();if(pay==='credit')$('#cust').focus()}});
 for(const id of ['#splitCash','#splitTransfer','#splitRecv'])$(id).addEventListener('input',()=>{pending=null;renderSell()});
 $('#cust').addEventListener('input',()=>{pending=null;renderSell()});
@@ -1591,10 +1660,10 @@ async function showQR(amount){
  $('#qrImg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
  $('#qrAmt').textContent='฿'+(+amount).toLocaleString('th-TH',{minimumFractionDigits:2});
  $('#qrName').textContent='พร้อมเพย์ '+(pp.name||'')+' · ตรวจยอดในแอปธนาคารก่อนกดยืนยัน';
- $('#qrBox').hidden=false;
+ $('#qrBox').hidden=false;qrVoiceAmount=Number(amount);sayAmount('qr',qrVoiceAmount);
  return new Promise(r=>qrResolve=r);
 }
-function qrDone(v){$('#qrBox').hidden=true;if(qrResolve){qrResolve(v);qrResolve=null}}
+function qrDone(v){$('#qrBox').hidden=true;qrVoiceAmount=0;if(!v)stopSpeech();if(qrResolve){qrResolve(v);qrResolve=null}}
 $('#qrOk').addEventListener('click',()=>qrDone(true));
 $('#qrCancel').addEventListener('click',()=>qrDone(false));
 $('#ppId').value=pp.id||'';$('#ppName').value=pp.name||'';
@@ -1679,7 +1748,7 @@ function layoutProducts(){return data.products.filter(p=>(p.cat||'อื่น�
 function renderLayout(){if(!layoutDraft)return;const cats=layoutDraft.cats,old=$('#layoutCat').value;$('#layoutCat').innerHTML=cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cats.includes(old))$('#layoutCat').value=old;$('#layoutCats').innerHTML=cats.map((c,i)=>`<div class="v3sort" draggable="true" data-sort="cat" data-id="${esc(c)}"><b>☰ ${esc(c)}</b><input aria-label="อิโมจิหมวด" data-emo value="${esc(layoutDraft.category[c]?.emo??'')}" placeholder="อัตโนมัติ"><input aria-label="สีหมวด" data-col type="color" value="${layoutDraft.category[c]?.col||catColor(c)}">${arrows(i,cats.length)}</div>`).join('');const ps=layoutProducts();$('#layoutItems').innerHTML=ps.map((p,i)=>`<div class="v3sort" draggable="true" data-sort="prod" data-id="${esc(p.id)}"><b>☰ ${esc(p.name)}</b><input aria-label="อิโมจิสินค้า" data-emo value="${esc(layoutDraft.products[p.id]?.emo??'')}" placeholder="อัตโนมัติ"><span></span>${arrows(i,ps.length)}</div>`).join('');}
 function reorder(kind,id,to){const arr=kind==='cat'?[...layoutDraft.cats]:layoutProducts().map(p=>p.id),i=arr.indexOf(id);if(i<0||to<0||to>=arr.length)return;arr.splice(i,1);arr.splice(to,0,id);if(kind==='cat')layoutDraft.cats=arr;else arr.forEach((id,j)=>layoutDraft.products[id].rank=j);renderLayout();}
 let drag=null;for(const id of ['layoutCats','layoutItems']){const el=$('#'+id);el.oninput=e=>{const r=e.target.closest('[data-sort]');if(!r)return;const x=r.dataset.sort==='cat'?layoutDraft.category[r.dataset.id]:layoutDraft.products[r.dataset.id];if(e.target.hasAttribute('data-emo')){if(e.target.value.trim())x.emo=e.target.value.trim();else delete x.emo;}if(e.target.hasAttribute('data-col'))x.col=e.target.value;};el.onclick=e=>{const b=e.target.closest('[data-move]'),r=e.target.closest('[data-sort]');if(!b||!r)return;const a=r.dataset.sort==='cat'?layoutDraft.cats:layoutProducts().map(p=>p.id);reorder(r.dataset.sort,r.dataset.id,a.indexOf(r.dataset.id)+Number(b.dataset.move));};el.ondragstart=e=>{const r=e.target.closest('[data-sort]');if(!r)return;drag={kind:r.dataset.sort,id:r.dataset.id};e.dataTransfer.setData('text/plain',r.dataset.id)};el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();const r=e.target.closest('[data-sort]');if(!r||!drag||r.dataset.sort!==drag.kind)return;const a=drag.kind==='cat'?layoutDraft.cats:layoutProducts().map(p=>p.id);reorder(drag.kind,drag.id,a.indexOf(r.dataset.id));drag=null;};}
-$('#layoutCat').onchange=renderLayout;$('#layoutEmoji').onchange=()=>layoutDraft.emoji=$('#layoutEmoji').checked;$('#layoutSave').onclick=async()=>{try{if(cfg.url&&!data.posV3)throw new Error('อัปเดต Code.gs ก่อน');await save('saveLayout',{layout:cleanLayout(layoutDraft),base:layoutBase},'บันทึกหน้าขายแล้ว');openLayout()}catch(e){toast(e.message)}};$('#layoutReset').onclick=()=>{const old=layout,base=layoutBase;layout=null;openLayout();layout=old;layoutBase=base;toast('คืนค่าแบบร่างแล้ว กดบันทึกเพื่อใช้จริง')};for(const [id,k] of [['fastMode','fast'],['fastSlip','slip'],['fastSound','sound']]){$('#'+id).checked=fastCfg[k];$('#'+id).onchange=()=>{fastCfg[k]=$('#'+id).checked;LS.set('pos-fast',fastCfg)}};
+$('#layoutCat').onchange=renderLayout;$('#layoutEmoji').onchange=()=>layoutDraft.emoji=$('#layoutEmoji').checked;$('#layoutSave').onclick=async()=>{try{if(cfg.url&&!data.posV3)throw new Error('อัปเดต Code.gs ก่อน');await save('saveLayout',{layout:cleanLayout(layoutDraft),base:layoutBase},'บันทึกหน้าขายแล้ว');openLayout()}catch(e){toast(e.message)}};$('#layoutReset').onclick=()=>{const old=layout,base=layoutBase;layout=null;openLayout();layout=old;layoutBase=base;toast('คืนค่าแบบร่างแล้ว กดบันทึกเพื่อใช้จริง')};for(const [id,k] of [['fastMode','fast'],['fastSlip','slip']]){$('#'+id).checked=fastCfg[k];$('#'+id).onchange=()=>{fastCfg[k]=$('#'+id).checked;LS.set('pos-fast',fastCfg)}};
 
 /* อัปเดตข้อมูลจากเครื่องอื่นอัตโนมัติ */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
@@ -1691,7 +1760,7 @@ $('#cUrl').value=cfg.url||'';$('#cKey').value=cfg.key||'';
 baseData=JSON.parse(JSON.stringify(data));
 $('#sync').addEventListener('click',()=>{if(OUTBOX.length){if(!data.posV3)refreshCapability();else flushOutbox(true)}});$('#sync').style.cursor='pointer';
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(x){}
-go('home');obStatus();initQueue().then(async()=>{rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
+initSoundPanel();go('home');obStatus();initQueue().then(async()=>{rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
 }
 </script>
 </body>
