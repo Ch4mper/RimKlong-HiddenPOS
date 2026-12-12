@@ -1,5 +1,5 @@
 // ให้ระบบขายเปิดได้แม้ไม่มีอินเทอร์เน็ต (เก็บหน้าเว็บล่าสุดไว้ในเครื่อง)
-const C = 'pos-page-v3-1-sound';
+const C = 'pos-page-v3-2-analytics';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html'])).then(() => self.skipWaiting()));
 });

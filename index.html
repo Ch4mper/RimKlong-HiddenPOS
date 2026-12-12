@@ -142,6 +142,8 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.rowb{justify-content:flex-start}}
 .toast{z-index:15;pointer-events:none}.v3bill{padding:10px 0;border-bottom:1px solid var(--line)}.v3bill .sec{margin:0}.v3sort{display:grid;grid-template-columns:minmax(0,1fr) 80px 42px 44px 44px;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.v3sort button{padding:0}.v3sort input{padding:0 4px;min-height:40px}.v3sort b{font-size:14px}.v3sort[draggable=true]{cursor:grab}
 .voice-repeat{font:500 14px "IBM Plex Sans Thai",sans-serif;min-height:36px;padding:0 8px;vertical-align:middle}.sound-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#soundVolume{padding:0;accent-color:var(--red)}
+/* V3.2 analytics layout */
+.an-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.an-controls label{flex:1 1 140px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}.an-controls button{flex:0 1 auto}.an-scroll{overflow-x:auto;max-width:100%;margin:12px 0}.an-table{min-width:600px;font-size:14px}.an-table th,.an-table td{white-space:nowrap;text-align:right}.an-table th:first-child,.an-table td:first-child{text-align:left;white-space:normal;min-width:120px;position:sticky;left:0;background:var(--bg);box-shadow:2px 0 var(--line)}.an-bars{background:var(--card);border-radius:12px;padding:12px;margin:12px 0}.an-bars h3{margin:0 0 8px;font-size:16px}.an-bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(48px,auto);align-items:center;gap:8px;font-size:13px;margin:7px 0}.an-bar div{background:var(--line);height:10px;border-radius:5px;overflow:hidden}.an-bar i{display:block;height:100%;border-radius:5px}#anDetail{margin-top:18px}#anDetail h3{font-size:16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -326,7 +328,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 
  <section id="v-report" hidden>
   <div class="seg" id="rdept" style="margin:0 0 10px"><button data-rd="" aria-pressed="true">ภาพรวมทั้งร้าน</button><button data-rd="bottle" aria-pressed="false">Mart</button><button data-rd="brew" aria-pressed="false">Café</button></div>
-  <div class="chips" id="rtabs" style="padding-top:0;margin-bottom:6px;flex-wrap:wrap"><button data-rt="day" aria-pressed="true">รายวัน</button><button data-rt="mon" aria-pressed="false">รายเดือน</button><button data-rt="exp" aria-pressed="false">ค่าใช้จ่าย / ของเสีย</button><button data-rt="dept" aria-pressed="false">แยกแผนก/ช่องทาง</button><button data-rt="inv" aria-pressed="false">คืนทุน</button></div>
+  <div class="chips" id="rtabs" style="padding-top:0;margin-bottom:6px;flex-wrap:wrap"><button data-rt="day" aria-pressed="true">รายวัน</button><button data-rt="mon" aria-pressed="false">รายเดือน</button><button data-rt="analytics" aria-pressed="false">วิเคราะห์สินค้า</button><button data-rt="exp" aria-pressed="false">ค่าใช้จ่าย / ของเสีย</button><button data-rt="dept" aria-pressed="false">แยกแผนก/ช่องทาง</button><button data-rt="inv" aria-pressed="false">คืนทุน</button></div>
   <div data-rp="day">
    <div class="sec"><h2>สรุปยอดขายรายวัน</h2><input type="date" id="day" style="max-width:200px"></div>
    <div class="kpis" id="kpis"></div>
@@ -345,6 +347,18 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    </details>
    <div style="margin-top:18px"><b>ยอดขายสะสมปีนี้</b> <span class="num" id="ytdTxt"></span><div class="ytd"><i id="ytdBar"></i></div><p class="hint">เทียบเกณฑ์ต้องจด VAT 1.8 ล้านบาท/ปี</p></div>
    <p class="hint" id="rangeNote"></p>
+  </div>
+  <div data-rp="analytics" hidden>
+   <div class="sec"><h2>วิเคราะห์สินค้าและวัตถุดิบ</h2></div>
+   <p class="hint">ทั้งร้าน · รวมทุกช่องทางขาย · ไม่รวมบิลยกเลิก · ไม่รวมการรับชำระหนี้เป็นยอดขายใหม่</p>
+   <div class="an-controls"><label>ช่วงเวลา<select id="anMode"><option value="month">รายเดือน</option><option value="day">รายวัน</option><option value="year">รายปี</option></select></label><label id="anPeriodLabel">เลือกเดือน<input id="anPeriod" type="month"></label><button id="anLoad" class="pri">ดูรายงาน / รีเฟรช</button></div>
+   <p id="anStatus" class="hint" role="status" aria-live="polite">เลือกช่วงเวลาเพื่อดูรายงาน</p>
+   <div id="anBody" hidden>
+    <div class="chips" id="anTabs"><button data-an="sales" aria-pressed="true">ยอดขายและกำไร</button><button data-an="usage" aria-pressed="false">การใช้วัตถุดิบ</button><button data-an="ice" aria-pressed="false">น้ำแข็ง</button><button data-an="plan" aria-pressed="false">วางแผนซื้อ</button></div>
+    <div id="anFilters" class="an-controls"><label>หมวด<select id="anCat"></select></label><label>ค้นหาสินค้า<input id="anSearch" placeholder="ชื่อสินค้า"></label><label>เรียงตาม<select id="anSort"></select></label></div>
+    <div id="anPlanOptions" class="an-controls" hidden><label>สำรองให้พอ (วัน)<input id="anDays" type="number" min="1" max="90" step="1" value="7"></label><label>เวลารอสินค้า (วัน)<input id="anLead" type="number" min="0" max="90" step="1" value="0"></label><label>เผื่อเพิ่ม (วัน)<input id="anBuffer" type="number" min="0" max="90" step="1" value="0"></label></div>
+    <div id="anKpis" class="kpis"></div><div id="anNote" class="hint"></div><div id="anChart"></div><div id="anRows" class="an-scroll"></div><div id="anDetail"></div>
+   </div>
   </div>
   <div data-rp="exp" hidden>
    <div class="sec"><h2>ค่าใช้จ่ายและของเสีย</h2><input type="month" id="mon2" style="max-width:200px"></div>
@@ -1135,7 +1149,7 @@ function renderHome(){
  $('#homeDate').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function render(){
- renderRecent();
+ anStatus();renderRecent();
  const low=data.products.filter(p=>!isNS(p)&&p.stock<=p.min).length;
  $('#lowBadge').hidden=!low;$('#lowBadge').textContent=low;
  const nd=balances().filter(c=>c.bal>0).length;$('#debtBadge').hidden=!nd;$('#debtBadge').textContent=nd;
@@ -1401,7 +1415,7 @@ $('#chForm').addEventListener('submit',e=>{e.preventDefault();
  LS.set('pos-dept',dcfg);if(document.activeElement)document.activeElement.blur();$('#chMsg').textContent='บันทึกแล้ว ✓ (เก็บในเครื่องนี้ ต้องตั้งทุกเครื่องที่ใช้ขาย)';render()});
 $('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;const k=b.dataset.rt;
  document.querySelectorAll('#rtabs [data-rt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rt===k));
- document.querySelectorAll('#v-report [data-rp]').forEach(x=>x.hidden=x.dataset.rp!==k);window.scrollTo(0,0)});
+ document.querySelectorAll('#v-report [data-rp]').forEach(x=>x.hidden=x.dataset.rp!==k);if(k==='analytics'){anStatus();if(!anReport&&!anLoading)loadAnalytics();}window.scrollTo(0,0)});
 $('#eday').value=dkey(Date.now());$('#eday').addEventListener('change',renderExp);
 $('#cday').value=dkey(Date.now());$('#cday').addEventListener('change',renderCash);
 $('#cmon').addEventListener('change',renderCash);
@@ -1458,8 +1472,8 @@ const DEMO_ITEMS=[['เบียร์ลีโอ กระป๋อง 490ml',
  ['ชาไทยเย็น','น้ำชง',35,0,0],['ชาเขียวเย็น','น้ำชง',35,0,0],['กาแฟเย็น','น้ำชง',40,0,0],['โกโก้เย็น','น้ำชง',35,0,0],['อิตาเลียนโซดา','น้ำชง',30,0,0],
  ['ผงชาไทย 400g','วัตถุดิบน้ำชง',0,95,4,1],['ผงชาเขียว 200g','วัตถุดิบน้ำชง',0,120,3,1],['กาแฟผง 500g','วัตถุดิบน้ำชง',0,210,2,1],['ผงโกโก้ 500g','วัตถุดิบน้ำชง',0,160,2,1],['นมข้นหวาน กระป๋อง','วัตถุดิบน้ำชง',0,26,12,3],['นมจืด 1L','วัตถุดิบน้ำชง',0,48,6,2],['ไซรัปผลไม้ ขวด','วัตถุดิบน้ำชง',0,89,3,1],['แก้ว+ฝา แพ็ก 50','วัตถุดิบน้ำชง',0,95,4,1]];
 function lotsSorted(D,pid){return D.lots.filter(l=>l.pid===pid&&l.qty>0).sort((a,b)=>a.t-b.t)}
-function consumeLine(D,P,l){const p=P(l.pid),q=+l.qty||0,o={...l};delete o.lots;delete o.parts;if(!p)return [{...o,cost:+l.cost||0},(+l.cost||0)*q];
- if(p.parts&&p.parts.length){let lc=0;const lots=[],parts=[];for(const x of p.parts){const pp=P(x.pid),n=(+x.qty||0)*q;if(!pp||!n)continue;parts.push({pid:pp.id,qty:+x.qty});pp.stock-=n;if(+pp.min<0)continue;const u=takeLots(D,pp.id,n,pp.cost);lots.push(...u);lc+=u.reduce((a,y)=>a+y.qty*y.unit,0)}p.stock-=q;return [{...o,cost:q?Math.round(lc/q*100)/100:0,lots,parts},lc]}
+function consumeLine(D,P,l){const p=P(l.pid),q=+l.qty||0,o={...l};delete o.lots;delete o.parts;if(p){o.reportCat=p.cat||'อื่นๆ';o.reportBundle=!!(p.parts&&p.parts.length);}if(!p)return [{...o,cost:+l.cost||0},(+l.cost||0)*q];
+ if(p.parts&&p.parts.length){let lc=0;const lots=[],parts=[];for(const x of p.parts){const pp=P(x.pid),n=(+x.qty||0)*q;if(!pp||!n)continue;parts.push({pid:pp.id,qty:+x.qty,name:pp.name,cat:pp.cat});pp.stock-=n;if(+pp.min<0)continue;const u=takeLots(D,pp.id,n,pp.cost);lots.push(...u);lc+=u.reduce((a,y)=>a+y.qty*y.unit,0)}p.stock-=q;return [{...o,cost:q?Math.round(lc/q*100)/100:0,lots,parts},lc]}
  p.stock-=q;if(+p.min<0)return [{...o,cost:0},0];const u=takeLots(D,p.id,q,p.cost),lc=u.reduce((a,y)=>a+y.qty*y.unit,0);return [{...o,cost:q?Math.round(lc/q*100)/100:0,lots:u},lc]}
 function cleanParts(D,id,arr){return (Array.isArray(arr)?arr:[]).map(y=>({pid:String(y.pid||''),qty:+y.qty||0})).filter(y=>y.qty>0&&y.pid!==id&&D.products.some(p=>p.id===y.pid&&!(p.parts&&p.parts.length)))}
 function takeLots(D,pid,q,fb){const u=[];for(const l of lotsSorted(D,pid)){if(q<=0)break;const t=Math.min(q,l.qty);l.qty-=t;q-=t;u.push({lot:l.id,rid:l.rid,qty:t,unit:l.unit})}
@@ -1709,7 +1723,7 @@ $('#pcancel').addEventListener('click',()=>setSub('list'));
 /* ---------- ของเหลือ ---------- */
 let lf='ทั้งหมด';
 const lSt=p=>(+p.stock||0)<=0?'out':(+p.stock||0)<=(+p.min||0)?'low':'ok';
-function lSold(){const m={},now=Date.now();for(const s of data.sales){if(s.void||now-s.t>14*864e5)continue;for(const l of s.items)m[l.pid]=(m[l.pid]||0)+(+l.qty||0)}return m}
+function lSold(){const m=Object.create(null),now=Date.now();for(const s of data.sales){if(s.void||now-s.t>14*864e5)continue;for(const l of s.items){const q=+l.qty||0,parts=Array.isArray(l.parts)?l.parts:[];if(parts.length){for(const x of parts)if(x.pid&&+x.qty>0)m[x.pid]=(m[x.pid]||0)+q*+x.qty;}else if(l.reportBundle!==true)m[l.pid]=(m[l.pid]||0)+q;}}return m}
 function lPack(p){const per=+PACK[p.id]||0,st=+p.stock||0;if(per<=1||st<=0)return '';const a=Math.floor(st/per),b=r2(st-a*per);return '≈ '+[a?a+' ลัง':'',b?fm(b)+' ชิ้น':''].filter(Boolean).join(' ')}
 function renderLeft(){
  const all=prods().filter(p=>!isNS(p)&&(!sdp||deptOf(p)===sdp)),sold=lSold(),q=$('#lq').value.trim().toLowerCase();
@@ -1720,9 +1734,9 @@ function renderLeft(){
  const ps=all.filter(p=>(!q||p.name.toLowerCase().includes(q)||String(p.code||'')===q)&&(lf==='ทั้งหมด'||(lf==='หมดแล้ว'?lSt(p)==='out':lf==='ใกล้หมด'?lSt(p)==='low':(p.cat||'อื่นๆ')===lf)));
  const ord={out:0,low:1,ok:2},g=new Map();ps.forEach(p=>{const c=p.cat||'อื่นๆ';if(!g.has(c))g.set(c,[]);g.get(c).push(p)});
  $('#llist').innerHTML=ps.length?[...g].map(([c,list])=>`<div class="lg"><span>${esc(c)}</span><small>${list.length} รายการ</small></div>`+list.sort((a,b)=>ord[lSt(a)]-ord[lSt(b)]||a.name.localeCompare(b.name,'th')).map(p=>{const s=lSt(p),avg=(sold[p.id]||0)/14,st=+p.stock||0,pk=lPack(p);
-  const info=[pk,avg>0?`ขายวันละ ~${fm(Math.round(avg*10)/10)}${st>0?` · พออีก ~${Math.max(0,Math.floor(st/avg))} วัน`:''}`:'ยังไม่มียอดขาย 14 วันล่าสุด',`แจ้งเตือนเมื่อเหลือ ≤ ${fm(p.min)}`].filter(Boolean).join(' · ');
+  const info=[pk,avg>0?`ใช้/ขายวันละ ~${fm(Math.round(avg*10)/10)}${st>0?` · พออีก ~${Math.max(0,Math.floor(st/avg))} วัน`:''}`:'ยังไม่พบการขาย/ใช้ 14 วันล่าสุด',`แจ้งเตือนเมื่อเหลือ ≤ ${fm(p.min)}`].filter(Boolean).join(' · ');
   return `<div class="lv ${s}"><div><b>${esc(p.name)}</b>${s==='out'?'<span class="lt">หมดแล้ว</span>':s==='low'?'<span class="lt">ใกล้หมด</span>':''}<small class="hint">${info}</small></div><div class="lvn"><b class="num">${fm(st)}</b><small>ชิ้น</small></div></div>`}).join('')).join(''):'<p class="empty">ไม่มีสินค้าในรายการนี้</p>';
- const ns=data.products.filter(isNS).length;$('#lnote').textContent=(ns?`ไม่แสดงสินค้าที่ไม่นับสต็อก ${ns} รายการ (เช่น น้ำแข็ง เมนูคาเฟ่) · `:'')+'“พออีกกี่วัน” คิดจากยอดขายเฉลี่ย 14 วันล่าสุด · จำนวนลังคิดจากชิ้นต่อลังที่เคยใส่ตอนรับของเข้า';
+ const ns=data.products.filter(isNS).length;$('#lnote').textContent=(ns?`ไม่แสดงสินค้าที่ไม่นับสต็อก ${ns} รายการ (เช่น น้ำแข็ง เมนูคาเฟ่) · `:'')+'“พออีกกี่วัน” คิดจากยอดขายตรงและการใช้ในเมนูชุดเฉลี่ย 14 วันล่าสุด · จำนวนลังคิดจากชิ้นต่อลังที่เคยใส่ตอนรับของเข้า';
 }
 $('#lq').addEventListener('input',renderLeft);
 $('#lf').addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(b){lf=b.dataset.lf;renderLeft()}});
@@ -1760,6 +1774,84 @@ $('#cUrl').value=cfg.url||'';$('#cKey').value=cfg.key||'';
 baseData=JSON.parse(JSON.stringify(data));
 $('#sync').addEventListener('click',()=>{if(OUTBOX.length){if(!data.posV3)refreshCapability();else flushOutbox(true)}});$('#sync').style.cursor='pointer';
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(x){}
+/* V3.2: read-only product analytics; shared with offline demo */
+function analyticsReport(S,E,P,mode,key,now){
+ const day=t=>new Date(Number(t)+25200000).toISOString().slice(0,10), today=day(now), dayMs=86400000;
+ const dt=k=>Date.parse(k+'T00:00:00Z'), str=t=>new Date(t).toISOString().slice(0,10), shift=(k,n)=>str(dt(k)+n*dayMs);
+ const match={day:/^\d{4}-\d{2}-\d{2}$/,month:/^\d{4}-\d{2}$/,year:/^\d{4}$/};
+ if(!match[mode]||!match[mode].test(key))throw new Error('ช่วงวันที่ไม่ถูกต้อง');
+ const start=mode==='day'?key:mode==='month'?key+'-01':key+'-01-01';
+ if(!Number.isFinite(dt(start))||str(dt(start))!==start||start<'2000-01-01'||start>today)throw new Error('ช่วงวันที่ไม่ถูกต้องหรืออยู่ในอนาคต');
+ const d=new Date(dt(start)), end=mode==='day'?shift(start,1):mode==='month'?str(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)):str(Date.UTC(d.getUTCFullYear()+1,0,1));
+ const stop=end>shift(today,1)?shift(today,1):end, days=(dt(stop)-dt(start))/dayMs;
+ const prevStart=mode==='day'?shift(start,-1):mode==='month'?str(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1)):str(Date.UTC(d.getUTCFullYear()-1,0,1));
+ const prevStop=stop===end?start:([shift(prevStart,days),start].sort()[0]);
+ const pm=new Map(P.map(p=>[String(p.id),p])), num=v=>Number.isFinite(+v)?+v:0;
+ const valid=S.filter(s=>!s.void&&Number.isFinite(+s.t)&&Array.isArray(s.items));
+ const first=valid.reduce((a,s)=>{const k=day(s.t);return !a||k<a?k:a},'');
+ const inRange=(t,a,b)=>{if(!Number.isFinite(+t))return false;const k=day(t);return k>=a&&k<b};
+ const get=(m,id,info)=>{if(!m.has(id))m.set(id,{id,...info});return m.get(id)};
+ function aggregate(a,b){
+  const sale=new Map(),usage=new Map(),daily=new Map();let bills=0,revenue=0,billCost=0,missingParts=0,categoryFallback=0,missingCost=0,iceSales=0,iceQty=0,iceLineCost=0;
+  const use=(id,name,cat)=>get(usage,id,{name,cat,direct:0,bundle:0,menus:{},byDay:{}});
+  const useDaily=(u,k,q,kind)=>{if(mode==='year')return;const x=u.byDay[k]||(u.byDay[k]={day:k,direct:0,bundle:0});x[kind]+=q;};
+  for(const s of valid){if(!inRange(s.t,a,b))continue;bills++;revenue+=num(s.total);billCost+=num(s.cost);
+   const dy=get(daily,day(s.t),{revenue:0,cost:0,qty:0,bills:0,iceSales:0,iceExpense:0});dy.revenue+=num(s.total);dy.cost+=num(s.cost);dy.bills++;
+   for(const l of s.items){const q=num(l.qty);if(q<=0)continue;const id=String(l.pid||'name:'+l.name),p=pm.get(id),name=l.name||p?.name||id,cat=l.reportCat||l.cat||p?.cat||'ไม่ทราบหมวด';if(!l.reportCat&&!l.cat)categoryFallback++;
+    const v=q*num(l.price),lc=Array.isArray(l.lots)&&l.lots.length?l.lots.reduce((z,x)=>z+num(x.qty)*num(x.unit),0):q*num(l.cost);
+    const r=get(sale,id,{name,cat,qty:0,revenue:0,cost:0,zeroCostQty:0,bundleQty:0});r.qty+=q;r.revenue+=v;r.cost+=lc;dy.qty+=q;if(!lc){r.zeroCostQty+=q;missingCost++;}
+    if(/^น้ำแข็ง/.test(cat)){iceSales+=v;iceQty+=q;iceLineCost+=lc;dy.iceSales+=v;}
+    const parts=Array.isArray(l.parts)?l.parts:[],isBundle=parts.length>0||l.reportBundle===true||(l.reportBundle!==false&&!!p?.parts?.length);
+    if(isBundle){r.bundleQty+=q;if(!parts.length)missingParts++;
+     for(const x of parts){const n=q*num(x.qty);if(!x.pid||n<=0){missingParts++;continue;}const xid=String(x.pid),xp=pm.get(xid),u=use(xid,x.name||xp?.name||xid,x.cat||xp?.cat||'ไม่ทราบหมวด');u.bundle+=n;useDaily(u,day(s.t),n,'bundle');const mk='id:'+id;const m=u.menus[mk]||(u.menus[mk]={name,qty:0});m.qty+=n;}
+    }else{const u=use(id,name,cat);u.direct+=q;useDaily(u,day(s.t),q,'direct');}
+   }
+  }
+  let iceExpense=0,iceCount=0;const iceRows=[];
+  for(const e of E){if(e.void||e.kind==='stock'||!/^น้ำแข็ง/.test(e.cat||'')||!inRange(e.t,a,b))continue;const amt=num(e.amt);iceExpense+=amt;iceCount++;const dy=get(daily,day(e.t),{revenue:0,cost:0,qty:0,bills:0,iceSales:0,iceExpense:0});dy.iceExpense+=amt;iceRows.push({day:day(e.t),desc:String(e.desc||''),amt});}
+  return {sales:[...sale.values()],usage:[...usage.values()].map(u=>({...u,menus:Object.values(u.menus),byDay:Object.values(u.byDay).sort((x,y)=>x.day.localeCompare(y.day))})),daily:[...daily.values()].sort((x,y)=>x.id.localeCompare(y.id)),bills,revenue,billCost,missingParts,categoryFallback,missingCost,ice:{sales:iceSales,qty:iceQty,lineCost:iceLineCost,expense:iceExpense,count:iceCount,rows:iceRows}};
+ }
+ const current=aggregate(start,stop),previous=aggregate(prevStart,prevStop),rollingStart=shift(today,-29),rolling=aggregate(rollingStart,shift(today,1));
+ const useMap=new Map(rolling.usage.map(u=>[u.id,u]));
+ const plan=P.filter(p=>+p.min>=0&&!(p.parts||[]).length).map(p=>{const u=useMap.get(String(p.id));return {id:String(p.id),name:p.name,cat:p.cat||'อื่นๆ',stock:num(p.stock),unitCost:num(p.cost),min:num(p.min),direct:u?.direct||0,bundle:u?.bundle||0};});
+ return {version:1,mode,key,start,stop,days,prevStart,prevStop,prevDays:(dt(prevStop)-dt(prevStart))/dayMs,today,first,generated:now,current,previous,plan,rollingStart,rollingMissing:rolling.missingParts};
+}
+
+/* V3.2 analytics UI. Independent read-only request: never replace baseData or OUTBOX. */
+let anReport=null,anView='sales',anToken=0,anSource='',anLoading=false;
+const anToday=()=>new Date(Date.now()+25200000).toISOString().slice(0,10);
+function anPeriodMode(){const m=$('#anMode').value,p=$('#anPeriod');p.type=m==='year'?'number':m==='day'?'date':'month';p.min=m==='year'?'2000':m==='day'?'2000-01-01':'2000-01';p.max=m==='year'?anToday().slice(0,4):m==='day'?anToday():anToday().slice(0,7);p.value=p.max;$('#anPeriodLabel').firstChild.textContent=m==='year'?'เลือกปี ค.ศ.':m==='day'?'เลือกวันที่':'เลือกเดือน';anReport=null;$('#anBody').hidden=true;$('#anStatus').textContent='กดดูรายงานเพื่อโหลดช่วงเวลาที่เลือก';}
+function anSourceKey(){return JSON.stringify([cfg.url||'',cfg.key||'']);}
+async function loadAnalytics(){const mode=$('#anMode').value,period=$('#anPeriod').value,source=anSourceKey(),token=++anToken,button=$('#anLoad');anLoading=true;button.disabled=true;$('#anBody').hidden=true;$('#anStatus').textContent='กำลังอ่านรายงาน… ยังขายสินค้าได้ตามปกติ';
+ try{let r;if(!cfg.url){const D=LS.get('pos-demo',null)||demoSeed();r=analyticsReport(D.sales||[],D.expenses||[],D.products||[],mode,period,Date.now());}
+  else{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),45000);try{const res=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'productAnalytics',key:cfg.key,mode,period}),signal:ctrl.signal});const j=await res.json();if(!j.ok||!j.analytics)throw new Error(j.error||'กรุณาอัปเดต Code.gs V3.2');r=j.analytics;}finally{clearTimeout(timer)}}
+  if(token!==anToken||source!==anSourceKey())return;anReport=r;anSource=source;$('#anBody').hidden=false;anSetView(anView);anStatus();
+ }catch(e){if(token===anToken){anReport=null;$('#anStatus').textContent='เปิดรายงานไม่ได้: '+e.message+' · ลองใหม่เมื่อออนไลน์หรืออัปเดต Code.gs V3.2';}}
+ finally{if(token===anToken){anLoading=false;button.disabled=false;anStatus();}}
+}
+function anStatus(){if(anLoading||!anReport)return;if(anSource!==anSourceKey()){anReport=null;$('#anBody').hidden=true;$('#anStatus').textContent='เปลี่ยนฐานข้อมูลแล้ว กรุณาโหลดรายงานใหม่';return;}const a=anReport;$('#anStatus').textContent=(cfg.url?'ข้อมูลที่บันทึกใน Google Sheets แล้ว':'ข้อมูลโหมดทดลอง')+' · '+new Date(a.generated).toLocaleString('th-TH')+(OUTBOX.length?' · ⚠ เครื่องนี้มี '+OUTBOX.length+' บิลรอส่ง ยังไม่รวมในรายงาน กรุณารีเฟรชหลังส่งครบ':'')+' · เป็นภาพ ณ เวลาที่โหลด กดรีเฟรชเพื่อดูข้อมูลล่าสุด';}
+const anN=n=>fm(Math.round((+n||0)*100)/100),anMoney=n=>'฿'+anN(n),anPct=(n,d)=>d?anN(n/d*100)+'%':'—',anChange=(a,b)=>b?((a-b)>=0?'+':'')+anN((a-b)/Math.abs(b)*100)+'%':a?'ใหม่':'—';
+function anSetView(v){anView=v;document.querySelectorAll('[data-an]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.an===v));$('#anFilters').hidden=v==='ice';$('#anPlanOptions').hidden=v!=='plan';const a=anReport;if(!a)return;const list=v==='sales'?[...a.current.sales,...a.previous.sales]:v==='usage'?[...a.current.usage,...a.previous.usage]:a.plan;const cats=[...new Set(list.map(x=>x.cat))].sort((a,b)=>a.localeCompare(b,'th'));$('#anCat').innerHTML='<option value="">ทุกหมวด</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');const opts=v==='sales'?[['profit','กำไรสูงสุด'],['revenue','ยอดขาย'],['qty','จำนวนขาย'],['margin','อัตรากำไร'],['name','ชื่อสินค้า']]:v==='usage'?[['used','ใช้รวม'],['bundle','ใช้ในเมนูชุด'],['direct','ขายตรง'],['name','ชื่อสินค้า']]:[['buy','แนะนำซื้อ'],['used','ใช้มาก'],['slow','ใช้ช้า / ไม่เคลื่อนไหว'],['value','มูลค่าสต็อกโดยประมาณ'],['name','ชื่อสินค้า']];$('#anSort').innerHTML=opts.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');renderAnalytics();}
+function anKpi(label,value,sub=''){return `<div class="kpi"><span>${esc(label)}</span><b class="num">${esc(value)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>`;}
+function anTable(head,rows){return `<table class="an-table"><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${head.length}" class="empty">ไม่มีข้อมูลในช่วงที่เลือก</td></tr>`}</tbody></table>`;}
+function anTd(v){return '<td>'+esc(v)+'</td>'}function anRow(values){return '<tr>'+values.map(anTd).join('')+'</tr>'}
+function anBars(list,label,value){const max=Math.max(1,...list.map(x=>Math.abs(value(x))));return list.length?`<div class="an-bars"><h3>${esc(label)}</h3>${list.map(x=>`<div class="an-bar"><span>${esc(x.name||x.id)}</span><div><i style="width:${Math.min(100,Math.abs(value(x))/max*100)}%;background:${value(x)<0?'var(--bad)':'var(--red)'}"></i></div><b class="num">${anN(value(x))}</b></div>`).join('')}</div>`:'';}
+function renderAnalytics(){const a=anReport;if(!a)return;anStatus();if(!anReport)return;const c=a.current,p=a.previous,view=anView,cat=$('#anCat').value,q=$('#anSearch').value.trim().toLowerCase(),sort=$('#anSort').value;
+ const filter=l=>l.filter(x=>(!cat||x.cat===cat)&&(!q||String(x.name).toLowerCase().includes(q)));const total=(l,k)=>l.reduce((s,x)=>s+(+x[k]||0),0),profits=x=>x.revenue-x.cost,used=x=>x.direct+x.bundle;let kp='',note='',chart='',rows='',detail='';
+ const range=`ช่วง ${a.start} ถึง ${new Date(Date.parse(a.stop+'T00:00:00Z')-86400000).toISOString().slice(0,10)} (${a.days} วัน) · เทียบช่วงก่อน ${a.prevStart} ถึง ${new Date(Date.parse(a.prevStop+'T00:00:00Z')-86400000).toISOString().slice(0,10)} (${a.prevDays} วัน)`;
+ const warnings=[c.missingParts?`${c.missingParts} รายการเมนูชุดไม่มีส่วนประกอบครบ จึงไม่เดาปริมาณย้อนหลัง`: '',c.categoryFallback?`${c.categoryFallback} รายการไม่ได้เก็บหมวด ณ วันขาย จึงใช้หมวดที่หาได้ในปัจจุบันหรือไม่ทราบหมวด`: '',a.first&&a.start<a.first?'ช่วงนี้เริ่มก่อนบิลแรกที่พบในฐานข้อมูล ไม่สามารถยืนยันความครบถ้วนของข้อมูลย้อนหลัง':''].filter(Boolean);
+ if(view==='sales'){const ids=new Set(c.sales.map(x=>x.id)),l=filter([...c.sales,...p.sales.filter(x=>!ids.has(x.id)).map(x=>({...x,qty:0,revenue:0,cost:0,zeroCostQty:0,bundleQty:0}))]),before=new Map(p.sales.map(x=>[x.id,x]));const metric=x=>sort==='profit'?profits(x):sort==='margin'?(x.revenue?profits(x)/x.revenue:-Infinity):+x[sort]||0;l.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'th'):metric(y)-metric(x)||x.name.localeCompare(y.name,'th'));const v=total(l,'revenue'),cost=total(l,'cost');kp=anKpi('ยอดขาย',anMoney(v))+anKpi('จำนวนขาย',anN(total(l,'qty')))+anKpi('ต้นทุนที่บันทึกในบิล',anMoney(cost))+anKpi('กำไรขั้นต้นตามต้นทุนบิล',anMoney(v-cost),anPct(v-cost,v));
+  note=range+' · ไม่ใช่กำไรสุทธิ: ไม่รวมค่าใช้จ่ายร้าน ค่าธรรมเนียมแอป ของเสีย หรือน้ำแข็งที่ลงรายจ่ายแยก'+(c.missingCost?' · มี '+c.missingCost+' รายการบิลที่ต้นทุนเป็น 0 (อาจยังไม่ได้บันทึกต้นทุนจริง)':'')+(!cat&&!q&&Math.abs(v-c.revenue)>0.01?' · ⚠ ผลรวมรายการต่างจากยอดรวมบิล '+anMoney(v-c.revenue):'')+(!cat&&!q&&Math.abs(cost-c.billCost)>0.01?' · ⚠ ต้นทุนรวมรายการต่างจากต้นทุนรวมบิล '+anMoney(cost-c.billCost):'');
+  chart=anBars([...l].sort((x,y)=>y.revenue-x.revenue).slice(0,8),'ยอดขายสูงสุด (บาท)',x=>x.revenue)+anBars([...l].sort((x,y)=>profits(y)-profits(x)).slice(0,8),'กำไรขั้นต้นสูงสุด (บาท)',profits);
+  rows=anTable(['สินค้า','หมวด','จำนวน','ยอดขาย ฿','ต้นทุน ฿','กำไร ฿','กำไร %','จำนวนช่วงก่อน','เปลี่ยนแปลง'],l.map(x=>anRow([x.name+(x.bundleQty?' (ชุด)':'')+(x.zeroCostQty?' *':''),x.cat,anN(x.qty),anN(x.revenue),anN(x.cost),anN(profits(x)),anPct(profits(x),x.revenue),anN(before.get(x.id)?.qty||0),anChange(x.qty,before.get(x.id)?.qty||0)])));
+  const cats=new Map();for(const x of l){const r=cats.get(x.cat)||{qty:0,revenue:0,cost:0};r.qty+=x.qty;r.revenue+=x.revenue;r.cost+=x.cost;cats.set(x.cat,r);}detail='<h3>รวมตามหมวด</h3><div class="an-scroll">'+anTable(['หมวด','จำนวน','ยอดขาย ฿','ต้นทุน ฿','กำไร ฿'],[...cats].map(([k,x])=>anRow([k,anN(x.qty),anN(x.revenue),anN(x.cost),anN(profits(x))])))+'</div><details class="tgt"><summary>ยอดรายวันทั้งร้าน</summary><div class="an-scroll">'+anTable(['วัน','จำนวนบิล','จำนวนขาย','ยอดขาย ฿','ต้นทุนบิล ฿','กำไรขั้นต้น ฿'],c.daily.map(x=>anRow([x.id,x.bills,anN(x.qty),anN(x.revenue),anN(x.cost),anN(x.revenue-x.cost)])))+'</div></details>';
+ }else if(view==='usage'){const ids=new Set(c.usage.map(x=>x.id)),l=filter([...c.usage,...p.usage.filter(x=>!ids.has(x.id)).map(x=>({...x,direct:0,bundle:0,menus:[],byDay:[]}))]),before=new Map(p.usage.map(x=>[x.id,x]));l.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'th'):(sort==='used'?used(y)-used(x):y[sort]-x[sort])||x.name.localeCompare(y.name,'th'));kp=anKpi('รายการที่ใช้',anN(l.length))+anKpi('ขายตรง (หน่วย)',anN(total(l,'direct')))+anKpi('ใช้ในเมนูชุด (หน่วย)',anN(total(l,'bundle')))+anKpi('ใช้รวม (หน่วย)',anN(l.reduce((s,x)=>s+used(x),0)));note=range+' · หน่วยตามสินค้า/วัตถุดิบแต่ละรายการ ไม่ใช่ยอดขายหรือยอดสต็อกทั้งหมด (ไม่รวมของเสียหรือปรับสต็อก) · เมนูชุดนับเฉพาะวัตถุดิบจริง ไม่บวกจำนวนชุดซ้ำ';chart=anBars([...l].sort((x,y)=>used(y)-used(x)).slice(0,10),'ใช้สินค้ามากที่สุด (หน่วย)',used);rows=anTable(['สินค้า / วัตถุดิบ','ขายตรง','ใช้ในชุด','ใช้รวม','เฉลี่ย/วัน','ใช้ช่วงก่อน','เปลี่ยนแปลง'],l.map(x=>anRow([x.name,anN(x.direct),anN(x.bundle),anN(used(x)),anN(used(x)/a.days),anN(before.has(x.id)?used(before.get(x.id)):0),anChange(used(x),before.has(x.id)?used(before.get(x.id)):0)])));detail='<h3>ใช้ในเมนูใดบ้าง</h3>'+l.filter(x=>x.menus.length||x.byDay?.length).map(x=>`<details class="tgt"><summary>${esc(x.name)} · ใช้ในชุด ${anN(x.bundle)} หน่วย</summary><p>ขายโดยตรง ${anN(x.direct)} หน่วย</p>${[...x.menus].sort((a,b)=>b.qty-a.qty).map(m=>`<div class="er"><span>${esc(m.name)}</span><b class="num">${anN(m.qty)}</b></div>`).join('')}${x.byDay?.length?'<h4>การใช้รายวัน</h4><div class="an-scroll">'+anTable(['วันที่','ขายตรง','ใช้ในชุด','รวม'],x.byDay.map(d=>anRow([d.day,anN(d.direct),anN(d.bundle),anN(d.direct+d.bundle)])))+'</div>':''}</details>`).join('');
+ }else if(view==='ice'){const x=c.ice,y=p.ice,diff=x.sales-x.expense;kp=anKpi('ขายน้ำแข็ง',anMoney(x.sales),anN(x.qty)+' หน่วย')+anKpi('รายจ่ายน้ำแข็ง',anMoney(x.expense),x.count+' รายการ')+anKpi('ยอดขาย − รายจ่าย',anMoney(diff),anPct(diff,x.sales))+anKpi('ต้นทุนที่บันทึกในบิลน้ำแข็ง',anMoney(x.lineCost));note=range+' · ส่วนต่างเป็นตัวชี้วัดความคุ้มค่าโดยประมาณ ไม่ใช่กำไรสุทธิ ไม่หักรายจ่ายซ้ำกับต้นทุนในบิล และไม่จัดสรรน้ำแข็งที่ใช้ชงเครื่องดื่ม/ละลาย/เหลือข้ามเดือน · รายจ่ายเฉพาะหมวดขึ้นต้นด้วยน้ำแข็งที่ไม่ใช่รับสินค้าเข้าสต็อก'+(x.lineCost?' · ⚠ พบต้นทุนในบิลน้ำแข็งด้วย ให้ตรวจสอบว่าซ้ำกับรายจ่ายหรือไม่':'')+(!x.count?' · ⚠ ไม่พบรายจ่ายน้ำแข็งในช่วงนี้ ไม่ควรสรุปว่าไม่มีต้นทุน':'');chart=anBars([{name:'ยอดขายน้ำแข็ง',v:x.sales},{name:'รายจ่ายน้ำแข็ง',v:x.expense}],'ยอดขายและรายจ่าย (บาท)',z=>z.v);rows=anTable(['รายการ','ช่วงนี้ ฿','ช่วงก่อน ฿'],[anRow(['ยอดขาย',anN(x.sales),anN(y.sales)]),anRow(['รายจ่าย',anN(x.expense),anN(y.expense)]),anRow(['ส่วนต่าง',anN(diff),anN(y.sales-y.expense)])]);detail='<h3>น้ำแข็งรายวัน</h3><div class="an-scroll">'+anTable(['วัน','ขาย ฿','รายจ่าย ฿','ส่วนต่าง ฿'],c.daily.filter(d=>d.iceSales||d.iceExpense).map(d=>anRow([d.id,anN(d.iceSales),anN(d.iceExpense),anN(d.iceSales-d.iceExpense)])))+'</div><details class="tgt"><summary>รายการซื้อน้ำแข็ง ('+x.count+' รายการ)</summary><div class="an-scroll">'+anTable(['วัน','รายการ','บาท'],x.rows.map(r=>anRow([r.day,r.desc,anN(r.amt)])))+'</div></details>';
+ }else{const num=(id,min,max)=>Math.max(min,Math.min(max,Math.floor(Number($('#'+id).value)||min))),target=num('anDays',1,90)+num('anLead',0,90)+num('anBuffer',0,90);const l=filter(a.plan).map(x=>{const avg=used(x)/30;return {...x,avg,buy:Math.max(0,Math.ceil(Math.max(x.min,avg*target)-x.stock)),value:Math.max(0,x.stock)*x.unitCost};});l.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'th'):sort==='used'?used(y)-used(x):sort==='slow'?used(x)-used(y)||y.value-x.value:y[sort]-x[sort]);kp=anKpi('ควรเติมสินค้า',anN(l.filter(x=>x.buy>0).length)+' รายการ')+anKpi('งบเติมโดยประมาณ',anMoney(l.reduce((s,x)=>s+x.buy*x.unitCost,0)))+anKpi('ไม่มีการใช้ใน 30 วัน',anN(l.filter(x=>!used(x)&&x.stock>0).length)+' รายการ')+anKpi('มูลค่าสต็อกโดยประมาณ',anMoney(total(l,'value')));note='ใช้ข้อมูล 30 วันปฏิทินล่าสุด ('+a.rollingStart+' ถึง '+a.today+') รวมวันนี้ที่ยังไม่สิ้นวัน ไม่ขึ้นกับเดือนที่เลือก · สต็อก ณ เวลาโหลด · เป้าหมาย '+target+' วัน หรือขั้นต่ำที่ตั้งไว้ (แล้วแต่ค่าใดสูงกว่า) · มูลค่าใช้ต้นทุนต่อหน่วยปัจจุบัน ไม่ใช่มูลค่า FIFO ทุกล็อต · ไม่รวมสินค้าที่ไม่นับสต็อกหรือเมนูชุด'+(a.rollingMissing?' · ⚠ พบเมนูชุดที่ไม่มีข้อมูลวัตถุดิบ '+a.rollingMissing+' รายการ ทำให้ยอดใช้อาจต่ำกว่าจริง':'')+(!a.first||a.first>a.rollingStart?' · ⚠ มีประวัติขายที่พบไม่ถึง 30 วัน ค่าเฉลี่ยอาจต่ำกว่าจริง':'');rows=anTable(['สินค้า','ขายตรง 30 วัน','ใช้ในชุด','ใช้รวม','เฉลี่ย/วัน','คงเหลือ','พออีก (วัน)','แนะนำซื้อ','งบ ฿','มูลค่าคงเหลือ ฿'],l.map(x=>anRow([x.name,anN(x.direct),anN(x.bundle),anN(used(x)),anN(x.avg),anN(x.stock),x.avg?anN(Math.max(0,x.stock)/x.avg):'—',anN(x.buy),anN(x.buy*x.unitCost),anN(x.value)])));detail='<p class="hint">ใช้เป็นข้อมูลช่วยตัดสินใจเท่านั้น ควรตรวจสต็อกจริง ขนาดลัง เงินทุน และฤดูกาลก่อนสั่งซื้อ</p>';}
+ $('#anKpis').innerHTML=kp;$('#anNote').textContent=note+(warnings.length?' · ⚠ '+warnings.join(' · '):'');$('#anChart').innerHTML=chart;$('#anRows').innerHTML=rows;$('#anDetail').innerHTML=detail;
+}
+$('#anMode').addEventListener('change',()=>{anToken++;anLoading=false;$('#anLoad').disabled=false;anPeriodMode();});$('#anPeriod').addEventListener('change',()=>{anToken++;anLoading=false;$('#anLoad').disabled=false;anReport=null;$('#anBody').hidden=true;$('#anStatus').textContent='กดดูรายงานเพื่อโหลดช่วงเวลาใหม่';});$('#anLoad').onclick=loadAnalytics;$('#anTabs').onclick=e=>{const b=e.target.closest('[data-an]');if(b)anSetView(b.dataset.an);};for(const id of ['anCat','anSort','anSearch','anDays','anLead','anBuffer'])$('#'+id).addEventListener(id==='anCat'||id==='anSort'?'change':'input',renderAnalytics);anPeriodMode();
+
 initSoundPanel();go('home');obStatus();initQueue().then(async()=>{rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
 }
 </script>
