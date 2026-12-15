@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#006AA7">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>พิกัดลับริมคลอง · ระบบขาย</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;700&display=swap" rel="stylesheet">
@@ -162,6 +164,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
   <button data-tab="setup">ตั้งค่า</button>
  </nav>
 </header>
+<div id="draftAlert" hidden role="status" aria-live="polite" style="background:var(--card);border-bottom:2px solid var(--gold);padding:10px max(4vw,14px);display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b id="draftAlertText" style="flex:1"></b><button id="draftBack" type="button" class="pri">กลับไปคิดเงิน</button></div>
 <main>
  <div id="demoBar" class="demo" hidden>โหมดทดลอง · ข้อมูลเก็บในเครื่องนี้เท่านั้น ลองขาย เพิ่มสินค้า หรือเงินเชื่อได้เต็มที่ · <button data-go="setup" data-st="data">เชื่อม Google Sheets</button></div>
  <section id="v-home" class="home">
@@ -390,7 +393,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
   <div id="drList"></div>
  </section>
  <section id="v-setup" hidden>
-  <div class="chips" id="stabs" style="max-width:520px;margin:0 auto;flex-wrap:wrap"><button data-st="shop" aria-pressed="true">ร้านและการเงิน</button><button data-st="dept" aria-pressed="false">หมวด สี สัญลักษณ์</button><button data-st="ch" aria-pressed="false">ช่องทางขาย</button><button data-st="layout" aria-pressed="false">จัดการหน้าขาย</button><button data-st="sound" aria-pressed="false">เสียงแจ้งเตือน</button><button data-st="data" aria-pressed="false">เชื่อมต่อ/ข้อมูล</button></div>
+  <div class="chips" id="stabs" style="max-width:520px;margin:0 auto;flex-wrap:wrap"><button data-st="shop" aria-pressed="true">ร้านและการเงิน</button><button data-st="dept" aria-pressed="false">หมวด สี สัญลักษณ์</button><button data-st="ch" aria-pressed="false">ช่องทางขาย</button><button data-st="layout" aria-pressed="false">จัดการหน้าขาย</button><button data-st="sound" aria-pressed="false">เสียงแจ้งเตือน</button><button data-st="reminder" aria-pressed="false">เตือนลืมคิดเงิน</button><button data-st="data" aria-pressed="false">เชื่อมต่อ/ข้อมูล</button></div>
   <form class="setup" id="shopForm" data-sp="shop" style="margin-top:12px">
    <h2 style="margin:0 0 4px">ชื่อร้าน</h2>
    <p class="hint">ชื่อนี้ขึ้นบนแถบด้านบนและในใบเสร็จ ล็อกไว้ไม่ให้เผลอแก้ จะเปลี่ยนได้เฉพาะตรงนี้</p>
@@ -434,6 +437,15 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
    <h3 style="margin-bottom:4px">ทดลองฟัง</h3><div class="sound-tests"><button type="button" data-voice-test="pick">ติ๊ดเลือกสินค้า</button><button type="button" data-voice-test="total">100 บาท</button><button type="button" data-voice-test="qr">สแกนได้เลย</button><button type="button" data-voice-test="change">เงินทอน</button><button type="button" data-voice-test="credit">ค้างชำระ</button><button type="button" data-voice-test="success">💰 แคชเชียร์</button><button type="button" data-voice-test="error">เสียงเตือน</button><button type="button" id="soundStop">หยุดเสียงพูด</button></div>
    <p class="hint" id="soundStatus" role="status" aria-live="polite"></p><p class="hint">หาก iPhone ไม่ดัง ให้ลองกดทดลองฟัง ตรวจระดับเสียง และตรวจเสียงภาษาไทยของเครื่อง · เสียงพูดขึ้นกับเบราว์เซอร์และเสียงที่ติดตั้งไว้ · เสียงเอฟเฟกต์สร้างในเครื่อง ไม่ต้องดาวน์โหลดเสียง</p>
    <p><button type="button" id="soundReset">คืนค่าเสียงเริ่มต้น</button></p>
+  </div>
+  <div class="setup" data-sp="reminder" id="reminderPanel" hidden>
+   <h2>เตือนลืมคิดเงิน</h2><p class="hint">ตะกร้าจะถูกเก็บอัตโนมัติ และเตือนใน POS เมื่อไม่ทำรายการ 60 วินาที ไม่มีเสียงพูดเพิ่ม</p>
+   <p class="hint">สำหรับแจ้งเตือนหน้าจอล็อก: ใช้ iPhone iOS 16.4 ขึ้นไป เปิด POS จากไอคอนหน้าจอโฮม และตั้งบริการ Push ตามคู่มือก่อน</p>
+   <label for="pushUrl">ลิงก์บริการแจ้งเตือน HTTPS</label><input id="pushUrl" type="url" placeholder="https://push.example.com" autocomplete="off">
+   <label for="pushPair">รหัสเชื่อมอุปกรณ์ (จากบริการ Push)</label><input id="pushPair" type="password" autocomplete="off">
+   <p><button type="button" id="pushPrepare">1. ตรวจสอบบริการ</button> <button type="button" class="pri" id="pushEnable" disabled>2. เปิดแจ้งเตือน</button></p>
+   <p><button type="button" id="pushDisable">ปิดแจ้งเตือนหน้าจอล็อก</button></p><p class="hint" id="pushStatus" role="status" aria-live="polite"></p>
+   <p class="hint">ทดสอบด้วยการเลือกสินค้าแล้วล็อกหน้าจอ 60 วินาที จากนั้นกลับมาล้างตะกร้าทดลอง ไม่ต้องสร้างบิลจริง · iOS ควบคุมเสียง/โหมดโฟกัสและเวลาส่งแจ้งเตือน</p>
   </div>
   <form class="setup" id="cfg" data-sp="data" style="margin-top:12px">
    <h2 style="margin:0 0 4px">เชื่อมต่อ Google Sheets</h2>
@@ -597,7 +609,7 @@ async function initQueue(){
  // Migration: legacy queue removed only after the IndexedDB transaction completes.
  try{localStorage.removeItem('pos-outbox')}catch(e){}queueReady=true;if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 }
-async function persistQueue(rows){await queueTx('readwrite',s=>s.put({url:String(cfg.url||''),key:String(cfg.key||''),rows},'sales'));}
+async function persistQueue(rows,committedDraft){await queueTx('readwrite',s=>{if(committedDraft)s.put(committedDraft,'lastCommittedDraft');return s.put({url:String(cfg.url||''),key:String(cfg.key||''),rows},'sales')});}
 async function refreshCapability(){if(refreshing||saving||flushing||!queueReady)return;refreshing=true;try{await api();render();}catch(e){queueError=e.message;obStatus();}finally{refreshing=false;}if(data.posV3)flushOutbox();}
 function rebase(){if(baseData){data=JSON.parse(JSON.stringify(baseData));applyOutbox();}}
 function serializedApi(action,body,c){const run=()=>apiRaw(action,body,c);const next=apiTail.then(run,run);apiTail=next.catch(()=>{});return next;}
@@ -785,6 +797,7 @@ const emoOf=p=>layout?.emoji===false?'':esc(layout?.products?.[p.id]?.emo??layou
 const autoColor=c=>{c=c||'อื่นๆ';const all=[...new Set(data.products.map(p=>p.cat||'อื่นๆ'))].sort((x,y)=>co(x)-co(y)||x.localeCompare(y,'th'));const i=all.indexOf(c);return CPAL[(i<0?all.length:i)%CPAL.length]};
 const catColor=c=>layout?.category?.[c||'อื่นๆ']?.col||(dcfg.cats[c||'อื่นๆ']||{}).col||autoColor(c);
 function renderSell(){
+ draftChanged();
  const chs=Object.keys(dcfg.ch).filter(k=>dcfg.ch[k].on);if(ch!=='store'&&!chs.includes(ch))setCh('store');
  $('#chSeg').hidden=!chs.length;$('#chSeg').innerHTML=['store',...chs].map(k=>`<button data-ch="${k}" aria-pressed="${k===ch}">${CHS[k]}</button>`).join('');
  const ps=prods().filter(p=>!isIng(p)&&(ch==='store'||!noApp(p))),q=$('#q').value.trim().toLowerCase();
@@ -846,13 +859,15 @@ function rcRender(){
 const CF_MENU=[['เอสเพรสโซ่','กาแฟสด'],['อเมริกาโน่','กาแฟสด'],['ลาเต้','กาแฟสด'],['คาปูชิโน่','กาแฟสด'],['มอคค่า','กาแฟสด'],['ชาไทย','ชาไทย'],['ชาเขียว','ชาเขียว']];
 const normN=s=>String(s||'').replace(/\s+/g,''),hasProd=n=>data.products.some(p=>normN(p.name)===normN(n));
 function cfRender(){$('#cfLines').innerHTML=CF_MENU.map(([n,c],i)=>`<div class="rvl" style="grid-template-columns:minmax(0,1fr) 84px 84px"><span><b>${esc(n)}</b><br><small class="hint">${esc(c)}</small></span>${['ร้อน','เย็น'].map(v=>hasProd(n+v)?'<span class="hint" style="text-align:center">มีแล้ว</span>':`<input type="number" inputmode="decimal" min="0" data-cf="${i}" data-v="${v}" placeholder="${v}" aria-label="ราคา ${esc(n)} ${v}">`).join('')}</div>`).join('')}
-function addToCart(id){const p=byId(id);if(!p)return;if(isIng(p)){toast(p.name+' เป็นวัตถุดิบ ไม่ได้ขายหน้าร้าน');return}if(ch!=='store'&&noApp(p)){toast(p.name+' ขายผ่าน '+CHS[ch]+' ไม่ได้');return}pending=null;const l=cart.find(x=>x.pid===id);
+function addToCart(id){if(!draftReady||!queueReady){toast('กำลังเปิดข้อมูลในเครื่อง กรุณาลองใหม่');return;}const p=byId(id);if(!p)return;if(isIng(p)){toast(p.name+' เป็นวัตถุดิบ ไม่ได้ขายหน้าร้าน');return}if(ch!=='store'&&noApp(p)){toast(p.name+' ขายผ่าน '+CHS[ch]+' ไม่ได้');return}pending=null;const l=cart.find(x=>x.pid===id);
  if(isSet(p)){const sc=setCan(p);if(sc!=null&&(l?l.qty:0)+1>sc)toast(`${p.name} ของในชุดเหลือพอทำได้ ${fm(sc)} ชุด (ขายได้ แต่สต็อกจะติดลบ)`)}
  else if(!isNS(p)&&(l?l.qty:0)+1>p.stock)toast(`${p.name} ในสต็อกเหลือ ${fm(p.stock)} (ขายได้ แต่สต็อกจะติดลบ)`);
  if(l)l.qty++;else cart.push({pid:id,name:p.name,price:chPrice(p,ch),qty:1});effect('pick');priceChanged();render()}
 let checkingOut=false;
 async function checkout(){
  if(checkingOut||saving||queueWriting||!queueReady||!cart.length||$('#checkout').disabled)return;
+ if(cart.some(l=>!byId(l.pid))){toast('มีสินค้าในตะกร้าที่ไม่พบในฐานข้อมูล กรุณาตรวจสอบหรือลบรายการนั้นก่อน');return;}
+ if(!draftChanged()){toast('บันทึกตะกร้าในเครื่องไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บ');return;}
  checkingOut=true;$('#v-sell').inert=true;$('#bar').inert=true;
  try{
   const sp=ch==='store'&&pay==='split'?splitInput():null;
@@ -865,13 +880,13 @@ async function checkout(){
 }
 async function commitSale(sp){
  const app=ch!=='store',py=app?'transfer':pay,tot=cartTotal(),recv=sp?sp.recv:py==='cash'?(+$('#recv').value||tot):py==='credit'?0:tot,gpr=app?(+dcfg.ch[ch].gp||0):0;
- const draft={id:'s_'+uid(),items:cart.map(l=>({...l,dept:deptOf(byId(l.pid)),ch,chn:CHS[ch],gp:Math.round(l.price*l.qty*gpr)/100})),pay:py,recv,customer:py==='credit'||(sp&&sp.payments.credit>0)?$('#cust').value.trim():'',...(sp?{payments:sp.payments}:{})};
+ const draft={id:draftId||('s_'+uid()),items:cart.map(l=>({...l,dept:deptOf(byId(l.pid)),ch,chn:CHS[ch],gp:Math.round(l.price*l.qty*gpr)/100})),pay:py,recv,customer:py==='credit'||(sp&&sp.payments.credit>0)?$('#cust').value.trim():'',...(sp?{payments:sp.payments}:{})};
  let payment;try{payment=salePayment(draft,tot)}catch(e){effect('error');toast(e.message);return}
  const t=Date.now();pending={...draft,...payment,t};
- try{if(cfg.url){if(!data.posV3)throw new Error('ต้องอัปเดต Code.gs v3 และรีเฟรชก่อนขาย');queueWriting=true;try{const next=[...OUTBOX,{sale:pending,t}];await persistQueue(next);OUTBOX=next;try{rebase()}catch(e){queueError='บิลถูกเก็บแล้ว แต่ยอดจำลองผิดพลาด: '+e.message;}}finally{queueWriting=false;}}
- else {await api('sale',{sale:pending});}}
- catch(e){effect('error');toast('ยังไม่ได้บันทึกบิล: '+e.message+' · ตะกร้ายังอยู่');return;}
- const slip={...pending,t,total:tot,pending:!!cfg.url};$('#cust').value='';cart=[];pending=null;$('#recv').value='';clearSplit();try{render()}catch(e){queueError='บิลถูกเก็บแล้ว แต่หน้าจอแสดงผลผิดพลาด: '+e.message;}
+ try{if(cfg.url){if(!data.posV3)throw new Error('ต้องอัปเดต Code.gs v3 และรีเฟรชก่อนขาย');queueWriting=true;try{const next=[...OUTBOX,{sale:pending,t}];await persistQueue(next,pending.id);OUTBOX=next;try{rebase()}catch(e){queueError='บิลถูกเก็บแล้ว แต่ยอดจำลองผิดพลาด: '+e.message;}}finally{queueWriting=false;}}
+ else {await api('sale',{sale:pending});if(!LS.get('pos-demo',{}).sales?.some(s=>s.id===pending.id))throw new Error('ข้อมูลทดลองไม่ได้ถูกเก็บในเครื่อง');}}
+ catch(e){effect('error');toast('ยังไม่ได้บันทึกบิล: '+e.message+' · ตะกร้ายังอยู่');draftFailure='บันทึกไม่สำเร็จ · ตะกร้ายังอยู่';drawDraftAlert();return;}
+ const slip={...pending,t,total:tot,pending:!!cfg.url};$('#cust').value='';cart=[];pending=null;$('#recv').value='';clearSplit();draftChanged();try{render()}catch(e){queueError='บิลถูกเก็บแล้ว แต่หน้าจอแสดงผลผิดพลาด: '+e.message;}
  $('#lastSaleNote').textContent='บิลล่าสุด ฿'+fm(tot)+' · '+(payment.change>0?'ทอน ฿'+fm(payment.change):'ทอน ฿0')+' · '+(cfg.url?'เก็บในเครื่องแล้ว':'บันทึกแล้ว');if(!fastCfg.fast||fastCfg.slip)showSlip(slip);else toast('เก็บบิลแล้ว ฿'+fm(tot)+(payment.change>0?' · ทอน ฿'+fm(payment.change):'')+' · ขายต่อได้');effect('success');if(payment.change>0)sayAmount('change',payment.change);const cr=saleParts(slip).credit;if(cr>0)sayAmount('credit',cr);obStatus();if(cfg.url)void flushOutbox();
 }
 function showSlip(s){
@@ -1175,6 +1190,7 @@ function renderHome(){
  $('#homeDate').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function render(){
+ draftChanged();
  anStatus();renderRecent();
  const low=data.products.filter(p=>!isNS(p)&&p.stock<=p.min).length;
  $('#lowBadge').hidden=!low;$('#lowBadge').textContent=low;
@@ -1360,7 +1376,7 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 $('#plist').addEventListener('click',e=>{const r=e.target.closest('[data-rcp]');if(r){openRecipe(r.dataset.rcp);return}const b=e.target.closest('[data-add]');if(b)addToCart(b.dataset.add)});
 $('#lines').addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(!i&&!d)return;pending=null;
  if(i){cart[+i.dataset.inc].qty++;effect('pick');}if(d){const k=+d.dataset.dec;if(--cart[k].qty<=0)cart.splice(k,1)}priceChanged();renderSell()});
-$('#clear').addEventListener('click',()=>{cancelPriceTimer();stopSpeech();cart=[];pending=null;$('#recv').value='';$('#cust').value='';clearSplit();renderSell()});
+$('#clear').addEventListener('click',()=>{if(cart.length&&!confirm('ล้างตะกร้านี้โดยไม่บันทึกขาย?'))return;cancelPriceTimer();stopSpeech();cart=[];pending=null;$('#recv').value='';$('#cust').value='';clearSplit();renderSell()});
 $('#pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pay=b.dataset.p;pending=null;renderSell();if(pay==='credit')$('#cust').focus()}});
 for(const id of ['#splitCash','#splitTransfer','#splitRecv'])$(id).addEventListener('input',()=>{pending=null;renderSell()});
 $('#cust').addEventListener('input',()=>{pending=null;renderSell()});
@@ -1483,7 +1499,7 @@ async function billAction(e){const sl=e.target.closest('[data-sl]'),vd=e.target.
 $('#bills').addEventListener('click',billAction);$('#recentRows').addEventListener('click',billAction);
 $('#seed').addEventListener('click',()=>save('seed',{},'ใส่สินค้าตัวอย่างแล้ว แก้ราคาได้ที่แท็บสินค้า').catch(()=>{}));
 $('#cfg').addEventListener('submit',async e=>{e.preventDefault();
- if(!queueReady||OUTBOX.length||flushing||saving||queueWriting||refreshing){$('#cMsg').textContent='มีคิวหรือกำลังบันทึก ห้ามเปลี่ยนฐานข้อมูล';return;}
+ if(cart.length||!queueReady||OUTBOX.length||flushing||saving||queueWriting||refreshing){$('#cMsg').textContent='มีตะกร้าค้าง คิว หรือกำลังบันทึก ห้ามเปลี่ยนฐานข้อมูล';return;}
  const nc={url:$('#cUrl').value.trim(),key:$('#cKey').value};
  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(nc.url)){$('#cMsg').textContent='ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec';return}
  $('#cMsg').textContent='กำลังทดสอบ…';saving++;$('#busy').hidden=false;
@@ -1643,10 +1659,10 @@ function demoApi(action,b){
  return {ok:true,splitPayment:true,posV3:true,layout:D.layout||null,result,checks:D.checks||[],products:D.products,lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
 }
 $('#resetDemo').addEventListener('click',e=>{if(!queueReady||saving||refreshing||checkingOut||OUTBOX.length){toast('ระบบกำลังทำงานหรือคิวไม่ว่าง');return}const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';return}
- LS.set('pos-demo',demoSeed());for(const k of ['pos-inv','pos-draw','pos-capadd','pos-close'])LS.set(k,k==='pos-close'?{}:[]);LS.set('pos-bank0',null);$('#capIn').value='';cart=[];delete b.dataset.sure;b.textContent='ล้างข้อมูลทดลอง';refresh(true);toast('เริ่มข้อมูลทดลองใหม่แล้ว')});
+ LS.set('pos-demo',demoSeed());for(const k of ['pos-inv','pos-draw','pos-capadd','pos-close'])LS.set(k,k==='pos-close'?{}:[]);LS.set('pos-bank0',null);$('#capIn').value='';cart=[];draftChanged();delete b.dataset.sure;b.textContent='ล้างข้อมูลทดลอง';refresh(true);toast('เริ่มข้อมูลทดลองใหม่แล้ว')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.st)setSt(b.dataset.st);go(b.dataset.go)}});
 $('#simDemo').addEventListener('click',async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้ง (ข้อมูลทดลองเดิมจะถูกแทนที่)';return}
- delete b.dataset.sure;b.textContent='สร้างข้อมูลจำลอง 30 วัน';for(const k of ['pos-inv','pos-draw','pos-capadd'])LS.set(k,[]);cart=[];
+ delete b.dataset.sure;b.textContent='สร้างข้อมูลจำลอง 30 วัน';for(const k of ['pos-inv','pos-draw','pos-capadd'])LS.set(k,[]);cart=[];draftChanged();
  try{const r=await save('simulate',{},'สร้างข้อมูลจำลอง 30 วันแล้ว ลองดูหน้าสรุปยอดและปิดงบเดือนได้เลย');LS.set('pos-close',{capS:r&&r.capS||''});if(r&&r.start)LS.set('pos-bank0',{amt:10000,t:r.start});$('#capIn').value=r&&r.capS||'';go('home')}catch(x){}});
 
 /* ---------- ลูกหนี้ ---------- */
@@ -1878,7 +1894,41 @@ function renderAnalytics(){const a=anReport;if(!a)return;anStatus();if(!anReport
 }
 $('#anMode').addEventListener('change',()=>{anToken++;anLoading=false;$('#anLoad').disabled=false;anPeriodMode();});$('#anPeriod').addEventListener('change',()=>{anToken++;anLoading=false;$('#anLoad').disabled=false;anReport=null;$('#anBody').hidden=true;$('#anStatus').textContent='กดดูรายงานเพื่อโหลดช่วงเวลาใหม่';});$('#anLoad').onclick=loadAnalytics;$('#anTabs').onclick=e=>{const b=e.target.closest('[data-an]');if(b)anSetView(b.dataset.an);};for(const id of ['anCat','anSort','anSearch','anDays','anLead','anBuffer'])$('#'+id).addEventListener(id==='anCat'||id==='anSort'?'change':'input',renderAnalytics);anPeriodMode();
 
-initSoundPanel();go('home');obStatus();initQueue().then(async()=>{rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
+/* V3.4: draft recovery + independent Web Push, no accounting changes. */
+const DRAFT_KEY='pos-cart-draft-v1',PUSH_KEY='pos-push-v1';
+let draftReady=false,draftId='',draftSig='',draftAt=0,draftFailure='',draftStorageError=false,pushCfg=LS.get(PUSH_KEY,null),preparedPush=null,pushAck=-1,pushError='',pushInFlight=new Set();
+const draftSource=()=>String(cfg.url||'demo');
+function draftSnapshot(){return {items:cart.map(l=>({...l})),pay,ch,fields:Object.fromEntries(['recv','cust','splitCash','splitTransfer','splitRecv'].map(k=>[k,$('#'+k).value]))};}
+function draftChanged(){if(!draftReady)return true;const snap=draftSnapshot(),sig=cart.length?JSON.stringify(snap):'';if(sig===draftSig&&!draftStorageError){drawDraftAlert();return true;}
+ if(sig!==draftSig){if(cart.length){draftId=draftId||('s_'+uid());draftAt=Date.now();}else{if(draftId)navigator.serviceWorker?.controller?.postMessage({type:'pos-close-cart-notification',id:draftId});draftId='';draftAt=0;}draftSig=sig;draftFailure='';}
+ try{if(cart.length)localStorage.setItem(DRAFT_KEY,JSON.stringify({id:draftId,at:draftAt,source:draftSource(),...snap}));else localStorage.removeItem(DRAFT_KEY);draftStorageError=false;}
+ catch(e){draftStorageError=true;if(!cart.length)publishDraft();drawDraftAlert();return false;}
+ publishDraft();drawDraftAlert();return true;
+}
+async function restoreDraft(){const d=LS.get(DRAFT_KEY,null),committed=await queueTx('readonly',s=>s.get('lastCommittedDraft'));if(d&&d.source!==draftSource())throw new Error('พบตะกร้าของฐานข้อมูลอื่น กรุณากลับไปใช้การเชื่อมต่อเดิมก่อน');
+ const already=d&&(d.id===committed||OUTBOX.some(q=>q.sale.id===d.id)||(!cfg.url&&LS.get('pos-demo',{}).sales?.some(s=>s.id===d.id)));
+ if(already){try{localStorage.removeItem(DRAFT_KEY)}catch(e){}navigator.serviceWorker?.controller?.postMessage({type:'pos-close-cart-notification',id:d.id});}
+ else if(d&&Array.isArray(d.items)&&d.items.length&&typeof d.id==='string'){cart=d.items;pay=['cash','transfer','credit','split'].includes(d.pay)?d.pay:'cash';ch=d.ch||'store';for(const k of ['recv','cust','splitCash','splitTransfer','splitRecv'])$('#'+k).value=d.fields?.[k]??'';draftId=d.id;draftAt=Number(d.at)||Date.now();draftSig=JSON.stringify(draftSnapshot());}
+ draftReady=true;publishDraft();drawDraftAlert();if(cart.length||location.hash==='#pos-cart')go('sell');if(location.hash==='#pos-cart')history.replaceState(null,'',location.pathname+location.search);
+}
+function drawDraftAlert(){const b=$('#draftAlert'),err=draftStorageError?'เก็บตะกร้าในเครื่องไม่สำเร็จ':draftFailure;const late=cart.length&&Date.now()-draftAt>=60000;const remote=!!(pushCfg&&pushError&&cart.length);b.hidden=!(err||late||remote);$('#draftAlertText').textContent=err|| (late?'⚠ ยังไม่ได้คิดเงิน · ฿'+fm(cartTotal()):remote?'⚠ ยังส่งข้อมูลเตือนหน้าจอล็อกไม่ได้':'');}
+$('#draftBack').onclick=()=>{go('sell');$('#cart').scrollIntoView({behavior:'smooth'});};
+function savePush(){localStorage.setItem(PUSH_KEY,JSON.stringify(pushCfg));}
+function pushInfo(msg){$('#pushStatus').textContent=msg||(!pushCfg?'ยังไม่ได้เชื่อมบริการแจ้งเตือน':pushError?'⚠ '+pushError:'เปิดแจ้งเตือนหน้าจอล็อกแล้ว');}
+function pushBase(v){const u=new URL(v);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw new Error('ใช้ลิงก์ HTTPS ของบริการ (ไม่ใส่ path)');return u.origin;}
+async function pushCall(base,path,body,token){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(base+path,{signal:ctl.signal,keepalive:true,method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(token?{Authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',credentials:'omit'});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'บริการแจ้งเตือนตอบผิดพลาด');return j;}finally{clearTimeout(timer);}}
+function publishDraft(){if(!draftReady||!pushCfg)return;const state=cart.length?{id:draftId,amount:cartTotal(),at:draftAt}:null;const signature=JSON.stringify(state);if(pushCfg.sig!==signature){const old=pushCfg;pushCfg={...old,sig:signature,seq:(old.seq||0)+1};try{savePush()}catch(e){pushCfg=old;pushError='บันทึกสถานะการเตือนไม่สำเร็จ';pushInfo();return;}}void sendPushState();}
+async function sendPushState(){if(!pushCfg||!draftReady)return;const c=pushCfg,seq=c.seq||0;if(pushAck===seq||pushInFlight.has(seq))return;pushInFlight.add(seq);try{await pushCall(c.url,'/state',{seq,state:JSON.parse(c.sig||'null')},c.token);if(pushCfg===c&&c.seq===seq){pushAck=seq;pushError='';pushInfo();}}catch(e){if(pushCfg===c&&c.seq===seq){pushError=e.message;pushInfo();}}finally{pushInFlight.delete(seq);drawDraftAlert();}}
+function keyBytes(s){const v=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(v,c=>c.charCodeAt(0));}
+$('#pushUrl').value=pushCfg?.url||'';pushInfo();
+$('#pushPrepare').onclick=async()=>{try{if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('เปิดจากไอคอน POS ที่หน้าจอโฮมบน iOS 16.4 ขึ้นไป');const url=pushBase($('#pushUrl').value.trim());if(pushCfg&&pushCfg.url!==url)throw new Error('ปิดบริการเดิมก่อนเปลี่ยนลิงก์');const reg=await navigator.serviceWorker.ready;const info=await pushCall(url,'/public-key');preparedPush={url,reg,key:keyBytes(info.publicKey)};$('#pushEnable').disabled=false;pushInfo('บริการพร้อม · กดขั้นตอน 2 เพื่ออนุญาต');}catch(e){preparedPush=null;$('#pushEnable').disabled=true;pushInfo(e.message);}};
+$('#pushEnable').onclick=async()=>{if(!preparedPush)return;const b=$('#pushEnable');b.disabled=true;try{const pair=$('#pushPair').value.trim();if(!pair)throw new Error('ใส่รหัสเชื่อมอุปกรณ์ก่อน');const {url,reg,key}=preparedPush;if(Notification.permission==='denied')throw new Error('กรุณาอนุญาตการแจ้งเตือนในตั้งค่า iPhone');const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const j=await pushCall(url,'/register',{pair,subscription:sub.toJSON()},pushCfg?.token);pushCfg={url,token:j.token,seq:j.seq||0,sig:null};pushAck=-1;pushError='';savePush();$('#pushPair').value='';publishDraft();pushInfo('เปิดแจ้งเตือนแล้ว · ทดลองล็อกหน้าจอได้');}catch(e){pushInfo(e.message);}finally{b.disabled=false;}};
+$('#pushDisable').onclick=async()=>{try{if(pushCfg){await pushCall(pushCfg.url,'/disable',{},pushCfg.token);pushCfg=null;localStorage.removeItem(PUSH_KEY);pushAck=-1;pushError='';}const reg=await navigator.serviceWorker.getRegistration();const sub=await reg?.pushManager?.getSubscription();if(sub)await sub.unsubscribe();pushInfo('ปิดแจ้งเตือนหน้าจอล็อกแล้ว · ใน POS ยังเตือนตามปกติ');}catch(e){pushInfo('ปิดไม่สำเร็จ: '+e.message);}};
+setInterval(()=>{if(draftReady){if(draftStorageError)draftChanged();drawDraftAlert();if(pushCfg)publishDraft();}},5000);
+window.addEventListener('online',()=>{if(draftReady)publishDraft();});document.addEventListener('visibilitychange',()=>{if(draftReady){drawDraftAlert();publishDraft();}});
+function openDraftFromPush(){if(!draftReady)return;go('sell');$('#cart').scrollIntoView({behavior:'smooth'});if(location.hash==='#pos-cart')history.replaceState(null,'',location.pathname+location.search);}
+window.addEventListener('hashchange',()=>{if(location.hash==='#pos-cart')openDraftFromPush();});navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='pos-open-cart')openDraftFromPush();});
+initSoundPanel();go('home');obStatus();initQueue().then(async()=>{try{await restoreDraft()}catch(e){queueReady=false;throw e;}rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
 }
 </script>
 </body>
