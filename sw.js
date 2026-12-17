@@ -1,5 +1,5 @@
 // ให้ระบบขายเปิดได้แม้ไม่มีอินเทอร์เน็ต (เก็บหน้าเว็บล่าสุดไว้ในเครื่อง)
-const C = 'pos-page-v3-4-cart-reminder';
+const C = 'pos-page-v3-6';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest'])).then(() => self.skipWaiting()));
 });
@@ -13,19 +13,8 @@ self.addEventListener('fetch', e => {
   );
 });
 
-// Push payload contains only the cart reference and amount (no customer details).
-self.addEventListener('push',e=>{
-  let x;try{x=e.data.json()}catch(_){return;}
-  if(x?.type!=='pos-cart'||typeof x.id!=='string'||!Number.isFinite(x.amount))return;
-  e.waitUntil(self.registration.showNotification('ยังไม่ได้คิดเงิน',{body:'มีรายการค้าง '+x.amount.toLocaleString('th-TH',{maximumFractionDigits:2})+' บาท',tag:'pos-cart-'+x.id,silent:true,renotify:false,data:{id:x.id}}));
-});
-self.addEventListener('notificationclick',e=>{
-  e.notification.close();e.waitUntil((async()=>{
-    const url=new URL('index.html#pos-cart',self.registration.scope).href;
-    const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    const c=cs.find(c=>c.url.startsWith(self.registration.scope));
-    if(c){await c.focus();c.postMessage({type:'pos-open-cart'});return;}
-    await self.clients.openWindow(url);
-  })());
-});
-self.addEventListener('message',e=>{if(e.data?.type==='pos-close-cart-notification'&&typeof e.data.id==='string')e.waitUntil(self.registration.getNotifications({tag:'pos-cart-'+e.data.id}).then(ns=>ns.forEach(n=>n.close())));});
+// V3.5: stop old lock-screen notifications, if the previous version registered one.
+self.addEventListener('activate', e => e.waitUntil((async()=>{
+  try { const sub=await self.registration.pushManager?.getSubscription(); if(sub)await sub.unsubscribe(); } catch(_) {}
+  try { const ns=await self.registration.getNotifications(); ns.filter(n=>n.tag.startsWith('pos-cart-')).forEach(n=>n.close()); } catch(_) {}
+})()));
