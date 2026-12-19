@@ -163,7 +163,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <style>main section h2,main section h3{color:var(--ink)}main section h2{font-weight:750}.pay36row input:focus{outline:2px solid #006aa7;outline-offset:1px}.pay36row.drawer{border-left-color:#16834c}.rowb button[data-active][aria-pressed="false"]{border:1px solid #9ca3af;color:var(--mute)}.rowb button[data-active][aria-pressed="true"]{border:1px solid #16834c;color:var(--ok)}nav button{display:inline-flex;align-items:center;gap:6px}nav button svg{width:17px;height:17px;flex:none}.pay36{display:grid;gap:8px}.pay36row{padding:10px;border:1px solid var(--line,#ccd3df);border-left:4px solid #16834c;border-radius:10px;margin-top:7px}.pay36row.transfer{border-left-color:#2563eb}.pay36row.personal{border-left-color:#d97706}.pay36row label{font-weight:650}.pay36row input{min-width:0}.rem36{font-size:12px;min-height:36px;margin-top:4px;width:100%}#epayMsg{margin:0;font-weight:650}.more36{width:100%;margin:8px 0}.notice36{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10001;background:#126b40;color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 6px 22px #0004;pointer-events:none;max-width:90vw;text-align:center;animation:pop36 .18s ease-out}@keyframes pop36{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}@media(prefers-reduced-motion:reduce){.notice36,.save36 i{animation:none}}main section h2{line-height:1.3}button:active:not(:disabled){filter:brightness(.93)}button:focus-visible{outline:2px solid #006aa7;outline-offset:2px}.er{gap:8px}.kpi b{font-variant-numeric:tabular-nums}</style></head>
 <body>
 <header>
- <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V3.6</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
+ <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.0 TEST</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
  <nav>
   <button data-tab="home" aria-current="true">☰ เมนู</button><span class="pgt" id="pgTitle"></span>
   <button data-tab="sell" aria-current="false">ขาย</button>
@@ -177,11 +177,15 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  </nav>
 </header>
 <div id="draftAlert" hidden role="status" aria-live="polite" style="background:var(--card);border-bottom:2px solid var(--gold);padding:10px max(4vw,14px);display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b id="draftAlertText" style="flex:1"></b><button id="draftBack" type="button" class="pri">ตรวจสอบบิลค้าง</button></div>
-<div id="backend36" hidden role="status" style="padding:10px;border-bottom:2px solid var(--gold);background:var(--card)">⚠ ระบบหลังบ้านยังไม่ใช่ V3.6 · อัปเดต Apps Script ก่อนใช้ฟังก์ชันใหม่</div>
+<div id="backend36" hidden role="status" style="padding:10px;border-bottom:2px solid var(--gold);background:var(--card)">⚠ V4.0 TEST: ยังไม่ได้ยืนยัน Code.gs V4.0 · อัปเดตหลังบ้านก่อนทดสอบแยกรายการชำระหนี้</div>
 <div id="mut36" hidden style="padding:10px;background:var(--card);border:2px solid var(--gold)"><b id="mut36Text"></b> <button type="button" id="mut36Check">ตรวจสอบรายการเดิม</button> <button type="button" id="mut36Retry" hidden>ส่งรายการเดิมใหม่</button></div>
 <main>
  <div id="demoBar" class="demo" hidden>โหมดทดลอง · ข้อมูลเก็บในเครื่องนี้เท่านั้น ลองขาย เพิ่มสินค้า หรือเงินเชื่อได้เต็มที่ · <button data-go="setup" data-st="data">เชื่อม Google Sheets</button></div>
- <section id="v-home" class="home">
+ <div id="offlineStrip40" hidden style="position:sticky;top:0;z-index:25;background:#fbbf24;color:#171717;padding:10px;text-align:center;font-weight:bold"></div>
+<div id="sync40" hidden style="text-align:center;padding:5px;font-size:12px;color:var(--mute)" role="status"></div>
+<div id="debtResume40" hidden style="margin:8px auto;max-width:700px;padding:12px;background:#fff3cd;color:#332400;border-radius:12px"><b>มีรายการชำระหนี้ค้างตรวจสอบ</b><p id="debtResumeText40"></p><button id="debtResumeBtn40">เปิดรายการเดิม</button></div>
+
+<section id="v-home" class="home">
   <h2>เมนูหลัก</h2>
   <p class="hint" id="homeDate" style="margin:2px 0 0"></p>
   <div class="tiles" id="homeGrid"></div>
@@ -345,10 +349,10 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 
  <section id="v-report" hidden>
   <div class="seg" id="rdept" style="margin:0 0 10px"><button data-rd="" aria-pressed="true">ภาพรวมทั้งร้าน</button><button data-rd="bottle" aria-pressed="false">Mart</button><button data-rd="brew" aria-pressed="false">Café</button></div>
-  <div class="chips" id="rtabs" style="padding-top:0;margin-bottom:6px;flex-wrap:wrap"><button data-rt="day" aria-pressed="true">รายวัน</button><button data-rt="mon" aria-pressed="false">รายเดือน</button><button data-rt="analytics" aria-pressed="false">วิเคราะห์สินค้า</button><button data-rt="exp" aria-pressed="false">ค่าใช้จ่าย / ของเสีย</button><button data-rt="dept" aria-pressed="false">แยกแผนก/ช่องทาง</button><button data-rt="inv" aria-pressed="false">คืนทุน</button></div>
+  <div class="chips" id="rtabs" style="padding-top:0;margin-bottom:6px;flex-wrap:wrap"><button data-rt="day" aria-pressed="true">ภาพรวม / รายวัน</button><button data-rt="mon" aria-pressed="false">รายเดือน</button><button data-rt="analytics" aria-pressed="false">วิเคราะห์สินค้า</button><button data-rt="exp" aria-pressed="false">ค่าใช้จ่าย / ของเสีย</button><button data-rt="dept" aria-pressed="false">แยกแผนก/ช่องทาง</button><button data-rt="inv" aria-pressed="false">คืนทุน</button></div>
   <div data-rp="day">
    <div class="sec"><h2>สรุปยอดขายรายวัน</h2><input type="date" id="day" style="max-width:200px"></div>
-   <div class="kpis" id="kpis"></div>
+   <div class="kpis" id="kpis"></div><div id="dash40" style="margin:12px 0"></div>
    <div class="cols">
     <div><h3 style="margin:0 0 6px">ขายดี</h3><div id="top"></div></div>
     <div><details class="tgt" id="billsBox"><summary>รายการบิลของวันนี้ (<span id="billN">0</span> บิล)</summary>
@@ -477,6 +481,8 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 </main>
 
 <div class="bar" id="bar"><div><div style="font-size:13px;opacity:.85" id="barN">0 ชิ้น</div><span class="num" id="barT">฿0</span></div><button class="cam" data-scan="sell" style="background:#fff;color:#1d1512">สแกน</button><button id="barGo">ดูบิล</button></div>
+<div id="offlineBox40" hidden role="alertdialog" aria-modal="true" aria-labelledby="offlineTitle40" style="position:fixed;inset:0;z-index:99999;background:#11243b;color:white;overflow:auto;padding:24px;display:flex;align-items:center;justify-content:center"><div style="max-width:560px;width:100%;text-align:center;margin:auto"><div style="font-size:60px;color:#fbbf24">⚠</div><h1 id="offlineTitle40" style="color:#fbbf24">การเชื่อมต่อขัดข้อง</h1><p>ไม่สามารถเชื่อมต่อระบบหลังบ้านได้</p><div style="border:1px solid #fbbf24;border-radius:12px;padding:20px;margin:18px 0"><h2 style="color:#fbbf24">กรุณาใช้งานเพียงอุปกรณ์เดียว</h2><p>งดสลับมือถือและคอมพิวเตอร์ จนกว่าจะออนไลน์และซิงค์ข้อมูลสำเร็จ</p></div><p>ขายต่อได้เมื่อมีข้อมูลเดิม รายการขายจะเก็บในเครื่อง</p><p id="offlineCount40"></p><button id="offlineAck40" style="background:#fbbf24;color:#152238;width:100%;min-height:58px;font-weight:bold">รับทราบและใช้งานออฟไลน์ต่อ</button></div></div>
+<style>#offlineBox40[hidden],#offlineStrip40[hidden],#sync40[hidden],#debtResume40[hidden]{display:none!important}</style>
 <div class="modal" id="debtConfirmBox36" hidden style="z-index:15" role="dialog" aria-modal="true" aria-labelledby="debtConfirmTitle36"><div class="receipt"><h2 id="debtConfirmTitle36">💳 ยืนยันรับชำระหนี้</h2><div id="debtConfirmContent36"></div><div class="acts"><button type="button" class="pri" id="debtYes36">✓ ยืนยันรับชำระ</button><button type="button" id="debtNo36">ยกเลิก</button></div></div></div>
 <div class="modal" id="receiptPayBox36" hidden style="z-index:14" role="dialog" aria-modal="true" aria-labelledby="receiptPayTitle36"><div class="rv"><h2 id="receiptPayTitle36">💵 แก้ไขแหล่งเงินใบรับ</h2><p class="hint" id="receiptPayDesc36"></p><div id="receiptPayRows36"></div><p class="hint" id="receiptPayMsg36" role="status"></p><label>เหตุผล<input id="receiptPayReason36" placeholder="เช่น จ่ายจากบัญชีร้าน แต่ลงผิด"></label><div class="acts"><button type="button" class="pri" id="receiptPaySave36">บันทึกการแก้ไข</button><button type="button" id="receiptPayCancel36">ยกเลิก</button></div></div></div>
 <div class="modal" id="modal" hidden><div class="receipt" id="slip"></div></div>
@@ -486,7 +492,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
  <div id="qrImg" style="background:#fff;border-radius:10px;padding:10px;margin:12px auto;width:min(260px,100%)"></div>
  <div class="num" id="qrAmt" style="font-size:40px;font-weight:700;color:var(--red)"></div>
  <p class="hint" id="qrName"></p><p><button type="button" id="speakQR" class="voice-repeat" aria-label="ฟังยอดโอนซ้ำ">🔊 ฟังยอดโอน</button></p>
- <button class="go" id="qrOk">ได้รับเงินแล้ว · บันทึก</button>
+ <p id="qrError40" role="status" style="color:var(--bad)"></p><button class="go" id="qrOk">ได้รับเงินแล้ว · บันทึก</button>
  <p><button id="qrCancel" style="width:100%">ยกเลิก</button></p>
 </div></div>
 <div class="modal" id="rvBox" hidden><div class="rv">
@@ -545,7 +551,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <div class="modal" id="recentBox" hidden style="z-index:7"><div class="rv" style="width:min(850px,100%)"><div class="sec"><h2>บิลล่าสุด / ย้อนหลัง / คิวส่ง</h2><button id="recentClose">ปิด</button></div><div class="srow"><input id="recentDay" type="date"><button id="recentRetry">ส่งคิวอีกครั้ง</button></div><p class="hint" id="recentStatus"></p><p class="hint">เลือกวันที่ย้อนหลังได้ในประวัติประมาณ 70 วัน · แก้สินค้าผิดโดยคงยอดเงินเดิม</p><button id="queueExport" hidden>สำรองคิวเป็น JSON</button><div id="recentRows"></div></div></div>
 <div class="modal" id="editBillBox" hidden style="z-index:10"><div class="rv" style="width:min(700px,100%)"><div class="sec"><h2>แก้ไขบิล</h2><button id="editBillClose">ปิด</button></div><p class="hint" id="editBillInfo"></p><div id="historicalHint" hidden style="border:1px solid var(--gold);border-radius:10px;padding:10px;margin:8px 0"><b>แก้สินค้าในบิลย้อนหลัง</b><p class="hint">ยอดเงินและช่องทางชำระจะคงเดิม คืนสต็อกเดิมและตัดสต็อกที่ถูกต้อง ต้นทุนรายการที่แก้ใช้ล็อตคงเหลือในปัจจุบัน (อาจไม่ตรงต้นทุน ณ วันขาย) เมนูที่เพิ่มใช้สูตรปัจจุบัน หากเคยปิดงบต้องตรวจรายงานใหม่ และห้ามแก้ซ้ำหากปรับสต็อกไปแล้ว</p><label class="chk"><input type="checkbox" id="historicalConfirm"> ตรวจสอบแล้วและยอมรับเงื่อนไข</label></div><div id="editBillRows"></div><div class="srow"><select id="editBillProduct"></select><button id="editBillAdd">เพิ่ม</button></div><p>ยอดใหม่ <b class="num" id="editBillTotal"></b></p><div id="editPaymentFields"><label>ช่องทาง<select id="editBillPay"><option value="cash">เงินสด</option><option value="transfer">โอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option></select></label><div id="editBillSplit" hidden><label>เงินสด<input type="number" min="0" step="0.01" id="editBillCash"></label><label>เงินโอน<input type="number" min="0" step="0.01" id="editBillTr"></label><p id="editBillCredit"></p></div><label id="editBillRecvLabel">เงินสดที่รับมา (เว้นว่าง = พอดี)<input type="number" min="0" step="0.01" id="editBillRecv"></label><label>ลูกหนี้<input id="editBillCustomer"></label></div><label>เหตุผล<input id="editBillReason" required></label><p class="hint">แก้ไขข้อมูลบัญชีเท่านั้น ไม่โอนหรือคืนเงินจริงอัตโนมัติ · ตรวจสอบยอดรับ/คืนจริงก่อนยืนยัน</p><div class="srow" id="editQRFields"><input type="number" step="0.01" min="0.01" id="editExtraQR" placeholder="ยอดโอนเพิ่ม (ถ้ามี)"><button id="editQR">QR ยอดเพิ่ม</button></div><p id="editBillError" style="color:var(--bad)"></p><button class="go" id="editBillSave">ยืนยันแก้ไข</button></div></div>
 <dialog id="draftDialog" aria-labelledby="draftTitle">
- <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V3.6</small></div>
+ <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.0 TEST</small></div>
  <div class="draft-content" id="draftContent">
   <div class="draft-intro"><div class="draft-icon" aria-hidden="true">!</div><h1 id="draftTitle">คุณยังไม่ได้คิดเงิน!</h1><p id="draftDesc" style="margin:0">มีรายการขายค้างอยู่ในตะกร้า</p><p id="draftElapsed" class="hint" style="margin:5px 0 0"></p></div>
   <section class="draft-card" aria-label="ตะกร้าปัจจุบัน"><b>ตะกร้าปัจจุบัน</b><div id="draftItems"></div><div class="draft-total"><span>ยอดที่ยังไม่ได้บันทึก</span><strong class="num" id="draftTotal"></strong></div></section>
@@ -648,6 +654,41 @@ function satang(v) {
   if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || !Number.isSafeInteger(Math.round(v * 100)) || Math.abs(v * 100 - Math.round(v * 100)) > 0.00001) throw new Error('จำนวนเงินต้องไม่ติดลบ และมีทศนิยมไม่เกิน 2 ตำแหน่ง');
   return Math.round(v * 100);
 }
+// V4.0: ledger remains the accounting authority; allocations are metadata only.
+function debtDetails40(D,name){
+ const all=D.ledger.filter(x=>x.name===name);let bal=0,start=0;
+ for(let i=0;i<all.length;i++){bal+=Math.round(Number(all[i].amt)*100);if(bal<=0)start=i+1;}
+ const cycle=all.slice(start), credits=new Map(), used=new Map();
+ for(const x of cycle){
+  if(x.bill)credits.set(x.bill,(credits.get(x.bill)||0)+Math.round(Number(x.amt)*100));
+  if(x.type==='ชำระหนี้'&&x.amt<0)for(const a of x.alloc40||[]){const k=JSON.stringify([a.bill,a.line]);used.set(k,(used.get(k)||0)+a.qty);}
+ }
+ const rows=[], missing=[];let gross=0,unknown=0;
+ const salesById=new Map(D.sales.map(s=>[s.id,s]));
+ for(const [bill,credit] of credits){if(credit<=0)continue;const s=salesById.get(bill);
+  let good=false;try{good=!!s&&!s.void&&s.customer===name&&satang(saleParts(s).credit)===credit&&Array.isArray(s.items)&&s.items.every(l=>Number.isSafeInteger(l.qty)&&l.qty>0&&satang(l.price)>=0)&&s.items.reduce((a,l)=>a+satang(l.price)*l.qty,0)===satang(s.total);}catch(_){}
+  if(!good){unknown+=credit;missing.push({bill,credit:credit/100});continue;}
+  s.items.forEach((l,line)=>{const n=used.get(JSON.stringify([bill,line]))||0;const left=Math.max(0,l.qty-n);gross+=left*satang(l.price);rows.push({bill,line,t:s.t,name:l.name,qty:l.qty,allocated:n,left,price:l.price,credit:credit/100,split:s.pay==='split'});});
+ }
+ // Non-bill positive adjustments are not attributable to items.
+ for(const x of cycle)if(!x.bill&&x.amt>0)unknown+=Math.round(x.amt*100);
+ const version=JSON.stringify([all.map(x=>[x.id,x.t,x.type,x.amt,x.bill,x.alloc40||null]),rows.map(r=>[r.bill,r.line,r.qty,r.price,r.name])]);
+ return {name,balance:Math.max(0,bal)/100,rows,missing,unknown:unknown/100,unallocated:Math.max(0,gross+unknown-Math.max(0,bal))/100,version};
+}
+function debtPayment40(D,b){
+ const info=debtDetails40(D,b.name),amt=satang(Number(b.amount));
+ if(!amt||!['cash','transfer'].includes(b.method)||amt>satang(info.balance))throw new Error('ยอดชำระเกินหนี้คงเหลือ หรือช่องทางไม่ถูกต้อง');
+ if(b.version40!==undefined&&b.version40!==info.version)throw new Error('ข้อมูลลูกหนี้เปลี่ยนจากเครื่องอื่น กรุณาตรวจสอบก่อนบันทึก');
+ if(b.alloc40===undefined)return {amount:amt/100};
+ if(b.version40!==info.version||!Array.isArray(b.alloc40)||!b.alloc40.length||b.alloc40.length>200)throw new Error('กรุณาโหลดรายละเอียดลูกหนี้ใหม่');
+ const seen=new Set(),alloc40=[];let gross=0;
+ for(const a of b.alloc40){const key=JSON.stringify([a.bill,a.line]),r=info.rows.find(x=>x.bill===a.bill&&x.line===a.line);
+  if(seen.has(key)||!r||!Number.isSafeInteger(a.qty)||a.qty<=0||a.qty>r.left)throw new Error('จำนวนสินค้าค้างไม่ตรง กรุณาโหลดใหม่');
+  seen.add(key);gross+=satang(r.price)*a.qty;alloc40.push({bill:r.bill,line:r.line,name:r.name,price:r.price,qty:a.qty});}
+ if(gross<=0||amt!==Math.min(gross,satang(info.balance))||gross-amt>satang(info.unallocated))throw new Error('ยอดชำระสินค้าไม่ตรงกับหนี้คงเหลือ');
+ return {amount:amt/100,alloc40,allocatedGross40:gross/100,priorPaid40:(gross-amt)/100};
+}
+
 function salePayment(s, total) {
   const customer = String(s.customer || '').trim();
   if (!['cash','transfer','credit','split'].includes(s.pay)) throw new Error('ช่องทางชำระไม่ถูกต้อง');
@@ -674,6 +715,7 @@ function debtCancelable(D,s) {
 }
 function editBillCore(D,b,P,consume,addLedger,now) {
  const fail=m=>{throw new Error(m)}, s=D.sales.find(x=>x.id===b.id);
+ if(D.ledger.some(x=>x.type==='ชำระหนี้'&&x.amt<0&&(x.alloc40||[]).some(a=>a.bill===b.id)))fail('บิลนี้มีการชำระแยกสินค้าแล้ว กรุณาตรวจสอบลูกหนี้ก่อนแก้ไข');
  if(!s||s.void)fail('ไม่พบบิลที่แก้ไขได้');
  if((s.rev||0)!==b.rev)fail('บิลถูกเปลี่ยนจากเครื่องอื่น กรุณาเปิดใหม่');
  if(!String(b.reason||'').trim())fail('กรุณาระบุเหตุผล');
@@ -750,15 +792,19 @@ function payLabel(s){if(saleCh(s)!=='store')return saleChN(s);if(s.pay==='split'
 const api=serializedApi;
 async function apiRaw(action,body,useCfg){
  const c=useCfg||cfg;let j;
+ if(c.url&&!navigator.onLine){setConnection40(false);const e=new Error('ออฟไลน์');e.net=true;throw e;}
  if(!c.url)j=demoApi(action,body||{});
- else{let r,txt;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+ else{let r,txt;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),action?45000:8000);
   try{
   if(!action)r=await fetch(c.url+'?key='+encodeURIComponent(c.key)+'&t='+Date.now(),{signal:controller.signal});
   else r=await fetch(c.url,{method:'POST',signal:controller.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,action,key:c.key})});txt=await r.text();
-  }catch(x){const e=new Error('ต่ออินเทอร์เน็ตหรือ Google Sheets ไม่ได้ ('+x.message+')');e.net=true;throw e}finally{clearTimeout(timeout)}
-  try{j=JSON.parse(txt)}catch(x){const e=new Error('Google Sheets ตอบกลับมาไม่ใช่ข้อมูลที่ระบบอ่านได้ อาจเป็นเพราะโค้ดใน Apps Script มีข้อผิดพลาด: '+txt.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,200));e.net=true;throw e}}
- if(!j.ok){const err=new Error(j.error||'เกิดข้อผิดพลาด');err.uncertain=j.uncertain===true;throw err;}
- baseData={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days,splitPayment:j.splitPayment===true,posV3:j.posV3===true,v36:j.v36===true,v36Partial:j.v36Partial===true||j.v36===true};data=JSON.parse(JSON.stringify(baseData));if(c.url)LS.set('pos-cache',baseData);if(j.posV3){layout=j.layout||null;LS.set('pos-layout',layout);}
+  }catch(x){const e=new Error('ต่ออินเทอร์เน็ตหรือ Google Sheets ไม่ได้ ('+x.message+')');e.net=true;setConnection40(false);throw e}finally{clearTimeout(timeout)}
+  try{j=JSON.parse(txt)}catch(x){const e=new Error('Google Sheets ตอบกลับมาไม่ใช่ข้อมูลที่ระบบอ่านได้ อาจเป็นเพราะโค้ดใน Apps Script มีข้อผิดพลาด: '+txt.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,200));e.net=true;setConnection40(false);throw e}}
+ if(c.url&&j.ok)setConnection40(true);
+ if(j.debtDetail40)return j.debtDetail40;
+ if(action==='debtDetails40'&&j.ok)throw new Error('กรุณาอัปเดต Code.gs V4.0');
+ if(!j.ok){if(c.url&&!action)setConnection40(false);const err=new Error(j.error||'เกิดข้อผิดพลาด');err.uncertain=j.uncertain===true;throw err;}
+ baseData={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days,splitPayment:j.splitPayment===true,posV3:j.posV3===true,v40:j.v40===true,v36:j.v36===true,v36Partial:j.v36Partial===true||j.v36===true};data=JSON.parse(JSON.stringify(baseData));if(c.url)LS.set('pos-cache',baseData);if(j.posV3){layout=j.layout||null;LS.set('pos-layout',layout);}
  $('#demoBar').hidden=!!c.url;$('#demoReset').hidden=!!c.url||stab!=='data';
  applyOutbox();
  $('#sync').textContent=c.url?'● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'● โหมดทดลอง';obStatus();
@@ -769,19 +815,20 @@ function mutation36(){try{return JSON.parse(localStorage.getItem(MUT36)||'null')
 function mutationUI36(){const el=$('#mut36');if(!el)return;const m=mutation36();el.hidden=!m;$('#mut36Text').textContent=m?'⚠ มีรายการที่ต้องตรวจสอบ: '+m.action:'';}
 function clearMutation36(){localStorage.removeItem(MUT36);$('#mut36Retry').hidden=true;mutationUI36();}
 function afterRecovered36(action){if(action==='addExpense'||action==='editExpense'){if(eEdit)endEditExp();else{$('#eform').reset();clearExpPay();}$('#mvForm').reset();$('#drForm').reset();}if(action==='receiveBatch'||action==='receive'){rv=[];$('#rvBox').hidden=true;}if(action==='adjust'){aj=[];$('#ajBox').hidden=true;}if(action==='editReceiptPay'){$('#receiptPayBox36').hidden=true;receiptPayDraft36=null;}if(action==='moneyCheck'){chkAcct=null;}if(action==='saveProduct')fillForm(null);render();}
-async function recoverMutation36(){const m=mutation36();if(!m||saving||refreshing||queueWriting||flushing||checkingOut)return;if(m.source!==cfg.url){toast('กลับไปใช้ฐานข้อมูลเดิมก่อนตรวจสอบ');return;}saving++;$('#busy').hidden=false;try{const r=await api('requestStatus36',{requestId:m.id});if(r?.state==='done'){clearMutation36();afterRecovered36(m.action);showErr('รายการเดิมบันทึกแล้ว','ระบบยืนยันว่ารายการเดิมสำเร็จ กรุณาตรวจประวัติและอย่าบันทึกรายการเดิมซ้ำ','ตรวจสอบรายการ');}else if(r?.state==='missing'){showErr('ยังไม่พบรายการเดิม','กดปุ่มส่งรายการเดิมใหม่เพื่อส่งด้วยรหัสเดิม ระบบจะไม่บันทึกซ้ำ','ตรวจสอบรายการ');$('#mut36Retry').hidden=false;}else showErr('ต้องตรวจสอบข้อมูลหลังบ้าน','รายการอาจบันทึกบางส่วน ห้ามส่งซ้ำ ตรวจชีต POS_Requests ก่อน','ตรวจสอบรายการ');}catch(e){showErr('ยังตรวจสอบไม่ได้',e.message,'ตรวจสอบรายการ')}finally{saving--;$('#busy').hidden=true;render();}}
-async function retryMutation36(){const m=mutation36();if(!m||saving||refreshing||flushing||queueWriting||OUTBOX.length||m.source!==cfg.url)return;if(!confirm('ส่งรายการเดิมด้วยรหัสเดิมอีกครั้ง?'))return;try{await save(m.action,m.body,'บันทึกรายการเดิมสำเร็จ');afterRecovered36(m.action);showErr('รายการเดิมบันทึกแล้ว','กรุณาตรวจประวัติ ไม่ต้องบันทึกซ้ำ','ตรวจสอบรายการ');}catch(_){} }
+async function recoverMutation36(){const m=mutation36();if(!m||saving||refreshing||queueWriting||flushing||checkingOut)return;if(m.source!==cfg.url){toast('กลับไปใช้ฐานข้อมูลเดิมก่อนตรวจสอบ');return;}saving++;$('#busy').hidden=false;try{const r=await api('requestStatus36',{requestId:m.id});if(r?.state==='done'){if(debtDraft40()?.id===m.id)localStorage.removeItem(debtDraftKey40);clearMutation36();status40();afterRecovered36(m.action);showErr('รายการเดิมบันทึกแล้ว','ระบบยืนยันว่ารายการเดิมสำเร็จ กรุณาตรวจประวัติและอย่าบันทึกรายการเดิมซ้ำ','ตรวจสอบรายการ');}else if(r?.state==='missing'){showErr('ยังไม่พบรายการเดิม','กดปุ่มส่งรายการเดิมใหม่เพื่อส่งด้วยรหัสเดิม ระบบจะไม่บันทึกซ้ำ','ตรวจสอบรายการ');$('#mut36Retry').hidden=false;}else showErr('ต้องตรวจสอบข้อมูลหลังบ้าน','รายการอาจบันทึกบางส่วน ห้ามส่งซ้ำ ตรวจชีต POS_Requests ก่อน','ตรวจสอบรายการ');}catch(e){showErr('ยังตรวจสอบไม่ได้',e.message,'ตรวจสอบรายการ')}finally{saving--;$('#busy').hidden=true;render();}}
+async function retryMutation36(){const m=mutation36();if(!m||saving||refreshing||flushing||queueWriting||OUTBOX.length||m.source!==cfg.url)return;if(!confirm('ส่งรายการเดิมด้วยรหัสเดิมอีกครั้ง?'))return;try{await save(m.action,m.body,'บันทึกรายการเดิมสำเร็จ');if(debtDraft40()?.id===m.id)localStorage.removeItem(debtDraftKey40);status40();afterRecovered36(m.action);showErr('รายการเดิมบันทึกแล้ว','กรุณาตรวจประวัติ ไม่ต้องบันทึกซ้ำ','ตรวจสอบรายการ');}catch(_){} }
 async function save(action,body,okMsg,opt){
+ if(!canModify40()){const e=new Error('ต้องออนไลน์ก่อนทำรายการนี้');toast(e.message);throw e;}
  if(!queueReady){const e=new Error(queueError||'ระบบกำลังเปิดคิว');e.shown=true;toast(e.message);throw e;}if(saving||queueWriting||checkingOut||refreshing||flushing||OUTBOX.length){toast('มีบิลรอส่งหรือระบบกำลังบันทึก กรุณารอให้ซิงค์ครบก่อนทำรายการนี้');const e=new Error('รอซิงค์ก่อน');e.shown=true;throw e;}
  let mutation=null;
- if(cfg.url&&data.v36){try{const old=mutation36();if(old&&(old.source!==cfg.url||old.action!==action||JSON.stringify(old.body)!==JSON.stringify(body))){mutationUI36();throw new Error('มีรายการเดิมที่ยังต้องตรวจสอบก่อนบันทึกรายการใหม่');}mutation=old||{source:cfg.url,action,body,id:'r36_'+(globalThis.crypto?.randomUUID?.()||uid()+uid()),at:Date.now()};localStorage.setItem(MUT36,JSON.stringify(mutation));mutationUI36();}catch(e){toast(e.message);throw e;}}
+ if(cfg.url&&data.v36){try{const old=mutation36();if(old&&(old.source!==cfg.url||old.action!==action||JSON.stringify(old.body)!==JSON.stringify(body))){mutationUI36();throw new Error('มีรายการเดิมที่ยังต้องตรวจสอบก่อนบันทึกรายการใหม่');}mutation=old||{source:cfg.url,action,body,id:opt?.requestId40||'r36_'+(globalThis.crypto?.randomUUID?.()||uid()+uid()),at:Date.now()};localStorage.setItem(MUT36,JSON.stringify(mutation));mutationUI36();}catch(e){toast(e.message);throw e;}}
  saving++;$('#busy').hidden=false;$('#sync').textContent='กำลังบันทึก…';
  try{const r=await api(action,mutation?{...body,requestId:mutation.id}:body);if(mutation)clearMutation36();done36(okMsg); if(soundCfg.success)effect("saved36");return r}
- catch(e){if(mutation&&!e.net&&!e.uncertain)clearMutation36();e.shown=true;$('#sync').textContent=e.net?'⚠ เชื่อมต่อไม่ได้':'⚠ บันทึกไม่สำเร็จ';if(action!=='editSale'&&!(opt&&opt.queueNet&&e.net))showErr(e.net?'ยังยืนยันผลไม่ได้ — ตรวจประวัติก่อนกดซ้ำ':'บันทึกไม่สำเร็จ',e.message+(e.net?' · ถ้าเน็ตล่ม การขายยังทำได้ ระบบจะเก็บบิลไว้ในเครื่องแล้วส่งให้ทีหลัง ส่วนรายการอื่นต้องรอเน็ตกลับมาก่อน':''),action);throw e}
+ catch(e){if(mutation&&!e.net&&!e.uncertain)clearMutation36();e.shown=true;$('#sync').textContent=e.net?'⚠ เชื่อมต่อไม่ได้':'⚠ บันทึกไม่สำเร็จ';if(action!=='editSale'&&!opt?.requestId40&&!(opt&&opt.queueNet&&e.net))showErr(e.net?'ยังยืนยันผลไม่ได้ — ตรวจประวัติก่อนกดซ้ำ':'บันทึกไม่สำเร็จ',e.message+(e.net?' · ถ้าเน็ตล่ม การขายยังทำได้ ระบบจะเก็บบิลไว้ในเครื่องแล้วส่งให้ทีหลัง ส่วนรายการอื่นต้องรอเน็ตกลับมาก่อน':''),action);throw e}
  finally{saving--;if(!saving)$('#busy').hidden=true;try{render()}catch(x){showErr('หน้าเว็บแสดงผลผิดพลาด',x.message,'render')}}
 }
 async function refresh(quiet){
- if(!queueReady||saving||flushing||queueWriting||refreshing||checkingOut)return;
+ if(!queueReady||saving||flushing||queueWriting||refreshing||checkingOut||debtConfirm36||(tab==='debt'&&document.activeElement?.id==='payAmt'))return;
  if(OUTBOX.length&&cfg.url){if(!data.posV3)void refreshCapability();else void flushOutbox();return}
  refreshing=true;if(!quiet)$('#sync').textContent='กำลังโหลด…';
  try{await api();render()}catch(e){$('#sync').textContent='⚠ เชื่อมต่อไม่ได้';obStatus();if(!quiet)toast(e.message)}finally{refreshing=false;}
@@ -793,11 +840,11 @@ function applyOutbox(){if(!OUTBOX.length)return;const P=id=>data.products.find(p
   const payment=salePayment(q.sale,total),s={...q.sale,...payment,items,t:q.sale.t||q.t,total,cost,void:false,pending:true};data.sales.push(s);
   if(new Date(s.t).getFullYear()===new Date().getFullYear())data.ytd=(data.ytd||0)+total;
   const cr=saleParts(s).credit;if(cr>0)data.ledger.push({t:s.t,name:s.customer,type:'ซื้อเชื่อ',amt:cr,bill:s.id,note:'',pending:true});}}
-function obStatus(){if(!queueReady){$('#sync').textContent='⚠ '+(queueError||'กำลังเปิดคิว');return;}if(OUTBOX.length)$('#sync').textContent=(queueError?'⚠ ส่งไม่สำเร็จ':flushing?'↻ กำลังส่ง':'⏳ รอส่ง')+' '+OUTBOX.length+' บิล';}
-async function flushOutbox(manual){if(!queueReady||flushing||saving||queueWriting||refreshing||!OUTBOX.length||!cfg.url||!data.posV3)return;flushing=true;queueError='';obStatus();renderRecent();
+function obStatus(){status40();if(!queueReady){$('#sync').textContent='⚠ '+(queueError||'กำลังเปิดคิว');return;}if(OUTBOX.length)$('#sync').textContent=(queueError?'⚠ ส่งไม่สำเร็จ':flushing?'↻ กำลังส่ง':'⏳ รอส่ง')+' '+OUTBOX.length+' บิล';}
+async function flushOutbox(manual){if(!queueReady||flushing||saving||queueWriting||refreshing||!navigator.onLine||!OUTBOX.length||!cfg.url||!data.posV3)return;flushing=true;queueError='';obStatus();renderRecent();
  try{while(OUTBOX.length){const q=OUTBOX[0];try{await api('sale',{sale:q.sale});while(queueWriting)await new Promise(r=>setTimeout(r,20));queueWriting=true;try{const next=OUTBOX.filter(x=>x.sale.id!==q.sale.id);await persistQueue(next);OUTBOX=next;rebase();}finally{queueWriting=false;}render();}catch(e){queueError=e.message;break;}}}
- finally{flushing=false;obStatus();if(!OUTBOX.length)$('#sync').textContent='● ซิงค์ครบแล้ว';renderRecent();if(manual&&queueError)toast(queueError);}}
-window.addEventListener('online',()=>{if(OUTBOX.length)flushOutbox();else refresh(true)});
+ finally{flushing=false;obStatus();if(!OUTBOX.length&&connection40==='online'&&!mutation36())$('#sync').textContent='● ซิงค์ครบแล้ว';renderRecent();if(manual&&queueError)toast(queueError);}}
+window.addEventListener('online',()=>{if(debtConfirm36){void api().catch(()=>{});return;}if(OUTBOX.length)flushOutbox();else refresh(true)});
 setInterval(()=>{if(OUTBOX.length){if(!data.posV3)refreshCapability();else flushOutbox();}},12000);
 const CAT_ORDER=['เบียร์','เหล้า','มิกเซอร์','น้ำแข็ง','ขนม/กับแกล้ม'],co=c=>{const i=(layout?.cats||CAT_ORDER).indexOf(c||'อื่นๆ');return i<0?99999:i};
 const prods=()=>[...data.products].sort((a,b)=>co(a.cat)-co(b.cat)||(a.cat||'').localeCompare(b.cat||'','th')||((layout?.products?.[a.id]?.rank??99999)-(layout?.products?.[b.id]?.rank??99999))||a.name.localeCompare(b.name,'th'));
@@ -907,7 +954,7 @@ async function checkout(){
   if(sp&&(sp.error||(cfg.url&&!data.splitPayment)||(sp.payments.credit>0&&!$('#cust').value.trim()))){toast(sp.error||'กรุณาตรวจสอบข้อมูลแบ่งชำระ');return}
   const qr=ch==='store'?(sp?sp.payments.transfer:pay==='transfer'?cartTotal():0):0;
   cancelPriceTimer();stopSpeech();if(soundCfg.timing==='checkout')sayAmount('total',cartTotal());
-  if(qr>0&&pp.id){const ok=await showQR(qr);if(!ok)return}
+  if(qr>0&&pp.id){await showQR(qr,()=>commitSale(sp));return;}
   await commitSale(sp);
  }finally{checkingOut=false;$('#v-sell').inert=false;$('#bar').inert=false;drawDraftAlert();}
 }
@@ -920,7 +967,7 @@ async function commitSale(sp){
  else {await api('sale',{sale:pending});if(!LS.get('pos-demo',{}).sales?.some(s=>s.id===pending.id))throw new Error('ข้อมูลทดลองไม่ได้ถูกเก็บในเครื่อง');}}
  catch(e){effect('error');toast('ยังไม่ได้บันทึกบิล: '+e.message+' · ตะกร้ายังอยู่');draftFailure='บันทึกไม่สำเร็จ · ตะกร้ายังอยู่';draftForce=true;drawDraftAlert();return;}
  const slip={...pending,t,total:tot,pending:!!cfg.url};$('#cust').value='';cart=[];pending=null;$('#recv').value='';clearSplit();draftChanged();try{render()}catch(e){queueError='บิลถูกเก็บแล้ว แต่หน้าจอแสดงผลผิดพลาด: '+e.message;}
- $('#lastSaleNote').textContent='บิลล่าสุด ฿'+fm(tot)+' · '+(payment.change>0?'ทอน ฿'+fm(payment.change):'ทอน ฿0')+' · '+(cfg.url?'เก็บในเครื่องแล้ว':'บันทึกแล้ว');if(!fastCfg.fast||fastCfg.slip)showSlip(slip);else toast('เก็บบิลแล้ว ฿'+fm(tot)+(payment.change>0?' · ทอน ฿'+fm(payment.change):'')+' · ขายต่อได้');effect('success');if(payment.change>0)sayAmount('change',payment.change);const cr=saleParts(slip).credit;if(cr>0)sayAmount('credit',cr);obStatus();if(cfg.url)void flushOutbox();
+ $('#lastSaleNote').textContent='บิลล่าสุด ฿'+fm(tot)+' · '+(payment.change>0?'ทอน ฿'+fm(payment.change):'ทอน ฿0')+' · '+(cfg.url?'เก็บในเครื่องแล้ว':'บันทึกแล้ว');if(!fastCfg.fast||fastCfg.slip)showSlip(slip);else toast('เก็บบิลแล้ว ฿'+fm(tot)+(payment.change>0?' · ทอน ฿'+fm(payment.change):'')+' · ขายต่อได้');effect('success');if(payment.change>0)sayAmount('change',payment.change);const cr=saleParts(slip).credit;if(cr>0)sayAmount('credit',cr);obStatus();if(cfg.url)void flushOutbox();return true;
 }
 function showSlip(s){
  $('#slip').innerHTML=`<h2><span>${esc($('#shopName').value)}</span><span class="hint">${new Date(s.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</span></h2>${s.offline||s.pending?`<p style="margin:6px 0 0;padding:6px 10px;border-radius:8px;background:light-dark(#fff3d6,#3a2c10);border:1px solid var(--gold)"><b>เก็บบิลไว้ในเครื่องแล้ว · รอซิงค์</b><br><small>ขายต่อได้เลย ระบบจะส่งขึ้น Google Sheets ให้เองเมื่อเชื่อมต่อได้</small></p>`:''}${s.void?`<p style="color:var(--bad);margin:6px 0 0"><b>บิลนี้ยกเลิกแล้ว</b>${s.voidReason?' · เหตุผล: '+esc(s.voidReason):''}</p>`:s.restoreReason?`<p class="hint" style="margin:6px 0 0">กู้คืนแล้ว · เหตุผล: ${esc(s.restoreReason)}</p>`:''}
@@ -1013,13 +1060,16 @@ function deptDay(day,dp){
  return {...base,share,own,sharedAmt:shared,n:ss.length,ss,sales,cogs,direct,opened,gross:sales-cogs,opex,loss,bad:0,gp,net:sales-cogs-opex-loss-gp,cash,tr,cr,appSales:appS,appN,draw:0,buy:0};
 }
 function renderReport(){
+ const mode=document.querySelector('#rtabs [aria-pressed=true]')?.dataset.rt||'day';if(mode==='analytics')return;if(mode==='inv'){renderInv();return;}if(mode==='dept'){renderDeptRep();return;}
  const day=$('#day').value||dkey(Date.now()),d=RS(day),ss=sales().filter(s=>dkey(s.t)===day&&(!rdp||s.items.some(l=>lineDept(l)===rdp)));
  $('#kpis').innerHTML=`<div class="kpi main"><span>ยอดขาย · ${d.n} บิล</span><b class="num">฿${fm(d.sales)}</b></div><div class="kpi"><span>กำไรขั้นต้น</span><b class="num">฿${fm(d.gross)}</b><span>ต้นทุนสินค้า ฿${fm(d.cogs)}${d.sales?' · กำไร '+(d.gross/d.sales*100).toFixed(1)+'%':''}</span></div><div class="kpi"><span>เฉลี่ยต่อบิล</span><b class="num">฿${fm(d.n?Math.round(d.sales/d.n):0)}</b><span>ขายไป ${fm(d.ss.reduce((a,s)=>a+s.items.reduce((b,l)=>b+(!rdp||lineDept(l)===rdp?l.qty:0),0),0))} ชิ้น</span></div><div class="kpi"><span>รับเงินผ่าน</span><b class="num" style="font-size:18px;line-height:1.6">สด ฿${fm(d.cash)}<br>โอน ฿${fm(d.tr)}<br>เชื่อ ฿${fm(d.cr)}${d.appN?`<br>แอป ฿${fm(d.appSales)}`:''}</b></div>`;
+ if(!$('#dash40').closest('[data-rp]').hidden){const prev=Array.from({length:7},(_,i)=>{const t=new Date(day+'T12:00');t.setDate(t.getDate()-6+i);const k=dkey(t.getTime());return [k,RS(k).sales]});const max=Math.max(1,...prev.map(x=>x[1]));$('#dash40').innerHTML='<div class="kpis"><div class="kpi"><span>หนี้ค้างทั้งหมด (ทั้งร้าน)</span><b>฿'+fm(balances().reduce((a,c)=>a+Math.max(0,c.bal),0))+'</b></div><div class="kpi"><span>สินค้าใกล้หมด (ทั้งร้าน)</span><b>'+data.products.filter(p=>!p.inactive&&!isNS(p)&&p.stock<=p.min).length+' รายการ</b></div></div><h3>ยอดขายย้อนหลัง 7 วัน</h3>'+prev.map(([k,v])=>'<div class="hb"><span>'+esc(k.slice(5))+'</span><i style="width:'+v/max*100+'%"></i><span>฿'+fm(v)+'</span></div>').join('')+(OUTBOX.length||connection40==='offline'?'<p class="hint">ข้อมูลอาจไม่ครบทุกเครื่อง · ตรวจสอบหลังซิงค์</p>':'');}
  const m=new Map();d.ss.forEach(s=>s.items.forEach(l=>{if(rdp&&lineDept(l)!==rdp)return;const x=m.get(l.name)||{q:0,v:0};x.q+=l.qty;x.v+=l.qty*l.price;m.set(l.name,x)}));
  const top=[...m].sort((a,b)=>b[1].v-a[1].v).slice(0,8),mx=top[0]?.[1].v||1;
  $('#top').innerHTML=top.length?top.map(([n,x])=>`<div class="hb"><span>${esc(n)}</span><i style="width:${Math.max(3,x.v/mx*100)}%"></i><span class="num">${fm(x.q)} ชิ้น · ฿${fm(x.v)}</span></div>`).join(''):'<p class="empty">ยังไม่มียอดขายวันนี้</p>';
  $('#billN').textContent=ss.length;
  $('#bills').innerHTML=ss.length?ss.map(s=>`<tr class="${s.void?'void':''}"><td class="num">${new Date(s.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.items.map(l=>l.name+'×'+l.qty).join(', '))}</td><td>${esc(payLabel(s))}${s.pending?'<br><small style="color:#D97706">⏳ รอส่ง</small>':''}</td><td class="r num">฿${fm(s.total)}</td><td><span class="rowb"><button data-sl="${esc(s.id)}">ดูบิล</button>${s.void?`<button data-rs2="${esc(s.id)}">กู้บิล</button>`:`<button data-editbill="${esc(s.id)}">แก้ไข</button><button data-vd="${esc(s.id)}">ยกเลิก</button>`}</span>${s.void?`<small style="color:var(--bad);display:block">ยกเลิกแล้ว${s.voidReason?' · '+esc(s.voidReason):''}</small>`:s.restoreReason?`<small class="hint" style="display:block">กู้คืนแล้ว · ${esc(s.restoreReason)}</small>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่มีบิลในวันนี้</td></tr>';
+ if(mode==='day'){pageHistory36('bills',':scope > tr');return;}
  // เดือน
  const mon=$('#mon').value||day.slice(0,7),[y,mo]=mon.split('-').map(Number),nd=new Date(y,mo,0).getDate();
  const rows=[];let T={sales:0,cogs:0,gross:0,opex:0,loss:0,bad:0,draw:0,cr:0,net:0,buy:0,gp:0,cash:0,tr:0,appSales:0};
@@ -1241,7 +1291,7 @@ function renderHome(){
  $('#homeDate').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function render(){
- $('#backend36').hidden=!cfg.url||data.v36===true;mutationUI36();draftChanged();
+ $('#backend36').hidden=!cfg.url||data.v40===true;mutationUI36();draftChanged();
  anStatus();renderRecent();
  const low=data.products.filter(p=>!p.inactive&&!isNS(p)&&p.stock<=p.min).length;
  $('#lowBadge').hidden=!low;$('#lowBadge').textContent=low;
@@ -1510,7 +1560,7 @@ $('#chForm').addEventListener('submit',e=>{e.preventDefault();
  LS.set('pos-dept',dcfg);if(document.activeElement)document.activeElement.blur();$('#chMsg').textContent='บันทึกแล้ว ✓ (เก็บในเครื่องนี้ ต้องตั้งทุกเครื่องที่ใช้ขาย)';render()});
 $('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;const k=b.dataset.rt;
  document.querySelectorAll('#rtabs [data-rt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rt===k));
- document.querySelectorAll('#v-report [data-rp]').forEach(x=>x.hidden=x.dataset.rp!==k);if(k==='analytics'){anStatus();if(!anReport&&!anLoading)loadAnalytics();}window.scrollTo(0,0)});
+ document.querySelectorAll('#v-report [data-rp]').forEach(x=>x.hidden=x.dataset.rp!==k);if(k!=='analytics')renderReport();if(k==='analytics'){anStatus();if(!anReport&&!anLoading)loadAnalytics();}window.scrollTo(0,0)});
 $('#eday').value=dkey(Date.now());$('#eday').addEventListener('change',renderExp);
 $('#cday').value=dkey(Date.now());$('#cday').addEventListener('change',renderCash);
 $('#cmon').addEventListener('change',renderCash);
@@ -1552,11 +1602,11 @@ async function billAction(e){const sl=e.target.closest('[data-sl]'),vd=e.target.
 $('#bills').addEventListener('click',billAction);$('#recentRows').addEventListener('click',billAction);
 $('#seed').addEventListener('click',()=>save('seed',{},'ใส่สินค้าตัวอย่างแล้ว แก้ราคาได้ที่แท็บสินค้า').catch(()=>{}));
 $('#cfg').addEventListener('submit',async e=>{e.preventDefault();
- if(mutation36()||cart.length||!queueReady||OUTBOX.length||flushing||saving||queueWriting||refreshing){$('#cMsg').textContent='มีตะกร้าค้าง คิว หรือกำลังบันทึก ห้ามเปลี่ยนฐานข้อมูล';return;}
+ if(debtDraft40()||mutation36()||cart.length||!queueReady||OUTBOX.length||flushing||saving||queueWriting||refreshing){$('#cMsg').textContent='มีตะกร้าค้าง คิว หรือกำลังบันทึก ห้ามเปลี่ยนฐานข้อมูล';return;}
  const nc={url:$('#cUrl').value.trim(),key:$('#cKey').value};
  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(nc.url)){$('#cMsg').textContent='ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec';return}
  $('#cMsg').textContent='กำลังทดสอบ…';saving++;$('#busy').hidden=false;
- try{refreshing=true;await api(null,null,nc);cfg=nc;LS.set('pos-cfg',cfg);await persistQueue([]);$('#cMsg').textContent=`เชื่อมต่อสำเร็จ ✓ พบสินค้า ${data.products.length} รายการ`;setTimeout(()=>go('sell'),700)}
+ try{refreshing=true;await api(null,null,nc);cfg=nc;setConnection40(true);LS.set('pos-cfg',cfg);await persistQueue([]);$('#cMsg').textContent=`เชื่อมต่อสำเร็จ ✓ พบสินค้า ${data.products.length} รายการ`;setTimeout(()=>go('sell'),700)}
  catch(x){$('#cMsg').textContent='เชื่อมต่อไม่ได้: '+x.message}finally{refreshing=false;saving--;$('#busy').hidden=true;}});
 
 /* ---------- โหมดทดลอง: จำลองหลังบ้านไว้ในเครื่อง ---------- */
@@ -1654,6 +1704,7 @@ function demoExp(D,e){D.expenses.push({id:'e_'+uid(),t:noonOf(e.date),cat:e.cat|
 function demoApi(action,b){
  const D=LS.get('pos-demo',null)||demoSeed(),P=id=>D.products.find(p=>p.id===id);let result=true;D.expenses=D.expenses||[];D.lots=D.lots||[];D.receipts=D.receipts||[];D.adjusts=D.adjusts||[];D.seq=D.seq||{};syncLots(D);
  try{
+  if(action==='debtDetails40')return {ok:true,debtDetail40:debtDetails40(D,b.name)};
   if(action==='saveProduct'){const x=b.product,name=String(x.name||'').trim(),code=String(x.code||'').trim();if(!name)throw new Error('กรุณาใส่ชื่อสินค้า');
    if(code&&D.products.some(p=>p.code===code&&p.id!==x.id))throw new Error('บาร์โค้ดนี้มีสินค้าอื่นใช้แล้ว');
    const o={id:x.id||'p_'+uid(),name,cat:x.cat||'อื่นๆ',code,price:+x.price||0,cost:+x.cost||0,stock:+x.stock||0,min:x.min===''||x.min==null?5:+x.min};
@@ -1679,7 +1730,7 @@ function demoApi(action,b){
    s.items=s.items.map(l=>{const [it,lc]=consumeLine(D,P,l);cost+=lc;return it});
    s.cost=cost;s.void=false;s.restoreReason=b.reason;s.restoredAt=Date.now();if(saleParts(s).credit>0)D.ledger.push({t:Date.now(),name:s.customer,type:'กู้บิล',amt:saleParts(s).credit,bill:s.id,note:b.reason})}}
   else if(action==='cancelDebtPayment'){const x=D.ledger.find(v=>v.id===b.id);if(!x||!String(b.reason||'').trim())throw new Error('รายการหรือเหตุผลไม่ถูกต้อง');if(x.type!=='ยกเลิกการชำระหนี้'){if(x.type!=='ชำระหนี้'||!(x.amt<0))throw new Error('รายการไม่ถูกต้อง');const acct=x.note==='โอน/QR'?'bank':'cash';if((D.checks||[]).some(m=>m.acct===acct&&m.t>=x.t)||D.ledger.some(v=>v.name===x.name&&v.id!==x.id&&v.t>=x.t))throw new Error('มีรายการภายหลัง กรุณาตรวจสอบ');x.cancelledPayment={amount:-x.amt,method:x.note,at:Date.now(),reason:b.reason};x.amt=0;x.type='ยกเลิกการชำระหนี้';}}
-  else if(action==='payDebt'){if(!(+b.amount>0)||!['cash','transfer'].includes(b.method))throw new Error('จำนวนเงินหรือช่องทางไม่ถูกต้อง');const bal=D.ledger.filter(x=>x.name===b.name).reduce((a,x)=>a+x.amt,0);if(satang(+b.amount)>Math.round(bal*100))throw new Error('ยอดชำระเกินหนี้คงเหลือ');D.ledger.push({id:'g_'+uid(),t:Date.now(),name:b.name,type:'ชำระหนี้',amt:-b.amount,bill:'',note:b.method==='transfer'?'โอน/QR':'เงินสด'})}
+  else if(action==='payDebt'){const p=debtPayment40(D,b);D.ledger.push({id:'g_'+uid(),t:Date.now(),name:b.name,type:'ชำระหนี้',amt:-p.amount,bill:'',note:b.method==='transfer'?'โอน/QR':'เงินสด',...(p.alloc40?{alloc40:p.alloc40,allocatedGross40:p.allocatedGross40,priorPaid40:p.priorPaid40}:{})})}
   else if(action==='receiveBatch'){const its0=(b.items||[]).filter(x=>+x.qty>0);if(!its0.length)throw new Error('ไม่มีรายการ');
    const now=Date.now(),dd=new Date(now),ym=String(dd.getFullYear()+543).slice(2)+String(dd.getMonth()+1).padStart(2,'0');D.seq[ym]=(D.seq[ym]||0)+1;
    const rid='RC'+ym+'-'+String(D.seq[ym]).padStart(3,'0');let tot=0;
@@ -1712,7 +1763,7 @@ function demoApi(action,b){
  }catch(e){return {ok:false,error:e.message}}
  LS.set('pos-demo',D);
  const yr=new Date().getFullYear();
- return {ok:true,v36:true,splitPayment:true,posV3:true,layout:D.layout||null,result,checks:D.checks||[],products:D.products,lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
+ return {ok:true,v40:true,v36:true,splitPayment:true,posV3:true,layout:D.layout||null,result,checks:D.checks||[],products:D.products,lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
 }
 $('#resetDemo').addEventListener('click',e=>{if(!queueReady||saving||refreshing||checkingOut||OUTBOX.length){toast('ระบบกำลังทำงานหรือคิวไม่ว่าง');return}const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';return}
  LS.set('pos-demo',demoSeed());for(const k of ['pos-inv','pos-draw','pos-capadd','pos-close'])LS.set(k,k==='pos-close'?{}:[]);LS.set('pos-bank0',null);$('#capIn').value='';cart=[];draftChanged();delete b.dataset.sure;b.textContent='ล้างข้อมูลทดลอง';refresh(true);toast('เริ่มข้อมูลทดลองใหม่แล้ว')});
@@ -1734,27 +1785,39 @@ function renderDebt(){
  $('#dlist').innerHTML=list.length?list.map(c=>`<tr data-cu="${esc(c.name)}" style="cursor:pointer;${c.name===selCust?'background:var(--card)':''}"><td><b>${esc(c.name)}</b></td><td class="r num" style="${c.bal>0?'color:var(--bad);font-weight:600':'color:var(--mute)'}">฿${fm(c.bal)}</td><td class="hint">${c.bal>0?'ค้างตั้งแต่ '+ago(c.since):c.bal<0?'จ่ายเกิน (มีเงินฝากไว้)':'จ่ายครบแล้ว'}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">ยังไม่มีลูกหนี้ — ขายเงินเชื่อได้ที่หน้าขาย กด “เงินเชื่อ”</td></tr>';
  const c=all.find(x=>x.name===selCust);
  if(!c){$('#ddetail').innerHTML='<p class="empty">เลือกลูกค้าทางซ้ายเพื่อดูรายการและรับชำระ</p>';return}
- const hist=(data.ledger||[]).filter(x=>x.name===c.name).sort((a,b)=>b.t-a.t);
+ const hist=(data.ledger||[]).filter(x=>x.name===c.name).sort((a,b)=>b.t-a.t);if(detail40&&detail40.name===c.name&&detail40.balance!==c.bal){detail40=null;selection40.clear();}
  $('#ddetail').innerHTML=`<div class="receipt" style="position:static"><h2><span>${esc(c.name)}</span><span class="num" style="color:var(--red)">฿${fm(c.bal)}</span></h2>
  ${c.bal>0?`<div style="margin-top:12px"><label class="hint" for="payAmt">รับชำระ</label><div class="srow"><input id="payAmt" type="number" inputmode="decimal" min="0.01" step="0.01" value="${c.bal}"><button data-full>ทั้งหมด</button></div>
- <div class="seg"><button class="pri" data-pd="cash">💵 รับเงินสด</button><button data-pd="transfer">${pp.id?'🏦 โอน (แสดง QR)':'🏦 รับโอน'}</button></div>${data.lots?`<p style="margin:4px 0 0"><button data-wo style="width:100%;min-height:38px;font-size:14px">ตัดหนี้สูญ (ตามเก็บไม่ได้แล้ว)</button></p>`:''}</div>`:''}
- <div class="lines">${hist.map(x=>`<div class="ln"><span>${esc(x.type)}${x.cancelledPayment?' · เดิม ฿'+fm(x.cancelledPayment.amount)+' · '+esc(x.cancelledPayment.reason):''}${data.v36&&x.id&&x.type==='ชำระหนี้'?` <button data-canceldebt="${esc(x.id)}">ยกเลิก</button>`:''}${x.bill?' <small class="hint">'+esc(x.bill)+'</small>':''}${x.note?' <small class="hint">('+esc(x.note)+')</small>':''}<br><small class="hint">${new Date(x.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="num" style="color:${x.amt>0?'var(--bad)':'var(--ok)'}">${x.amt>0?'+':'−'}฿${fm(Math.abs(x.amt))}</span></div>`).join('')}</div>
- <p class="hint">ดูประวัติทั้งหมดได้ในชีต “ลูกหนี้”</p></div>`;pageHistory36('ddetail','.lines > .ln');
+ <div id="debtItems40"></div><div class="seg"><button class="pri" data-pd="cash">💵 รับเงินสด</button><button data-pd="transfer">${pp.id?'🏦 โอน (แสดง QR)':'🏦 รับโอน'}</button></div>${data.lots?`<p style="margin:4px 0 0"><button data-wo style="width:100%;min-height:38px;font-size:14px">ตัดหนี้สูญ (ตามเก็บไม่ได้แล้ว)</button></p>`:''}</div>`:''}
+ <div class="lines">${hist.map(x=>`<div class="ln"><span>${esc(x.type)}${x.cancelledPayment?' · เดิม ฿'+fm(x.cancelledPayment.amount)+' · '+esc(x.cancelledPayment.reason):''}${data.v36&&x.id&&x.type==='ชำระหนี้'?` <button data-canceldebt="${esc(x.id)}">ยกเลิก</button>`:''}${x.bill?' <small class="hint">'+esc(x.bill)+'</small>':''}${x.note?' <small class="hint">('+esc(x.note)+')</small>':''}${x.alloc40?.length?'<br><small>'+esc(x.alloc40.map(a=>a.name+' × '+a.qty+' · '+a.bill).join(', '))+'</small>':''}<br><small class="hint">${new Date(x.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="num" style="color:${x.amt>0?'var(--bad)':'var(--ok)'}">${x.amt>0?'+':'−'}฿${fm(Math.abs(x.amt))}</span></div>`).join('')}</div>
+ <p class="hint">ดูประวัติทั้งหมดได้ในชีต “ลูกหนี้”</p></div>`;pageHistory36('ddetail','.lines > .ln');drawDetail40();
 }
 $('#dq').addEventListener('input',renderDebt);
-$('#dlist').addEventListener('click',e=>{const r=e.target.closest('[data-cu]');if(r){selCust=r.dataset.cu;renderDebt();if(innerWidth<820)$('#ddetail').scrollIntoView({behavior:'smooth'})}});
+$('#dlist').addEventListener('click',e=>{const r=e.target.closest('[data-cu]');if(r){selCust=r.dataset.cu;detailToken40++;detailLoading40=false;detail40=null;selection40.clear();renderDebt();if(data.v40||!cfg.url)fetchDetail40();if(innerWidth<820)$('#ddetail').scrollIntoView({behavior:'smooth'})}});
 let debtConfirm36=false,debtResolve36=null;
 function confirmDebt36(name,method,amount,balance){$('#debtConfirmContent36').innerHTML=`<div class="ln"><span>ลูกค้า</span><b>${esc(name)}</b></div><div class="ln"><span>ยอดหนี้ก่อนชำระ</span><b>฿${fm(balance)}</b></div><div class="ln"><span>${method==='cash'?'💵 เงินสด':'🏦 เงินโอน'}</span><b>฿${fm(amount)}</b></div><div class="total"><span>หนี้คงเหลือ</span><b>฿${fm(r2(balance-amount))}</b></div><p class="hint">ตรวจสอบว่าได้รับเงินจริงก่อนยืนยัน</p>`;$('#debtConfirmBox36').hidden=false;return new Promise(r=>debtResolve36=r);}
 function debtDone36(ok){$('#debtConfirmBox36').hidden=true;const r=debtResolve36;debtResolve36=null;if(r)r(ok);}
 $('#debtYes36').onclick=()=>debtDone36(true);$('#debtNo36').onclick=()=>debtDone36(false);
 $('#ddetail').addEventListener('click',async e=>{
- if(debtConfirm36||saving)return;const cb=e.target.closest('[data-canceldebt]');if(cb){debtConfirm36=true;try{const x=data.ledger.find(v=>v.id===cb.dataset.canceldebt);if(!x)return;const r=await askReason('ยกเลิกการชำระหนี้',x.name+' · ฿'+fm(-x.amt)+' · ตรวจสอบว่าไม่ได้รับเงินจริงหรือคืนเงินแล้ว',['กดผิด','บันทึกซ้ำ','ไม่ได้รับเงินจริง'],'ยืนยันยกเลิก');if(r)await save('cancelDebtPayment',{id:x.id,reason:r},'ยกเลิกการชำระหนี้แล้ว')}catch(_){}finally{debtConfirm36=false}return;}
+ if(debtConfirm36||saving)return;
+ if(e.target.closest('[data-detail40]')){if(!canModify40()){toast('รอออนไลน์ก่อนดูข้อมูลล่าสุด');return;}fetchDetail40();return;}
+ if(e.target.closest('[data-clear40]')){selection40.clear();drawDetail40();$('#payAmt').value=detail40.balance;return;}
+ const it=e.target.closest('[data-item40]');if(it&&detail40){const r=detail40.rows[+it.dataset.item40],k=detailKey40(r);selection40.set(k,Math.max(0,Math.min(r.left,(selection40.get(k)||0)+Number(it.dataset.delta40))));drawDetail40();return;}
+ const cb=e.target.closest('[data-canceldebt]');if(cb){debtConfirm36=true;try{const x=data.ledger.find(v=>v.id===cb.dataset.canceldebt);if(!x)return;const r=await askReason('ยกเลิกการชำระหนี้',x.name+' · ฿'+fm(-x.amt)+' · ตรวจสอบว่าไม่ได้รับเงินจริงหรือคืนเงินแล้ว',['กดผิด','บันทึกซ้ำ','ไม่ได้รับเงินจริง'],'ยืนยันยกเลิก');if(r)await save('cancelDebtPayment',{id:x.id,reason:r},'ยกเลิกการชำระหนี้แล้ว')}catch(_){}finally{debtConfirm36=false}return;}
  const wo=e.target.closest('[data-wo]');if(wo){if(!wo.dataset.sure){const c=balances().find(x=>x.name===selCust);wo.dataset.sure=1;wo.textContent='กดอีกครั้งเพื่อตัดหนี้สูญ ฿'+fm(c?c.bal:0);wo.style.color='var(--bad)';return}
   save('writeOff',{name:selCust},'ตัดหนี้สูญแล้ว หักจากกำไรเดือนนี้').catch(()=>{});return}
- if(e.target.closest('[data-full]')){const c=balances().find(x=>x.name===selCust);$('#payAmt').value=c?c.bal:'';return}
+ if(e.target.closest('[data-full]')){const c=balances().find(x=>x.name===selCust);selection40.clear();drawDetail40();$('#payAmt').value=c?c.bal:'';return}
  const b=e.target.closest('[data-pd]');if(!b)return;const amt=+$('#payAmt').value;if(!(amt>0)){$('#payAmt').focus();return}
  const balance=balances().find(x=>x.name===selCust);if(!balance||amt>balance.bal){toast('ยอดชำระเกินหนี้คงเหลือ');return}try{satang(amt)}catch(e){toast(e.message);return}
- if(debtConfirm36||saving)return;debtConfirm36=true;const name=selCust,method=b.dataset.pd;try{if(!await confirmDebt36(name,method,amt,balance.bal))return;if(method==='transfer'&&pp.id){const ok=await showQR(amt);if(!ok)return}await save('payDebt',{name,amount:amt,method},`รับชำระจาก ${name} ฿${fm(amt)} แล้ว`)}catch(_){}finally{debtConfirm36=false}});
+ if(debtConfirm36||saving||refreshing||flushing||OUTBOX.length||!canModify40()){toast('รอออนไลน์และซิงค์ครบก่อนรับชำระ');return;}
+ if(debtDraft40()||mutation36()){toast('มีรายการชำระเดิมค้าง กรุณาตรวจสอบก่อน');return;}
+ debtConfirm36=true;const name=selCust,method=b.dataset.pd;
+ try{const selected=selected40(),body={name,amount:amt,method,...(detail40&&detail40.name===name?{version40:detail40.version}:{}),...(selected.length?{alloc40:selected.map(({bill,line,qty})=>({bill,line,qty}))}:{})};
+ if(cfg.url&&!data.v36)throw new Error('อัปเดต Code.gs V4.0 ก่อนรับชำระ');if(cfg.url&&!data.v40&&selected.length)throw new Error('อัปเดต Code.gs V4.0 ก่อน');
+ const d={id:'r36_'+(globalThis.crypto?.randomUUID?.()||uid()+uid()),body,method,balance:balance.bal,pp:{...pp},source:String(cfg.url||''),key:String(cfg.key||'')};
+ localStorage.setItem(debtDraftKey40,JSON.stringify(d));status40();await runDebtDraft40(d);
+ }catch(e){toast(e.message)}finally{debtConfirm36=false}});
+
 
 /* ---------- QR พร้อมเพย์ ---------- */
 function crc16(str){let c=0xFFFF;const b=new TextEncoder().encode(str);for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
@@ -1768,19 +1831,1266 @@ function ppPayload(id,amount){
  if(amount)s+=tlv('54',(+amount).toFixed(2));
  s+='6304';return s+crc16(s);
 }
+(function(){const mods={'QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function req(k){k=k.replace(/^\.\//,'');if(!cache[k]){const m={exports:{}};cache[k]=m;mods[k](m,m.exports,req);}return cache[k].exports;}window.qrcode=function(n,level){const q=new (req('index'))(n||-1,req('QRErrorCorrectLevel')[level]);q.createSvgTag=function(){const count=q.getModuleCount(),size=count+8;let path='';for(let r=0;r<count;r++)for(let c=0;c<count;c++)if(q.isDark(r,c))path+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+size+'" width="100%" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+path+'" fill="black"/></svg>';};return q;};})();
 function loadQRLib(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวสร้าง QR ไม่ได้'));document.head.appendChild(s)})}
 let qrResolve=null;
-async function showQR(amount){
+async function showQR(amount,onConfirm,account=pp){
  try{await loadQRLib()}catch(e){toast(e.message);return false}
- const q=qrcode(0,'M');q.addData(ppPayload(pp.id,amount));q.make();
+ const q=qrcode(0,'M');q.addData(ppPayload(account.id,amount));q.make();
  $('#qrImg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
  $('#qrAmt').textContent='฿'+(+amount).toLocaleString('th-TH',{minimumFractionDigits:2});
- $('#qrName').textContent='พร้อมเพย์ '+(pp.name||'')+' · ตรวจยอดในแอปธนาคารก่อนกดยืนยัน';
+ $('#qrName').textContent='พร้อมเพย์ '+(account.name||'')+' · ตรวจยอดในแอปธนาคารก่อนกดยืนยัน';
  $('#qrBox').hidden=false;qrVoiceAmount=Number(amount);sayAmount('qr',qrVoiceAmount);
- return new Promise(r=>qrResolve=r);
+ $('#qrError40').textContent='';qrConfirm40=onConfirm||null;return new Promise(r=>qrResolve=r);
 }
-function qrDone(v){$('#qrBox').hidden=true;qrVoiceAmount=0;if(!v)stopSpeech();if(qrResolve){qrResolve(v);qrResolve=null}}
-$('#qrOk').addEventListener('click',()=>qrDone(true));
+let qrConfirm40=null;
+function qrDone(v){qrConfirm40=null;$('#qrBox').hidden=true;qrVoiceAmount=0;if(!v)stopSpeech();if(qrResolve){qrResolve(v);qrResolve=null}}
+$('#qrOk').addEventListener('click',async()=>{if(!qrConfirm40){qrDone(true);return;}const b=$('#qrOk');b.disabled=true;$('#qrCancel').disabled=true;try{if(await qrConfirm40())qrDone(true);}catch(e){$('#qrError40').textContent=e.message;}finally{b.disabled=false;$('#qrCancel').disabled=false;}});
 $('#qrCancel').addEventListener('click',()=>qrDone(false));
 $('#ppId').value=pp.id||'';$('#ppName').value=pp.name||'';
 $('#ppForm').addEventListener('submit',e=>{e.preventDefault();const d=$('#ppId').value.replace(/\D/g,'');
@@ -2001,7 +3311,59 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){draftWasHi
 window.addEventListener('pageshow',e=>{if(e.persisted&&draftReady&&cart.length){draftForce=true;draftDismissUntil=0;drawDraftAlert();}});
 // Retire old optional Push settings locally; never contact the external service.
 try{localStorage.removeItem('pos-push-v1');}catch(e){}
-$('#mut36Check').onclick=recoverMutation36;$('#mut36Retry').onclick=retryMutation36;initSoundPanel();go('home');obStatus();initQueue().then(async()=>{try{await restoreDraft()}catch(e){queueReady=false;throw e;}rebase();render();if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
+let connection40='unknown',lastSync40=0,offlineAcknowledged40=false;
+const debtDraftKey40='pos-debt-qr-v40';
+const debtDraft40=()=>LS.get(debtDraftKey40,null);
+function status40(){
+ const active=!!cfg.url,blocked=!!mutation36()||!!debtDraft40(),off=active&&connection40==='offline';
+ $('#offlineStrip40').hidden=!(off||(active&&OUTBOX.length));
+ $('#offlineStrip40').textContent=(off?'⚠ ออฟไลน์':'↻ ยังซิงค์ไม่ครบ')+' · ใช้เพียงเครื่องเดียว · '+OUTBOX.length+' บิลรอส่ง';
+ $('#offlineCount40').textContent=OUTBOX.length+' บิลรอส่ง';
+ $('#offlineBox40').hidden=!off||offlineAcknowledged40;
+ $('#sync40').hidden=!active;
+ $('#sync40').textContent=off?'ออฟไลน์ · '+OUTBOX.length+' บิลรอส่ง':connection40==='online'?(OUTBOX.length||blocked?'เชื่อมต่อแล้ว · มีรายการรอส่ง/ตรวจสอบ':'ซิงค์ล่าสุด '+new Date(lastSync40).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})):'กำลังตรวจสอบการเชื่อมต่อ';
+ const d=debtDraft40();$('#debtResume40').hidden=!d;
+ if(d)$('#debtResumeText40').textContent=d.body.name+' · ฿'+fm(d.body.amount)+' · ตรวจสอบประวัติก่อนโอนซ้ำ';
+}
+function setConnection40(online){if(!cfg.url)return;if(online){connection40='online';lastSync40=Date.now();offlineAcknowledged40=false;}else if(connection40!=='offline'){connection40='offline';offlineAcknowledged40=false;}status40();}
+$('#offlineAck40').onclick=()=>{offlineAcknowledged40=true;status40();};
+window.addEventListener('offline',()=>setConnection40(false));
+function canModify40(){return !cfg.url||connection40==='online';}
+let detail40=null,detailToken40=0,detailLoading40=false,selection40=new Map(),detailError40='';
+function detailKey40(r){return JSON.stringify([r.bill,r.line]);}
+async function fetchDetail40(){
+ if(!selCust||detailLoading40||debtConfirm36||OUTBOX.length||!canModify40())return;
+ const name=selCust,token=++detailToken40;detailLoading40=true;detailError40='';drawDetail40();
+ try{const d=await api('debtDetails40',{name});if(token!==detailToken40||name!==selCust)return;if(!d||d.name!==name)throw new Error('กรุณาอัปเดต Code.gs V4.0');detail40=d;selection40.clear();}
+ catch(e){if(token===detailToken40)detailError40=e.message;}
+ finally{if(token===detailToken40){detailLoading40=false;drawDetail40();}}
+}
+function selected40(){return detail40&&detail40.name===selCust?detail40.rows.filter(r=>selection40.get(detailKey40(r))>0).map(r=>({bill:r.bill,line:r.line,qty:selection40.get(detailKey40(r)),price:r.price})):[];}
+function drawDetail40(){
+ const el=$('#debtItems40');if(!el)return;
+ if(detailLoading40){el.innerHTML='<p class="hint">กำลังโหลดรายละเอียด…</p>';return;}
+ if(!detail40||detail40.name!==selCust){el.innerHTML='<button data-detail40>ดูรายละเอียดสินค้า / โหลดใหม่</button><p class="hint">'+esc(detailError40||'โหลดรายละเอียดประวัติทั้งหมดจากหลังบ้านเมื่อออนไลน์')+'</p>';return;}
+ const d=detail40,sel=selected40(),gross=sel.reduce((a,x)=>a+satang(x.price)*x.qty,0)/100,amt=Math.min(gross,d.balance);
+ el.innerHTML='<div class="sec"><b>สินค้าที่ซื้อเชื่อ</b><button data-detail40>โหลดใหม่</button></div><p class="hint">ยอดชำระที่ยังไม่จัดสรรให้สินค้า (รวมเงินแบ่งจ่าย) · ฿'+fm(d.unallocated)+'</p>'+
+ d.rows.map((r,i)=>'<div class="ln" style="align-items:center;gap:6px"><span style="flex:1"><b>'+esc(r.name)+'</b><br><small class="hint">'+esc(r.bill)+' · '+new Date(r.t).toLocaleDateString('th-TH')+' · ซื้อ '+r.qty+' × ฿'+fm(r.price)+(r.split?' · แบ่งจ่าย':'')+' · ระบุจ่ายแล้ว '+r.allocated+'</small></span><button data-item40="'+i+'" data-delta40="-1" '+(!selection40.get(detailKey40(r))?'disabled':'')+'>−</button><b>'+(selection40.get(detailKey40(r))||0)+'</b><button data-item40="'+i+'" data-delta40="1" '+((selection40.get(detailKey40(r))||0)>=r.left||!r.price?'disabled':'')+'>+</button></div>').join('')+
+ (d.missing.length?'<p class="hint">ไม่พบรายละเอียดบิลเดิม '+d.missing.map(x=>esc(x.bill)).join(', ')+' · ชำระตามยอดเงินได้</p>':'')+
+ (gross?'<p>สินค้าที่เลือก ฿'+fm(gross)+' · รับชำระ ฿'+fm(amt)+(gross>amt?' · ใช้ยอดที่จ่ายไว้แล้ว ฿'+fm(gross-amt):'')+'</p><button data-clear40>ยกเลิกการเลือก (ชำระตามยอดเงิน)</button>':'<p class="hint">ไม่เลือกสินค้า = ชำระตามยอดเงินปกติ</p>');
+ const input=$('#payAmt');if(input){input.readOnly=!!gross;if(gross)input.value=amt;}
+}
+async function runDebtDraft40(d){
+ if(d.source!==String(cfg.url||'')||d.key!==String(cfg.key||''))throw new Error('กรุณาเชื่อมต่อฐานข้อมูลเดิมก่อน');
+ const finish=async()=>{try{if(cfg.url&&!canModify40())await api();await save('payDebt',d.body,'รับชำระจาก '+d.body.name+' ฿'+fm(d.body.amount)+' แล้ว',{requestId40:d.id});localStorage.removeItem(debtDraftKey40);detail40=null;selection40.clear();status40();renderDebt();return true;}catch(e){$('#qrError40').textContent=e.message+' · ตรวจสอบรายการเดิมก่อนโอนซ้ำ';return false;}};
+ if(d.method==='transfer'&&d.pp.id){
+  const ok=await showQR(d.body.amount,finish,d.pp);
+  if(!ok&&!mutation36()&&confirm('ยกเลิกรายการนี้เฉพาะเมื่อยังไม่ได้รับเงิน ใช่หรือไม่?')){localStorage.removeItem(debtDraftKey40);status40();}
+ }else{
+  if(await confirmDebt36(d.body.name,d.method,d.body.amount,d.balance)){if(!await finish())toast('ยังไม่ยืนยันการบันทึก กรุณาตรวจสอบรายการค้าง');}
+  else if(!mutation36()){localStorage.removeItem(debtDraftKey40);status40();}
+ }
+}
+$('#debtResumeBtn40').onclick=async()=>{const d=debtDraft40();if(!d||debtConfirm36||refreshing||saving||flushing||OUTBOX.length)return;debtConfirm36=true;try{await runDebtDraft40(d)}catch(e){toast(e.message)}finally{debtConfirm36=false;}};
+
+$('#mut36Check').onclick=recoverMutation36;$('#mut36Retry').onclick=retryMutation36;initSoundPanel();go('home');obStatus();initQueue().then(async()=>{try{await restoreDraft()}catch(e){queueReady=false;throw e;}rebase();render();if(cfg.url&&!navigator.onLine)setConnection40(false);if(OUTBOX.length&&!data.posV3)await refreshCapability();else refresh();}).catch(e=>{queueError=e.message;obStatus();render();toast(e.message)});
 }
 </script>
 </body>
