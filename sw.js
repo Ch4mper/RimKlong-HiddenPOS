@@ -1,7 +1,16 @@
 // ให้ระบบขายเปิดได้แม้ไม่มีอินเทอร์เน็ต (เก็บหน้าเว็บล่าสุดไว้ในเครื่อง)
-const C = 'pos-page-v4-2-3';
+const C = 'pos-page-v4-2-3-1';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest'])).then(() => self.skipWaiting()));
+  e.waitUntil((async()=>{
+    // Never install a new worker with an older HTML response from the CDN.
+    const index=await fetch('./index.html?release=4231',{cache:'reload'});
+    if(!index.ok||!(await index.clone().text()).includes('id="appVersion">POS V4.2.3.1</small>'))throw new Error('Deployment not ready');
+    const manifest=await fetch('./manifest.webmanifest?release=4231',{cache:'reload'});
+    if(!manifest.ok)throw new Error('Manifest not ready');
+    const c=await caches.open(C);
+    await c.put('./index.html',index.clone());await c.put('./',index);await c.put('./manifest.webmanifest',manifest);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pos-page-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -13,7 +22,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    fetch(e.request).then(r => { if(r.ok){const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)).catch(()=>{});} return r; })
+    fetch(e.request).then(r => { if(r.ok&&!['/','/index.html'].some(p=>u.pathname.endsWith(p))){const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)).catch(()=>{});} return r; })
       .catch(() => caches.open(C).then(c=>c.match(e.request)).then(r => r || Response.error()))
   );
 });
