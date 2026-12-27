@@ -192,6 +192,20 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 #photoMode430{width:auto;min-height:38px;font-size:13px}#productPhotoBox430{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px}
 #productPhotoPreview430{width:100px;height:100px;object-fit:contain;background:#fff;border-radius:8px;display:block}
 @media(min-width:821px){.photoFrame430{height:76px}#plist[data-photo-mode="compact"] .photoFrame430{height:50px}}
+
+/* Product image editor: same sale-card photo dimensions, separate preview. */
+#photoAdjust432{z-index:1200;height:100%;height:100dvh;bottom:auto;padding:12px;padding:calc(12px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#photoAdjust432 .rv{display:flex;flex-direction:column;max-height:100%;max-width:480px;overflow:hidden;min-height:0;padding:0}
+#photoAdjust432 .paHead432,#photoAdjust432 .paFoot432{padding:12px 16px;flex:none;background:var(--bg);display:flex;align-items:center;gap:8px;justify-content:space-between}
+#photoAdjust432 .paHead432{border-bottom:1px solid var(--line)}#photoAdjust432 .paHead432 h3{margin:0}#photoAdjust432 .paFoot432{border-top:1px solid var(--line)}#photoAdjust432 .paFoot432 button{flex:1}
+#photoAdjust432 .paBody432{padding:14px 16px;overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#photoAdjust432 canvas{display:block;background:white;width:100%;height:auto;border-radius:7px;border:1px solid #a1b5c4;max-width:360px;margin:0 auto}
+#photoAdjust432 .paModes432{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}#photoAdjust432 .paModes432 button[aria-pressed=true]{background:#006aa7;color:white;border-color:#006aa7}
+#photoAdjust432 .paTools432{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#photoAdjust432 .paTools432 button{flex:1}
+#photoAdjust432 .paControls432 label{display:block;font-size:14px;margin-top:6px}#photoAdjust432 input[type=range]{padding:0;min-height:30px;accent-color:var(--red)}
+#photoAdjust432 .paCard432{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px auto;max-width:340px}
+#photoAdjust432 .paCard432 p{margin:5px 0 0;font-size:13px}
+
 .tableCheckout432{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tableCheckout432 .go{min-width:0;width:100%;margin:0;font-size:16px}.tableCheckout432 #sendToTable432{background:#ffcc00;color:#102636;border-color:#ffcc00}.tableCheckout432 #sendToTable432:disabled{opacity:.45}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -228,7 +242,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 </head>
 <body>
 <header>
- <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.1</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
+ <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.2</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
  <nav>
   <button data-tab="home" aria-current="true">☰ เมนู</button><span class="pgt" id="pgTitle"></span>
   <button data-tab="sell" aria-current="false">ขาย</button>
@@ -390,7 +404,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
   </div>
   <div data-sp2="form" hidden>
   <form class="f" id="pform">
-   <label class="w2">ชื่อสินค้า<input name="name" required placeholder="เช่น เบียร์ลีโอ กระป๋อง 490ml"></label><div id="productPhotoBox430"><b>รูปสินค้า</b><div class="srow" style="align-items:center;flex-wrap:wrap;margin-top:8px"><img id="productPhotoPreview430" alt="รูปสินค้า" hidden><div style="flex:1"><p class="hint" id="productPhotoStatus430">ยังไม่มีรูปสินค้า</p><div class="srow" style="flex-wrap:wrap"><button type="button" id="productPhotoChoose430">เลือกรูป / ถ่ายรูป</button><button type="button" id="productPhotoRemove430">ลบรูป</button><button type="button" class="pri" id="productPhotoSave430">บันทึกรูป</button></div><input type="file" id="productPhotoFile430" accept="image/*" hidden></div></div></div>
+   <label class="w2">ชื่อสินค้า<input name="name" required placeholder="เช่น เบียร์ลีโอ กระป๋อง 490ml"></label><div id="productPhotoBox430"><b>รูปสินค้า</b><div class="srow" style="align-items:center;flex-wrap:wrap;margin-top:8px"><img id="productPhotoPreview430" alt="รูปสินค้า" hidden><div style="flex:1"><p class="hint" id="productPhotoStatus430">ยังไม่มีรูปสินค้า</p><div class="srow" style="flex-wrap:wrap"><button type="button" id="productPhotoChoose430">เลือกรูป</button><button type="button" id="productPhotoCamera432">ถ่ายรูป</button><button type="button" id="productPhotoRemove430">ลบรูป</button><button type="button" class="pri" id="productPhotoSave430">บันทึกรูป</button></div><input type="file" id="productPhotoFile430" accept="image/*" hidden><input type="file" id="productPhotoCapture432" accept="image/*" capture="environment" hidden></div></div></div>
    <label>หมวด<input name="cat" list="catlist" placeholder="เบียร์"></label>
    <label>บาร์โค้ด<span class="srow"><input name="code" inputmode="numeric" placeholder="ไม่ใส่ก็ได้"><button type="button" class="cam" data-scan="form" aria-label="สแกนบาร์โค้ด"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 9v6M10 9v6M13 9v6M16 9v6"/></svg></button></span></label>
    <div class="pbill" id="pbill" style="grid-column:1/-1;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px"><b style="font-size:14px">คิดต้นทุนจากบิล</b> <span class="hint" style="font-size:13px">ไม่ใส่ก็ได้ · ใส่แล้วระบบเติมต้นทุนให้</span><div class="rvi"><label>ราคาต่อลัง ฿<input name="bpp" type="number" step="0.01" min="0" inputmode="decimal" placeholder="ตามบิล"></label><label>ชิ้นต่อลัง<input name="bper" type="number" min="1" inputmode="numeric" placeholder="เช่น 24"></label><label id="bpkL">มีอยู่กี่ลัง<input name="bpk" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div><div class="rvk" id="bcalc"></div></div>
@@ -651,7 +665,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <div class="modal" id="recentBox" hidden style="z-index:7"><div class="rv" style="width:min(850px,100%)"><div class="sec"><h2>บิลล่าสุด / ย้อนหลัง / คิวส่ง</h2><button id="recentClose">ปิด</button></div><div class="srow"><input id="recentDay" type="date"><button id="recentRetry">ส่งคิวอีกครั้ง</button></div><label class="hint" style="display:block;margin:8px 0">ช่องทางชำระ<select id="recentFilter42" style="width:100%;min-height:44px"><option value="all">ทั้งหมด</option><option value="cash">เงินสด</option><option value="transfer">เงินโอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option><option value="app">แอปเดลิเวอรี</option></select></label><p class="hint" id="recentStatus"></p><p class="hint">เลือกวันที่ย้อนหลังได้ในประวัติประมาณ 70 วัน · แก้สินค้าผิดโดยคงยอดเงินเดิม</p><button id="queueExport" hidden>สำรองคิวเป็น JSON</button><div id="recentRows"></div></div></div>
 <div class="modal" id="editBillBox" hidden style="z-index:10"><div class="rv" style="width:min(700px,100%)"><div class="sec"><h2>แก้ไขบิล</h2><button id="editBillClose">ปิด</button></div><p class="hint" id="editBillInfo"></p><div id="historicalHint" hidden style="border:1px solid var(--gold);border-radius:10px;padding:10px;margin:8px 0"><b>แก้สินค้าในบิลย้อนหลัง</b><p class="hint">ยอดเงินและช่องทางชำระจะคงเดิม คืนสต็อกเดิมและตัดสต็อกที่ถูกต้อง ต้นทุนรายการที่แก้ใช้ล็อตคงเหลือในปัจจุบัน (อาจไม่ตรงต้นทุน ณ วันขาย) เมนูที่เพิ่มใช้สูตรปัจจุบัน หากเคยปิดงบต้องตรวจรายงานใหม่ และห้ามแก้ซ้ำหากปรับสต็อกไปแล้ว</p><label class="chk"><input type="checkbox" id="historicalConfirm"> ตรวจสอบแล้วและยอมรับเงื่อนไข</label></div><div id="editBillRows"></div><div class="srow"><select id="editBillProduct"></select><button id="editBillAdd">เพิ่ม</button></div><p>ยอดใหม่ <b class="num" id="editBillTotal"></b></p><div id="editPaymentFields"><label>ช่องทาง<select id="editBillPay"><option value="cash">เงินสด</option><option value="transfer">โอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option></select></label><div id="editBillSplit" hidden><label>เงินสด<input type="number" min="0" step="0.01" id="editBillCash"></label><label>เงินโอน<input type="number" min="0" step="0.01" id="editBillTr"></label><p id="editBillCredit"></p></div><label id="editBillRecvLabel">เงินสดที่รับมา (เว้นว่าง = พอดี)<input type="number" min="0" step="0.01" id="editBillRecv"></label><label>ลูกหนี้<input id="editBillCustomer"></label></div><label>เหตุผล<input id="editBillReason" required></label><p class="hint">แก้ไขข้อมูลบัญชีเท่านั้น ไม่โอนหรือคืนเงินจริงอัตโนมัติ · ตรวจสอบยอดรับ/คืนจริงก่อนยืนยัน</p><div class="srow" id="editQRFields"><input type="number" step="0.01" min="0.01" id="editExtraQR" placeholder="ยอดโอนเพิ่ม (ถ้ามี)"><button id="editQR">QR ยอดเพิ่ม</button></div><p id="editBillError" style="color:var(--bad)"></p><button class="go" id="editBillSave">ยืนยันแก้ไข</button></div></div>
 <dialog id="draftDialog" aria-labelledby="draftTitle">
- <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.1</small></div>
+ <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.2</small></div>
  <div class="draft-content" id="draftContent">
   <div class="draft-intro"><div class="draft-icon" aria-hidden="true">!</div><h1 id="draftTitle">คุณยังไม่ได้คิดเงิน!</h1><p id="draftDesc" style="margin:0">มีรายการขายค้างอยู่ในตะกร้า</p><p id="draftElapsed" class="hint" style="margin:5px 0 0"></p></div>
   <section class="draft-card" aria-label="ตะกร้าปัจจุบัน"><b>ตะกร้าปัจจุบัน</b><div id="draftItems"></div><div class="draft-total"><span>ยอดที่ยังไม่ได้บันทึก</span><strong class="num" id="draftTotal"></strong></div></section>
@@ -664,6 +678,26 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
 <div class="busy" id="busy" hidden><div class="save36"><i></i><b>กำลังบันทึก…</b><small>กรุณาอย่ากดซ้ำ</small></div></div>
 
+
+<div id="photoAdjust432" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="paTitle432">
+ <div class="rv">
+  <div class="paHead432"><h3 id="paTitle432">ปรับรูปสินค้า</h3><button type="button" id="paClose432" aria-label="ปิด">✕</button></div>
+  <div class="paBody432">
+   <p class="hint" style="margin:0">ตัวอย่างกรอบรูปบนปุ่มสินค้า (หน้าจอนี้)</p>
+   <div class="paCard432"><canvas id="paCanvas432" aria-label="ตัวอย่างพื้นที่รูปที่แสดงบนปุ่มสินค้า"></canvas><p id="paName432"></p></div>
+   <div class="paModes432"><button type="button" id="paFull432" aria-pressed="true">เต็มภาพ</button><button type="button" id="paCrop432" aria-pressed="false">จัดกรอบเอง</button></div>
+   <p class="hint" id="paHint432" style="margin:6px 0">แสดงรูปทั้งหมด ไม่ตัดขอบ</p>
+   <div class="paTools432"><button type="button" id="paRotate432">↻ หมุน 90°</button><button type="button" id="paReset432">คืนค่าเริ่มต้น</button></div>
+   <div id="paControls432" class="paControls432" hidden>
+    <label>ซูมภาพ<input id="paZoom432" type="range" min="1" max="3" step=".01" value="1"></label>
+    <label>เลื่อนซ้าย – ขวา<input id="paX432" type="range" min="0" max="1" step=".01" value=".5"></label>
+    <label>เลื่อนบน – ล่าง<input id="paY432" type="range" min="0" max="1" step=".01" value=".5"></label>
+   </div>
+   <p class="hint" style="margin:8px 0 0">ขนาดปุ่มสินค้าเท่าเดิม รูปถูกย่อก่อนบันทึก</p>
+  </div>
+  <div class="paFoot432"><button type="button" id="paCancel432">ยกเลิก</button><button type="button" class="pri" id="paUse432">ใช้รูปนี้</button></div>
+ </div>
+</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -4288,19 +4322,65 @@ function photoFormPaint430(){
  const same=photoScope430===scope41(),existing=same&&editId&&photoIndex430.get(editId),x=same&&editId&&photoMem430.get(editId);
  const jpeg=photoEdit430?.jpeg||(!photoEdit430&&x&&x.rev===existing?x.jpeg:'');
  const im=$('#productPhotoPreview430');im.hidden=!jpeg;if(jpeg)im.src='data:image/jpeg;base64,'+jpeg;else im.removeAttribute('src');
- $('#productPhotoRemove430').disabled=photoBusy430||(!existing&&!photoEdit430);$('#productPhotoSave430').disabled=photoBusy430||!editId||!photoEdit430;$('#productPhotoChoose430').disabled=photoBusy430||!photoCapability430()||!!cfg.url&&!navigator.onLine;$('#productPhotoFile430').disabled=$('#productPhotoChoose430').disabled;
+ $('#productPhotoRemove430').disabled=photoBusy430||(!existing&&!photoEdit430);$('#productPhotoSave430').disabled=photoBusy430||!editId||!photoEdit430;$('#productPhotoChoose430').disabled=photoBusy430||!photoCapability430()||!!cfg.url&&!navigator.onLine;$('#productPhotoFile430').disabled=$('#productPhotoChoose430').disabled;$('#productPhotoCamera432').disabled=$('#productPhotoChoose430').disabled;$('#productPhotoCapture432').disabled=$('#productPhotoChoose430').disabled;
  $('#productPhotoStatus430').textContent=photoBusy430?'กำลังบันทึก / เตรียมรูป…':!photoCapability430()?'อัปเดต Code.gs V4.3.0 ก่อนเพิ่มรูป':photoEdit430?(photoEdit430.remove?'รอลบรูป':'รูปใหม่ · '+Math.ceil(photoEdit430.jpeg.length*0.75/1024)+' KB · ยังไม่บันทึก'):existing?(jpeg?'รูปปัจจุบัน':'กำลังโหลดรูป…'):'ยังไม่มีรูปสินค้า';
 }
-function photoFormReset430(){photoFormToken430++;photoEdit430=null;$('#productPhotoFile430').value='';photoFormPaint430();void photoSync430(false);}
-async function photoCompress430(file){
- if(!file||file.size>25*1024*1024)throw new Error('เลือกรูปภาพขนาดไม่เกิน 25 MB');
- const u=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('เปิดรูปไม่ได้ ลองเลือกรูป JPG หรือ PNG'));im.src=u;});
- const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw new Error('ข้อมูลรูปไม่ถูกต้อง');
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw new Error('เครื่องนี้ย่อรูปไม่ได้');
- for(const size of [280,240,200,160]){const scale=Math.min(1,size/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
- for(const q of [.82,.68,.52,.4]){const jpeg=canvas.toDataURL('image/jpeg',q).split(',')[1];if(photoJpeg430(jpeg)&&jpeg.length<=36000)return jpeg;}}
+function photoFormReset430(){photoFormToken430++;if(photoAdjustState432)photoAdjustClose432();photoEdit430=null;$('#productPhotoFile430').value='';photoFormPaint430();void photoSync430(false);}
+let photoAdjustState432=null;
+// Geometry in output pixels; rotating is applied before fitting or cropping.
+function photoPlan432(w,h,angle,cw,ch,mode='full',zoom=1,px=.5,py=.5){
+ const swap=angle%180!==0,ow=swap?h:w,oh=swap?w:h;
+ const scale=mode==='crop'?Math.max(cw/ow,ch/oh)*Math.max(1,zoom):Math.min(cw/ow,ch/oh);
+ const dw=ow*scale,dh=oh*scale,x=(cw-dw)*(mode==='crop'?Math.max(0,Math.min(1,px)):.5),y=(ch-dh)*(mode==='crop'?Math.max(0,Math.min(1,py)):.5);
+ return {scale,dw,dh,x,y,ow,oh};
+}
+function photoDraw432(canvas,im,st){
+ const ctx=canvas.getContext('2d');if(!ctx)throw new Error('เครื่องนี้ปรับรูปไม่ได้');
+ const w=im.naturalWidth,h=im.naturalHeight,cw=canvas.width,ch=canvas.height;
+ const p=photoPlan432(w,h,st.angle,cw,ch,st.mode,st.zoom,st.x,st.y);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);ctx.save();ctx.translate(p.x+p.dw/2,p.y+p.dh/2);ctx.rotate(st.angle*Math.PI/180);ctx.drawImage(im,-w*p.scale/2,-h*p.scale/2,w*p.scale,h*p.scale);ctx.restore();return p;
+}
+function photoFrameAspect432(){
+ const m=document.querySelector('main'),css=getComputedStyle(m),w=m.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+ const mobile=matchMedia('(max-width:520px)').matches,desk=matchMedia('(min-width:821px)').matches,grid=desk?(w-22)*1.6/2.6:w,gap=mobile?6:10,cols=mobile?3:Math.max(1,Math.floor((grid+gap)/(140+gap)));
+ const cardWidth=(grid-(cols-1)*gap)/cols,photoWidth=Math.max(20,cardWidth-(mobile?16:26)),photoHeight=desk?(photoMode430==='compact'?50:76):(photoMode430==='compact'?40:52);
+ return Math.max(.5,Math.min(5,photoWidth/photoHeight));
+}
+function photoAdjustPaint432(){
+ const st=photoAdjustState432;if(!st||!st.im)return;
+ const c=$('#paCanvas432'),h=Math.max(1,Math.round(448/st.aspect));if(c.width!==448)c.width=448;if(c.height!==h)c.height=h;
+ const p=photoDraw432(c,st.im,st);
+ $('#paFull432').setAttribute('aria-pressed',st.mode==='full');$('#paCrop432').setAttribute('aria-pressed',st.mode==='crop');$('#paControls432').hidden=st.mode!=='crop';
+ $('#paHint432').textContent=st.mode==='full'?'แสดงรูปทั้งหมด ไม่ตัดขอบ (อาจมีขอบขาว)':'ส่วนในกรอบจะถูกบันทึก · ลากรูป หรือเลื่อนแถบเพื่อจัดตำแหน่ง';
+ $('#paZoom432').value=st.zoom;$('#paX432').value=st.x;$('#paY432').value=st.y;$('#paX432').disabled=p.dw-c.width<.5;$('#paY432').disabled=p.dh-c.height<.5;c.style.touchAction=st.mode==='crop'?'none':'auto';
+}
+function photoAdjustClose432(){
+ const st=photoAdjustState432;photoAdjustState432=null;if(st?.url)URL.revokeObjectURL(st.url);
+ $('#photoAdjust432').hidden=true;photoBusy430=false;photoFormPaint430();
+}
+async function photoAdjustOpen432(file){
+ if(!file)return;
+ if(photoBusy430)return;
+ if(file.size>25*1024*1024){toast('เลือกรูปภาพขนาดไม่เกิน 25 MB');return;}
+ const st={token:photoFormToken430,id:editId,scope:scope41(),expected:photoIndex430.get(editId)||'',angle:0,mode:'full',zoom:1,x:.5,y:.5,aspect:photoFrameAspect432(),url:URL.createObjectURL(file),im:null};
+ photoAdjustState432=st;photoBusy430=true;photoFormPaint430();
+ try{
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('เปิดรูปไม่ได้ ลองเลือกรูป JPG หรือ PNG'));im.src=st.url;});
+  if(photoAdjustState432!==st)return;
+  if(st.token!==photoFormToken430||st.id!==editId||st.scope!==scope41()){photoAdjustClose432();return;}
+  if(!im.naturalWidth||!im.naturalHeight)throw new Error('ข้อมูลรูปไม่ถูกต้อง');
+  st.im=im;$('#paName432').textContent=document.querySelector('#pform [name="name"]')?.value||'ชื่อสินค้า';$('#photoAdjust432').hidden=false;photoAdjustPaint432();$('#paClose432').focus({preventScroll:true});
+ }catch(e){if(photoAdjustState432===st){photoAdjustClose432();toast(e.message);}}
+}
+function photoEncode432(im,st){
+ const w=im.naturalWidth,h=im.naturalHeight,swap=st.angle%180!==0,ow=swap?h:w,oh=swap?w:h;
+ const a=st.mode==='crop'?st.aspect:ow/oh,canvas=document.createElement('canvas');
+ for(const size of [280,240,200,160]){
+  const max=Math.min(size,Math.max(ow,oh));
+  canvas.width=Math.max(1,Math.round(a>=1?max:max*a));canvas.height=Math.max(1,Math.round(a>=1?max/a:max));photoDraw432(canvas,im,st);
+  for(const q of [.82,.68,.52,.4]){const jpeg=canvas.toDataURL('image/jpeg',q).split(',')[1];if(photoJpeg430(jpeg)&&jpeg.length<=36000)return jpeg;}
+ }
  throw new Error('ย่อรูปไม่ได้ กรุณาเลือกรูปอื่น');
- }finally{URL.revokeObjectURL(u);}
 }
 async function photoWrite430(id,change){
  photoWriteEpoch430++;
@@ -4316,7 +4396,20 @@ async function photoWrite430(id,change){
 }
 $('#photoMode430').value=photoMode430;$('#photoMode430').onchange=e=>{photoMode430=e.target.value;LS.set('pos-photo-mode430',photoMode430);renderSell();};
 $('#productPhotoChoose430').onclick=()=>$('#productPhotoFile430').click();
-$('#productPhotoFile430').onchange=async e=>{const file=e.target.files[0],token=photoFormToken430,id=editId;if(!file)return;photoBusy430=true;photoFormPaint430();try{const jpeg=await photoCompress430(file);if(token!==photoFormToken430||id!==editId)return;photoEdit430={jpeg,remove:false,expected:photoIndex430.get(id)||''};}catch(x){toast(x.message);}finally{photoBusy430=false;e.target.value='';photoFormPaint430();}};
+$('#productPhotoCamera432').onclick=()=>$('#productPhotoCapture432').click();
+for(const el of [$('#productPhotoFile430'),$('#productPhotoCapture432')])el.onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)void photoAdjustOpen432(file);};
+for(const id of ['paClose432','paCancel432'])$('#'+id).onclick=photoAdjustClose432;
+$('#paFull432').onclick=()=>{if(photoAdjustState432){photoAdjustState432.mode='full';photoAdjustPaint432();}};
+$('#paCrop432').onclick=()=>{if(photoAdjustState432){photoAdjustState432.mode='crop';photoAdjustPaint432();}};
+$('#paRotate432').onclick=()=>{const st=photoAdjustState432;if(st){st.angle=(st.angle+90)%360;st.x=st.y=.5;photoAdjustPaint432();}};
+$('#paReset432').onclick=()=>{const st=photoAdjustState432;if(st){Object.assign(st,{mode:'full',angle:0,zoom:1,x:.5,y:.5});photoAdjustPaint432();}};
+for(const [id,key] of [['paZoom432','zoom'],['paX432','x'],['paY432','y']])$('#'+id).oninput=e=>{if(photoAdjustState432){photoAdjustState432[key]=Number(e.target.value);photoAdjustPaint432();}};
+let photoDrag432=null;
+$('#paCanvas432').onpointerdown=e=>{const st=photoAdjustState432;if(!st||st.mode!=='crop')return;photoDrag432={id:e.pointerId,x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId);};
+$('#paCanvas432').onpointermove=e=>{const st=photoAdjustState432,d=photoDrag432,c=e.currentTarget;if(!st||!d||d.id!==e.pointerId)return;const p=photoPlan432(st.im.naturalWidth,st.im.naturalHeight,st.angle,c.width,c.height,st.mode,st.zoom,st.x,st.y),r=c.getBoundingClientRect();if(p.dw-c.width>.5)st.x=Math.max(0,Math.min(1,st.x-(e.clientX-d.x)*c.width/r.width/(p.dw-c.width)));if(p.dh-c.height>.5)st.y=Math.max(0,Math.min(1,st.y-(e.clientY-d.y)*c.height/r.height/(p.dh-c.height)));d.x=e.clientX;d.y=e.clientY;photoAdjustPaint432();};
+for(const event of ['pointerup','pointercancel','lostpointercapture'])$('#paCanvas432').addEventListener(event,()=>photoDrag432=null);
+$('#paUse432').onclick=()=>{const st=photoAdjustState432;if(!st?.im)return;try{if(st.token!==photoFormToken430||st.id!==editId||st.scope!==scope41())throw new Error('เปลี่ยนสินค้าแล้ว กรุณาเลือกรูปอีกครั้ง');const jpeg=photoEncode432(st.im,st);photoEdit430={jpeg,remove:false,expected:st.expected};photoAdjustClose432();}catch(e){toast(e.message);}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&photoAdjustState432){e.preventDefault();photoAdjustClose432();}});
 $('#productPhotoRemove430').onclick=()=>{if(!confirm('ลบรูปสินค้านี้หรือยกเลิกรูปที่เลือก?'))return;photoEdit430=editId&&photoIndex430.has(editId)?{remove:true,jpeg:'',expected:photoIndex430.get(editId)}:null;photoFormPaint430();};
 $('#productPhotoSave430').onclick=async()=>{if(!editId||!photoEdit430||photoBusy430)return;const id=editId,change=photoEdit430,token=photoFormToken430;photoBusy430=true;photoFormPaint430();try{await photoWrite430(id,change);if(token===photoFormToken430)photoEdit430=null;}catch(e){toast(e.message);}finally{photoBusy430=false;photoFormPaint430();}};
 setInterval(()=>{if(!document.hidden&&(tab==='sell'&&photoMode430!=='none'||tab==='stock'&&ssub==='form'))photoKick430();},60000);
