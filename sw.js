@@ -1,11 +1,11 @@
 // ให้ระบบขายเปิดได้แม้ไม่มีอินเทอร์เน็ต (เก็บหน้าเว็บล่าสุดไว้ในเครื่อง)
-const C = 'pos-page-v4-3-3';
+const C = 'pos-page-v4-3-4';
 self.addEventListener('install', e => {
   e.waitUntil((async()=>{
     // Never install a new worker with an older HTML response from the CDN.
-    const index=await fetch('./index.html?release=433',{cache:'reload'});
-    if(!index.ok||!(await index.clone().text()).includes('id="appVersion">POS V4.3.3</small>'))throw new Error('Deployment not ready');
-    const manifest=await fetch('./manifest.webmanifest?release=433',{cache:'reload'});
+    const index=await fetch('./index.html?release=434',{cache:'reload'});
+    if(!index.ok||!(await index.clone().text()).includes('id="appVersion">POS V4.3.4</small>'))throw new Error('Deployment not ready');
+    const manifest=await fetch('./manifest.webmanifest?release=434',{cache:'reload'});
     if(!manifest.ok)throw new Error('Manifest not ready');
     const c=await caches.open(C);
     await c.put('./index.html',index.clone());await c.put('./',index);await c.put('./manifest.webmanifest',manifest);
