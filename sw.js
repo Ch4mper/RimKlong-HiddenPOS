@@ -3,9 +3,9 @@ const C = 'pos-page-v4-3-6';
 self.addEventListener('install', e => {
   e.waitUntil((async()=>{
     // Never install a new worker with an older HTML response from the CDN.
-    const index=await fetch('./index.html?release=435',{cache:'reload'});
+    const index=await fetch('./index.html?release=436',{cache:'reload'});
     if(!index.ok||!(await index.clone().text()).includes('id="appVersion">POS V4.3.6</small>'))throw new Error('Deployment not ready');
-    const manifest=await fetch('./manifest.webmanifest?release=435',{cache:'reload'});
+    const manifest=await fetch('./manifest.webmanifest?release=436',{cache:'reload'});
     if(!manifest.ok)throw new Error('Manifest not ready');
     const c=await caches.open(C);
     await c.put('./index.html',index.clone());await c.put('./',index);await c.put('./manifest.webmanifest',manifest);
