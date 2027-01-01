@@ -315,7 +315,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 </head>
 <body>
 <header>
- <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.9.2</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
+ <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.9.3</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
  <nav>
   <button data-tab="home" aria-current="true">☰ เมนู</button><span class="pgt" id="pgTitle"></span>
   <button data-tab="sell" aria-current="false">ขาย</button>
@@ -777,7 +777,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <div class="modal" id="recentBox" hidden style="z-index:7"><div class="rv" style="width:min(850px,100%)"><div class="sec"><h2>บิลล่าสุด / ย้อนหลัง / คิวส่ง</h2><button id="recentClose">ปิด</button></div><div class="srow"><input id="recentDay" type="date"><button id="recentRetry">ส่งคิวอีกครั้ง</button></div><label class="hint" style="display:block;margin:8px 0">ช่องทางชำระ<select id="recentFilter42" style="width:100%;min-height:44px"><option value="all">ทั้งหมด</option><option value="cash">เงินสด</option><option value="transfer">เงินโอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option><option value="app">แอปเดลิเวอรี</option></select></label><p class="hint" id="recentStatus"></p><p class="hint">เลือกวันที่ย้อนหลังได้ในประวัติประมาณ 70 วัน · แก้สินค้าผิดโดยคงยอดเงินเดิม</p><button id="queueExport" hidden>สำรองคิวเป็น JSON</button><div id="recentRows"></div></div></div>
 <div class="modal" id="editBillBox" hidden style="z-index:10"><div class="rv" style="width:min(700px,100%)"><div class="sec"><h2>แก้ไขบิล</h2><button id="editBillClose">ปิด</button></div><p class="hint" id="editBillInfo"></p><div class="seg" id="billModes439"><button id="billItems439">แก้เฉพาะสินค้า</button><button id="billPayment439">แก้การชำระเงิน</button></div><div id="historicalHint" hidden style="border:1px solid var(--gold);border-radius:10px;padding:10px;margin:8px 0"><b>แก้เฉพาะรายการสินค้า · คงยอดเงินเดิม</b><p class="hint">ยอดเงินและช่องทางชำระจะคงเดิม คืนสต็อกเดิมและตัดสต็อกที่ถูกต้อง ต้นทุนรายการที่แก้ใช้ล็อตคงเหลือในปัจจุบัน (อาจไม่ตรงต้นทุน ณ วันขาย) เมนูที่เพิ่มใช้สูตรปัจจุบัน หากเคยปิดงบต้องตรวจรายงานใหม่ และห้ามแก้ซ้ำหากปรับสต็อกไปแล้ว</p><label class="chk"><input type="checkbox" id="historicalConfirm"> ตรวจสอบแล้วและยอมรับเงื่อนไข</label></div><div id="editBillRows"></div><div class="srow"><select id="editBillProduct"></select><button id="editBillAdd">เพิ่ม</button></div><p>ยอดใหม่ <b class="num" id="editBillTotal"></b></p><div id="editPaymentFields"><label>ช่องทาง<select id="editBillPay"><option value="cash">เงินสด</option><option value="transfer">โอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option></select></label><div id="editBillSplit" hidden><label>เงินสด<input type="number" min="0" step="0.01" id="editBillCash"></label><label>เงินโอน<input type="number" min="0" step="0.01" id="editBillTr"></label><p id="editBillCredit"></p></div><label id="editBillRecvLabel">เงินสดที่รับมา (เว้นว่าง = พอดี)<input type="number" min="0" step="0.01" id="editBillRecv"></label><label>ลูกหนี้<input id="editBillCustomer"></label></div><label>เหตุผล<input id="editBillReason" required></label><p class="hint">แก้ไขข้อมูลบัญชีเท่านั้น ไม่โอนหรือคืนเงินจริงอัตโนมัติ · ตรวจสอบยอดรับ/คืนจริงก่อนยืนยัน</p><div class="srow" id="editQRFields"><input type="number" step="0.01" min="0.01" id="editExtraQR" placeholder="ยอดโอนเพิ่ม (ถ้ามี)"><button id="editQR">QR ยอดเพิ่ม</button></div><p id="editBillError" style="color:var(--bad)"></p><button class="go" id="editBillSave">ยืนยันแก้ไข</button></div></div>
 <dialog id="draftDialog" aria-labelledby="draftTitle">
- <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.9.2</small></div>
+ <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.9.3</small></div>
  <div class="draft-content" id="draftContent">
   <div class="draft-intro"><div class="draft-icon" aria-hidden="true">!</div><h1 id="draftTitle">คุณยังไม่ได้คิดเงิน!</h1><p id="draftDesc" style="margin:0">มีรายการขายค้างอยู่ในตะกร้า</p><p id="draftElapsed" class="hint" style="margin:5px 0 0"></p></div>
   <section class="draft-card" aria-label="ตะกร้าปัจจุบัน"><b>ตะกร้าปัจจุบัน</b><div id="draftItems"></div><div class="draft-total"><span>ยอดที่ยังไม่ได้บันทึก</span><strong class="num" id="draftTotal"></strong></div></section>
@@ -4344,7 +4344,11 @@ function saleReceipt41(s,d){
  for(const [key,label] of [['cash','เงินสด'],['transfer','เงินโอน / QR'],['credit','เงินเชื่อ ณ วันซื้อ']])if(p[key]>0)summary.push([label,p[key]]);
  if(saleCh(s)!=='store')summary.push(['ช่องทาง',saleChN(s)]);
  if(d){summary.push(['หนี้คงเหลือของบิล',d.remaining===null?'ยังระบุไม่ได้':baht41(d.remaining)],['หนี้คงเหลือทั้งบัญชี (ล่าสุด)',baht41(d.accountBalance)]);}
- return {title:(s.void||s.pending||s.offline||saleCh(s)!=='store'?'บิลขาย':d?.complete||!credit?'ใบเสร็จรับเงิน':'บิลเงินเชื่อ')+(s.tableName?' · '+s.tableName:''),time:formatTime41(s.t),customer:s.customer||'',rows:s.items.map((l,i)=>[l.name+' × '+fm(l.qty)+(!d?.complete&&d?.rows?.[i]?.paid?' (ระบุจ่าย '+fm(d.rows[i].paid)+' ชิ้น)':''),l.price*l.qty]),summary,status:s.void?'ยกเลิกแล้ว':s.pending||s.offline?'รอซิงค์ข้อมูล':d?.complete?'ชำระครบทั้งบิลแล้ว':credit?'มีเงินเชื่อ ณ วันที่ซื้อ':saleCh(s)!=='store'?'ออเดอร์ช่องทาง '+saleChN(s):'ชำระแล้ว',note:d?.complete?'รวมเงินที่รับในวันซื้อและการชำระหนี้แล้ว':d?.remaining===null?'มีการชำระแบบยอดเงินที่ไม่ได้ระบุสินค้า จึงไม่สามารถแยกยอดคงเหลือรายบิลได้':credit&&!d?'บิลเดิม ณ วันซื้อ · ไม่ใช่ยอดหนี้ปัจจุบัน':''};
+ // The sale is persisted locally before showSlip is called. Sync is an internal
+ // delivery state, not evidence that a recorded payment has not been received.
+ const channel=saleCh(s),title=s.void?'บิลยกเลิก':channel!=='store'?'บิลขาย':d?.complete||!credit?'ใบเสร็จรับเงิน':'ใบแจ้งยอดเงินเชื่อ';
+ const status=s.void?'ยกเลิกแล้ว':d?.complete?'ชำระครบทั้งบิลแล้ว':credit?(p.cash>0||p.transfer>0?'ชำระบางส่วน · มีเงินเชื่อ ณ วันซื้อ':'มีเงินเชื่อ ณ วันซื้อ'):channel!=='store'?'ออเดอร์ช่องทาง '+saleChN(s):'ชำระแล้ว';
+ return {title:title+(s.tableName?' · '+s.tableName:''),time:formatTime41(s.t),customer:s.customer||'',rows:s.items.map((l,i)=>[l.name+' × '+fm(l.qty)+(!d?.complete&&d?.rows?.[i]?.paid?' (ระบุจ่าย '+fm(d.rows[i].paid)+' ชิ้น)':''),l.price*l.qty]),summary,status,note:s.void?'รายการนี้ถูกยกเลิก · ไม่ใช่หลักฐานรับเงิน':d?.complete?'รวมเงินที่รับในวันซื้อและการชำระหนี้แล้ว':d?.remaining===null?'มีการชำระแบบยอดเงินที่ไม่ได้ระบุสินค้า จึงไม่สามารถแยกยอดคงเหลือรายบิลได้':credit&&!d?'บิลเดิม ณ วันซื้อ · ไม่ใช่ยอดหนี้ปัจจุบัน':''};
 }
 function receiptValue41(v){return typeof v==='number'?baht41(v):String(v??'');}
 function cartNotice4392(items,customer,time){
@@ -4390,21 +4394,78 @@ async function openBill41(id,fromDebt=false){
  try{const d=await read41('billView41',{id});if(token!==billToken41||scope41()!==source||tab!==openedTab)return;showSlip(d.sale,d.debt);$('#slipOk').textContent='ปิด';}
  catch(e){if(token!==billToken41||scope41()!==source||tab!==openedTab)return;if(local){showSlip(local);$('#slipOk').textContent='ปิด';toast('แสดงบิลในเครื่อง · '+e.message);}else toast(e.message);}
 }
+// Receipt image layout: measure all text first, then draw using the same geometry.
+function receiptLayout4393(ctx,m,shop,hasLogo){
+ const W=600,L=32,R=568,C=300,blue='#006aa7',ink='#142c40',muted='#536a7a',ops=[],font=(size,bold=false)=>ctx.font=(bold?'700 ':'')+size+'px Arial, "Liberation Sans", "Noto Sans Thai", sans-serif';
+ const width=(t,size,bold=false)=>{font(size,bold);return ctx.measureText(t).width;};
+ function wrap(value,max,size,bold=false){
+  const result=[];for(const paragraph of String(value??'').split(/\r?\n/)){
+   const units=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'word'}).segment(paragraph)].map(x=>x.segment):Array.from(paragraph);
+   let a='';const flush=()=>{if(a.trim())result.push(a.trim());a='';};
+   for(const unit of units){if(width(a+unit,size,bold)<=max){a+=unit;continue;}flush();if(width(unit,size,bold)<=max){a=unit.trimStart();continue;}
+    const letters=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(unit)].map(x=>x.segment):Array.from(unit);
+    for(const ch of letters){if(a&&width(a+ch,size,bold)>max)flush();a+=ch;}}
+   flush();}
+  return result.length?result:[''];
+ }
+ function measure(t,size,bold){font(size,bold);const a=ctx.measureText(t),asc=Math.max(size*.88,a.actualBoundingBoxAscent||0),desc=Math.max(size*.24,a.actualBoundingBoxDescent||0);return {asc,desc,h:Math.ceil(Math.max(size*1.4,asc+desc+6))};}
+ function line(t,x,y,size,bold=false,color=ink,align='left'){
+  const {asc,desc,h}=measure(t,size,bold),baseline=y+(h-asc-desc)/2+asc;
+  ops.push(c=>{font(size,bold);c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(t,x,baseline);});return h;
+ }
+ function lines(list,x,y,size,bold=false,color=ink,align='left'){let h=0;for(const t of list)h+=line(t,x,y+h,size,bold,color,align);return h;}
+ function rect(x,y,w,h,color,r=0){ops.push(c=>{c.fillStyle=color;if(r&&typeof c.roundRect==='function'){c.beginPath();c.roundRect(x,y,w,h,r);c.fill();}else c.fillRect(x,y,w,h);});}
+ function rule(y){rect(L,y,R-L,1,'#d7e2eb');}
+ const shopLines=wrap(shop,hasLogo?440:536,29,true),headerH=Math.max(108,shopLines.reduce((n,t)=>n+measure(t,29,true).h,0)+36);
+ rect(0,0,W,headerH,blue);rect(0,headerH,W,5,'#ffca00');
+ if(hasLogo)ops.push((c,img)=>{if(img)c.drawImage(img,32,(headerH-61)/2,60,61);});
+ const sh=shopLines.reduce((n,t)=>n+measure(t,29,true).h,0);
+ lines(shopLines,hasLogo?112:C,(headerH-sh)/2,29,true,'#fff',hasLogo?'left':'center');
+ let y=headerH+22;
+ y+=lines(wrap(m.title,536,32,true),L,y,32,true)+4;
+ y+=lines(wrap(m.time,536,19),L,y,19,false,muted)+5;
+ if(m.customer)y+=lines(wrap('ลูกค้า: '+m.customer,536,22,true),L,y,22,true)+5;
+ if(m.status){
+  y+=10;const paid=/^(ชำระแล้ว|ชำระครบ|รับชำระแล้ว)/.test(m.status),voided=/ยกเลิก/.test(m.status),statusColor=voided?'#a72b2b':paid?'#176344':'#805500',statusBg=voided?'#fce8e8':paid?'#e6f4ed':'#fff4ce';
+  const statusLines=wrap(m.status,504,20,true),h=statusLines.reduce((n,t)=>n+measure(t,20,true).h,0)+16;
+  rect(L,y,R-L,h,statusBg,10);lines(statusLines,C,y+8,20,true,statusColor,'center');y+=h+14;
+ }
+ function row(k,v,size=22,bold=false,color=ink){
+  const kl=wrap(k,352,size,bold),vl=wrap(receiptValue41(v),164,size,bold);
+  const kh=lines(kl,L,y,size,bold,color),vh=lines(vl,R,y,size,bold,color,'right');y+=Math.max(kh,vh)+9;
+ }
+ if(m.rows.length){
+  y+=4;rect(L,y,R-L,35,'#edf3f7',7);line('รายการสินค้า',L+12,y+4,18,true,muted);line('จำนวนเงิน',R-12,y+4,18,true,muted,'right');y+=45;
+  for(const [k,v] of m.rows)row(k,v);
+  y+=3;rule(y);y+=16;
+ }
+ const summary=m.summary||[],main=summary.findIndex(([k,v])=>typeof v==='number'&&/^(ยอดที่ต้องชำระ|ยอดค้างชำระจริง|ยอดค้างชำระ|ยอดรับเงินจริงเพิ่ม|ยอดรวม)$/.test(k));
+ for(let i=0;i<summary.length;i++){
+  const [k,v]=summary[i];if(i!==main){row(k,v,20,false,muted);continue;}
+  const amount=receiptValue41(v),wValue=width(amount,42,true),wName=width(k,21,true);
+  if(wName+wValue+24<=R-L-32){
+   const nh=measure(k,21,true).h,vh=measure(amount,42,true).h,h=Math.max(nh,vh)+24;
+   rect(L,y,R-L,h,'#eaf4fa',12);line(k,L+16,y+(h-nh)/2,21,true,blue);line(amount,R-16,y+(h-vh)/2,42,true,blue,'right');y+=h+15;
+  }else{
+   const name=wrap(k,492,21,true),value=wrap(amount,492,42,true);
+   const nh=name.reduce((n,t)=>n+measure(t,21,true).h,0),vh=value.reduce((n,t)=>n+measure(t,42,true).h,0),h=nh+vh+24;
+   rect(L,y,R-L,h,'#eaf4fa',12);lines(name,L+16,y+10,21,true,blue);lines(value,R-16,y+10+nh,42,true,blue,'right');y+=h+15;
+  }
+ }
+ if(m.note){y+=2;y+=lines(wrap(m.note,520,18),C,y,18,false,muted,'center')+8;}
+ y+=12;const footer=receiptFooter41;
+ const thanks=footer[0].replace(/💙💛/,'').trim(),tw=width(thanks,24,true),heartX=C-(tw+56)/2+tw+9;
+ const heartY=y+5;line(thanks,C-28,y,24,true,ink,'center');
+ ops.push(c=>{for(const [i,color] of ['#0875c5','#ffca00'].entries()){const x=heartX+i*24,yy=heartY;c.fillStyle=color;c.beginPath();c.moveTo(x+10,yy+19);c.bezierCurveTo(x-11,yy+3,x+1,yy-7,x+10,yy+3);c.bezierCurveTo(x+19,yy-7,x+31,yy+3,x+10,yy+19);c.fill();}});
+ y+=measure(thanks,24,true).h+5;
+ for(const t of footer.slice(1))y+=lines(wrap(t,536,18),C,y,18,false,muted,'center');
+ return {height:Math.ceil(y+30),draw:(c,img)=>{c.fillStyle='#fff';c.fillRect(0,0,W,Math.ceil(y+30));for(const op of ops)op(c,img);}};
+}
 async function receiptImage41(m){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=600;
- const font=(size,bold=false)=>ctx.font=(bold?'700 ':'')+size+'px Arial, sans-serif';
- function wrap(str,max,size=22,bold=false){font(size,bold);const parts=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(String(str))].map(x=>x.segment):Array.from(String(str)),lines=[];let a='';for(const ch of parts){if(a&&ctx.measureText(a+ch).width>max){lines.push(a);a='';}a+=ch;}lines.push(a);return lines;}
- const groups=[...m.rows,...m.summary].map(([k,v],i)=>({k:wrap(k,345,22,i>=m.rows.length),v:wrap(receiptValue41(v),165,22,i>=m.rows.length),bold:i>=m.rows.length}));
- const note=m.note?wrap(m.note,520,19):[],customer=wrap(m.customer?'ลูกค้า: '+m.customer:'',520,21),status=wrap(m.status||'',520,21,true);
- const height=240+customer.length*30+status.length*30+groups.reduce((n,g)=>n+Math.max(g.k.length,g.v.length)*31+13,0)+note.length*28+170;
- if(height>12000)throw new Error('บิลยาวเกินขนาดรูปที่รองรับ');
- canvas.height=height;ctx.fillStyle='#fff';ctx.fillRect(0,0,600,height);ctx.fillStyle='#006aa7';ctx.fillRect(0,0,600,130);ctx.fillStyle='#feca00';ctx.fillRect(0,130,600,7);
- const logo=document.querySelector('.brand svg');if(logo){const clone=logo.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));try{const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u;});ctx.drawImage(im,266,8,68,70);}finally{URL.revokeObjectURL(u);}}
- const center=(t,y,size=22,bold=false,color='#16334b')=>{font(size,bold);ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(t,300,y,540);};
- center($('#shopName').value,111,29,true,'#fff');center(m.title,170,28,true);center(m.time,201,20);let y=226;
- for(const l of customer){center(l,y,21);y+=30;}for(const l of status){center(l,y,21,true,'#006aa7');y+=30;}
- for(const g of groups){ctx.fillStyle='#16334b';font(22,g.bold);ctx.textAlign='left';g.k.forEach((t,i)=>ctx.fillText(t,30,y+i*31,345));ctx.textAlign='right';g.v.forEach((t,i)=>ctx.fillText(t,570,y+i*31,165));y+=Math.max(g.k.length,g.v.length)*31+13;ctx.strokeStyle='#e1e8ed';ctx.beginPath();ctx.moveTo(30,y-11);ctx.lineTo(570,y-11);ctx.stroke();}
- note.forEach(l=>{center(l,y,19);y+=28;});y+=14;receiptFooter41.forEach((t,i)=>{center(t,y,i===0?24:19,i===0);y+=i===0?36:28;});
+ let im=null;const logo=document.querySelector('.brand svg');if(logo){const clone=logo.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=u;});im=img;}catch(_){}finally{URL.revokeObjectURL(u);}}
+ const layout=receiptLayout4393(ctx,m,$('#shopName').value,!!im);if(layout.height>12000)throw new Error('บิลยาวเกินขนาดรูปที่รองรับ');
+ canvas.height=layout.height;layout.draw(ctx,im);
  const blob=(type,q)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('สร้างรูปไม่สำเร็จ')),type,q));
  let b=await blob('image/jpeg',.88);if(b.size>200000)b=await blob('image/jpeg',.72);if(b.size>200000)b=await blob('image/jpeg',.58);return b;
 }
