@@ -315,7 +315,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 </head>
 <body>
 <header>
- <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.10</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
+ <div class="top"><span class="brand"><span style="display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#006AA7;box-shadow:0 0 0 2px rgba(255,255,255,.6);flex:none"><svg width="36" height="37" viewBox="0 -34 200 204" aria-hidden="true"><g transform="translate(100 126) scale(1.27) translate(-100 -126)"><rect x="89" y="0" width="22" height="13" rx="3.5" fill="#BFE1F5"></rect><path d="M93 13 h14 v17 q0 8 8 14 q11 8 11 20 v50 q0 12 -12 12 h-28 q-12 0 -12 -12 v-50 q0 -12 11 -20 q8 -6 8 -14 z" fill="#FFFFFF"></path><rect x="74" y="68" width="52" height="28" fill="#003F66"></rect><path d="M100 71 a7 7 0 0 1 7 7 c0 6 -7 13 -7 13 s-7 -7 -7 -13 a7 7 0 0 1 7 -7 z" fill="#FFFFFF"></path><circle cx="100" cy="78" r="2.6" fill="#003F66"></circle></g><g transform="rotate(-18 157 112)"><rect x="142" y="97" width="30" height="30" rx="7" fill="#FFFFFF"></rect></g><path d="M10 144 Q25 134 40 144 T70 144 T100 144 T130 144 T160 144 T190 144" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"></path></svg></span><span class="brand-name"><input id="shopName" aria-label="ชื่อร้าน" value="พิกัดลับริมคลอง"><small id="appVersion">POS V4.3.11</small><small id="backendVersion423" style="display:block;opacity:.9;font-size:11px;margin-top:2px">หลังบ้าน: กำลังตรวจสอบ</small></span></span><span class="st"><span id="sync">ยังไม่เชื่อมต่อ</span><button id="refresh">รีเฟรช</button></span></div>
  <nav>
   <button data-tab="home" aria-current="true">☰ เมนู</button><span class="pgt" id="pgTitle"></span>
   <button data-tab="sell" aria-current="false">ขาย</button>
@@ -777,7 +777,7 @@ select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius
 <div class="modal" id="recentBox" hidden style="z-index:7"><div class="rv" style="width:min(850px,100%)"><div class="sec"><h2>บิลล่าสุด / ย้อนหลัง / คิวส่ง</h2><button id="recentClose">ปิด</button></div><div class="srow"><input id="recentDay" type="date"><button id="recentRetry">ส่งคิวอีกครั้ง</button></div><label class="hint" style="display:block;margin:8px 0">ช่องทางชำระ<select id="recentFilter42" style="width:100%;min-height:44px"><option value="all">ทั้งหมด</option><option value="cash">เงินสด</option><option value="transfer">เงินโอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option><option value="app">แอปเดลิเวอรี</option></select></label><p class="hint" id="recentStatus"></p><p class="hint">เลือกวันที่ย้อนหลังได้ในประวัติประมาณ 70 วัน · แก้สินค้าผิดโดยคงยอดเงินเดิม</p><button id="queueExport" hidden>สำรองคิวเป็น JSON</button><div id="recentRows"></div></div></div>
 <div class="modal" id="editBillBox" hidden style="z-index:10"><div class="rv" style="width:min(700px,100%)"><div class="sec"><h2>แก้ไขบิล</h2><button id="editBillClose">ปิด</button></div><p class="hint" id="editBillInfo"></p><div class="seg" id="billModes439"><button id="billItems439">แก้เฉพาะสินค้า</button><button id="billPayment439">แก้การชำระเงิน</button></div><div id="historicalHint" hidden style="border:1px solid var(--gold);border-radius:10px;padding:10px;margin:8px 0"><b>แก้เฉพาะรายการสินค้า · คงยอดเงินเดิม</b><p class="hint">ยอดเงินและช่องทางชำระจะคงเดิม คืนสต็อกเดิมและตัดสต็อกที่ถูกต้อง ต้นทุนรายการที่แก้ใช้ล็อตคงเหลือในปัจจุบัน (อาจไม่ตรงต้นทุน ณ วันขาย) เมนูที่เพิ่มใช้สูตรปัจจุบัน หากเคยปิดงบต้องตรวจรายงานใหม่ และห้ามแก้ซ้ำหากปรับสต็อกไปแล้ว</p><label class="chk"><input type="checkbox" id="historicalConfirm"> ตรวจสอบแล้วและยอมรับเงื่อนไข</label></div><div id="editBillRows"></div><div class="srow"><select id="editBillProduct"></select><button id="editBillAdd">เพิ่ม</button></div><p>ยอดใหม่ <b class="num" id="editBillTotal"></b></p><div id="editPaymentFields"><label>ช่องทาง<select id="editBillPay"><option value="cash">เงินสด</option><option value="transfer">โอน</option><option value="credit">เงินเชื่อ</option><option value="split">แบ่งชำระ</option></select></label><div id="editBillSplit" hidden><label>เงินสด<input type="number" min="0" step="0.01" id="editBillCash"></label><label>เงินโอน<input type="number" min="0" step="0.01" id="editBillTr"></label><p id="editBillCredit"></p></div><label id="editBillRecvLabel">เงินสดที่รับมา (เว้นว่าง = พอดี)<input type="number" min="0" step="0.01" id="editBillRecv"></label><label>ลูกหนี้<input id="editBillCustomer"></label></div><label>เหตุผล<input id="editBillReason" required></label><p class="hint">แก้ไขข้อมูลบัญชีเท่านั้น ไม่โอนหรือคืนเงินจริงอัตโนมัติ · ตรวจสอบยอดรับ/คืนจริงก่อนยืนยัน</p><div class="srow" id="editQRFields"><input type="number" step="0.01" min="0.01" id="editExtraQR" placeholder="ยอดโอนเพิ่ม (ถ้ามี)"><button id="editQR">QR ยอดเพิ่ม</button></div><p id="editBillError" style="color:var(--bad)"></p><button class="go" id="editBillSave">ยืนยันแก้ไข</button></div></div>
 <dialog id="draftDialog" aria-labelledby="draftTitle">
- <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.10</small></div>
+ <div class="draft-head"><span id="draftShop">พิกัดลับริมคลอง</span><small>POS V4.3.11</small></div>
  <div class="draft-content" id="draftContent">
   <div class="draft-intro"><div class="draft-icon" aria-hidden="true">!</div><h1 id="draftTitle">คุณยังไม่ได้คิดเงิน!</h1><p id="draftDesc" style="margin:0">มีรายการขายค้างอยู่ในตะกร้า</p><p id="draftElapsed" class="hint" style="margin:5px 0 0"></p></div>
   <section class="draft-card" aria-label="ตะกร้าปัจจุบัน"><b>ตะกร้าปัจจุบัน</b><div id="draftItems"></div><div class="draft-total"><span>ยอดที่ยังไม่ได้บันทึก</span><strong class="num" id="draftTotal"></strong></div></section>
@@ -953,6 +953,56 @@ function correctReceipt421(D,b){
 // Edit the original receipt, preserving consumed FIFO allocations and transaction IDs.
 // Edit an adjustment in place, with an audit trail. Quantity corrections are
 // only permitted if FIFO history for every changed product is still reversible.
+// Correct an excessive cut without rewriting already posted sale allocations.
+// The quantity restored comes from the original adjustment, not a new count.
+function correctOvercut4311(D,b,now,newLot){
+ const fail=m=>{throw Error(m)},eps=1e-7,a=D.adjusts.find(x=>x.id===b.id);
+ if(!a||b.snapshot!==JSON.stringify(a))fail('ใบปรับสต๊อกเปลี่ยนแล้ว กรุณาเปิดใหม่');
+ if(!['count','broken','expired','lost'].includes(a.why))fail('รายการนี้ไม่ใช่ผลนับหรือของเสีย');
+ const reason=String(b.reason||'').trim();if(!reason||reason.length>300)fail('กรุณาระบุเหตุผลที่แก้ไข');
+ if(!Array.isArray(b.rows)||!b.rows.length||b.rows.length>100)fail('กรุณาเลือกจำนวนที่ตัดเกิน');
+ const P=JSON.parse(JSON.stringify(D.products)),L=JSON.parse(JSON.stringify(D.lots)),items=JSON.parse(JSON.stringify(a.items)),seen=new Set(),changes=[];
+ // Each returned quantity is taken from the end of the original FIFO cut.
+ // Keep the earliest units that were genuinely lost. Reuse the original lot
+ // if present; an expired/pruned lot can be recreated as a new correction lot.
+ for(const x of b.rows){
+  if(!Number.isInteger(x.line)||x.line<0||x.line>=items.length||seen.has(x.line)||typeof x.qty!=='number'||!Number.isFinite(x.qty)||x.qty<=0)fail('จำนวนคืนไม่ถูกต้อง');
+  seen.add(x.line);const l=items[x.line],p=P.find(z=>z.id===l.pid);
+  if(!p||p.min<0||p.parts?.length||!Number.isFinite(p.stock)||!Number.isFinite(l.delta)||l.delta>=0||x.qty> -l.delta+eps)fail('จำนวนคืนเกินจำนวนที่ตัดไว้ หรือสินค้าไม่นับสต๊อก');
+  if(typeof x.expectedStock!=='number'||Math.abs(x.expectedStock-p.stock)>eps)fail('สต๊อกเปลี่ยนจากเครื่องอื่น กรุณาเปิดใบใหม่');
+  const uses=l.lots||[];
+  if(!uses.length||uses.some(u=>!Number.isFinite(u.qty)||u.qty<=0||!Number.isFinite(u.unit)||u.unit<0)||Math.abs(uses.reduce((n,u)=>n+u.qty,0)+l.delta)>eps)fail('ต้นทุนล็อตเดิมไม่ครบ กรุณาตรวจสอบรายการก่อนคืน');
+  const currentLots=L.filter(z=>z.pid===p.id);
+  if(Math.abs(currentLots.reduce((n,z)=>n+z.qty,0)-Math.max(0,p.stock))>eps)fail('สต๊อกและล็อตปัจจุบันไม่ตรงกัน กรุณาโหลดใหม่');
+  const before=p.stock,qty=Math.min(x.qty,-l.delta);let remain=qty,negative=Math.min(qty,Math.max(0,-p.stock)),value=0;const restored=[];
+  for(let i=uses.length-1;i>=0&&remain>eps;i--){
+   const u=uses[i],n=Math.min(remain,u.qty);remain-=n;u.qty-=n;value+=n*u.unit;
+   // If the current stock is negative, this portion offsets already-booked
+   // unallocated consumption; only the positive balance becomes live stock.
+   const offset=Math.min(negative,n);negative-=offset;const available=n-offset;
+   if(available>eps){
+    const source=u.lot?L.find(z=>z.id===u.lot):null;
+    if(source&&source.pid===p.id&&Math.abs(source.unit-u.unit)<=eps&&source.qty+available<=source.qty0+eps)source.qty+=available;
+    else L.push({id:newLot(),pid:p.id,rid:a.id,t:now,qty0:available,qty:available,unit:u.unit});
+   }
+   restored.push({lot:u.lot||'',rid:u.rid||'',qty:n,unit:u.unit,offset});
+  }
+  if(remain>eps)fail('จำนวนล็อตเดิมไม่ครบ');
+  l.lots=uses.filter(u=>u.qty>eps);l.delta=Math.abs(l.delta+qty)<eps?0:l.delta+qty;
+  l.value=Math.round(-l.lots.reduce((n,u)=>n+u.qty*u.unit,0)*100)/100;
+  if(a.why==='count'&&Number.isFinite(l.before)){l.actual=l.before+l.delta;l.after=l.actual;}
+  p.stock=before+qty;if(Math.abs(p.stock)<eps)p.stock=0;
+  if(Math.abs(L.filter(z=>z.pid===p.id).reduce((n,z)=>n+z.qty,0)-Math.max(0,p.stock))>eps)fail('จำนวนคืนกับล็อตไม่ตรงกัน');
+  changes.push({pid:p.id,name:l.name,line:x.line,qty,before,after:p.stock,value:Math.round(value*100)/100,restored});
+ }
+ // Keep the original bill date, refund, cash and sales exactly as recorded.
+ // The loss total changes only by the corrected inventory cost.
+ const loss=Math.round((-items.reduce((n,l)=>n+l.value,0)-(+a.refund||0))*100)/100;
+ const updated={...a,items,loss,rev:(a.rev||0)+1,editedAt:now,edits:[...(a.edits||[]),{at:now,reason,before:{why:a.why,note:a.note,items:a.items,loss:a.loss,refund:a.refund},correction4311:changes}]};
+ if(JSON.stringify(updated).length>44000)fail('ประวัติแก้ไขมีขนาดเกินกำหนด');
+ D.products=P;D.lots=L;Object.assign(a,updated);return {id:a.id,changes,loss};
+}
+
 function editAdjust4310(D,b,now,newLot){
  const fail=m=>{throw new Error(m)},a=D.adjusts.find(x=>x.id===b.id),eps=1e-7;
  if(!a||JSON.stringify(a)!==b.snapshot)fail('รายการปรับสต็อกเปลี่ยนแล้ว กรุณาเปิดใหม่');
@@ -1384,7 +1434,7 @@ async function apiRaw(action,body,useCfg){
  if(action==='debtDetails40'&&j.ok)throw new Error('กรุณาอัปเดต Code.gs V4.0');
  if(!j.ok){const busy=j.busy438===true||/ระบบกำลังบันทึกจากเครื่องอื่น/.test(j.error||'');if(c.url&&!action&&!busy)noteFailure42();const err=new Error(j.error||'เกิดข้อผิดพลาด');err.busy=busy;err.uncertain=j.uncertain===true;throw err;}
  try{if(c.url){snapshot42=!action&&j.snapshot42?j.snapshot42:'';snapshotSource42=JSON.stringify([c.url||'',c.key||'']);}
- baseData={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days,splitPayment:j.splitPayment===true,posV3:j.posV3===true,v4310:j.v4310===true,v439:j.v439===true,v438:j.v438===true,checksAudit438:j.checksAudit438||[],v434:j.v434===true,v431:j.v431===true,tableCart432:j.tableCart432===true,v430:j.v430===true,v425:j.v425===true,tables:j.tables||[],tablePayments:j.tablePayments||[],v424:j.v424===true,v421:j.v421===true,v42:j.v42===true,v40:j.v40===true,v36:j.v36===true,v36Partial:j.v36Partial===true||j.v36===true};data=JSON.parse(JSON.stringify(baseData));if(c.url)LS.set('pos-cache',baseData);if(j.posV3){layout=j.layout||null;LS.set('pos-layout',layout);}
+ baseData={products:j.products,sales:j.sales,ledger:j.ledger||[],expenses:j.expenses||[],lots:j.lots,receipts:j.receipts||[],adjusts:j.adjusts||[],checks:j.checks||[],money:j.money||null,ytd:j.ytd||0,days:j.days,splitPayment:j.splitPayment===true,posV3:j.posV3===true,v4311:j.v4311===true,v4310:j.v4310===true,v439:j.v439===true,v438:j.v438===true,checksAudit438:j.checksAudit438||[],v434:j.v434===true,v431:j.v431===true,tableCart432:j.tableCart432===true,v430:j.v430===true,v425:j.v425===true,tables:j.tables||[],tablePayments:j.tablePayments||[],v424:j.v424===true,v421:j.v421===true,v42:j.v42===true,v40:j.v40===true,v36:j.v36===true,v36Partial:j.v36Partial===true||j.v36===true};data=JSON.parse(JSON.stringify(baseData));if(c.url)LS.set('pos-cache',baseData);if(j.posV3){layout=j.layout||null;LS.set('pos-layout',layout);}
  $('#demoBar').hidden=!!c.url;$('#demoReset').hidden=!!c.url||stab!=='data';
  applyOutbox();
  $('#sync').textContent=c.url?'● ออนไลน์ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'● โหมดทดลอง';obStatus();
@@ -2107,7 +2157,7 @@ function renderHome(){
  $('#homeDate').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function render(){
- $('#backend36').hidden=!cfg.url||data.v40===true;$('#backendVersion423').textContent=!cfg.url?'หลังบ้าน: โหมดทดลอง':data.v4310?'หลังบ้าน: V4.3.10 ✓':data.v439?'หลังบ้าน: V4.3.9 ✓':data.v438?'หลังบ้าน: V4.3.8 · อัปเดตเพื่อใช้การนับใหม่':data.v434?'หลังบ้าน: V4.3.4 · อัปเดตเพื่อใช้สถานะ':data.tableCart432?'หลังบ้าน: V4.3.1 · อัปเดต Code.gs':data.v431?'หลังบ้าน: V4.3.1 (รุ่นก่อน)':data.v430?'หลังบ้าน: V4.3.0 ✓':data.v425?'หลังบ้าน: V4.2.5 · อัปเดตเพื่อใช้รูป':data.v421?'หลังบ้าน: V4.2.1 · ต้องอัปเดต':'หลังบ้าน: ยังไม่ยืนยัน V4.2.4';mutationUI36();draftChanged();
+ $('#backend36').hidden=!cfg.url||data.v40===true;$('#backendVersion423').textContent=!cfg.url?'หลังบ้าน: โหมดทดลอง':data.v4311?'หลังบ้าน: V4.3.11 ✓':data.v4310?'หลังบ้าน: V4.3.10 ✓':data.v439?'หลังบ้าน: V4.3.9 ✓':data.v438?'หลังบ้าน: V4.3.8 · อัปเดตเพื่อใช้การนับใหม่':data.v434?'หลังบ้าน: V4.3.4 · อัปเดตเพื่อใช้สถานะ':data.tableCart432?'หลังบ้าน: V4.3.1 · อัปเดต Code.gs':data.v431?'หลังบ้าน: V4.3.1 (รุ่นก่อน)':data.v430?'หลังบ้าน: V4.3.0 ✓':data.v425?'หลังบ้าน: V4.2.5 · อัปเดตเพื่อใช้รูป':data.v421?'หลังบ้าน: V4.2.1 · ต้องอัปเดต':'หลังบ้าน: ยังไม่ยืนยัน V4.2.4';mutationUI36();draftChanged();
  anStatus();renderRecent();
  const low=data.products.filter(p=>!p.inactive&&!isNS(p)&&p.stock<=p.min).length;
  $('#lowBadge').hidden=!low;$('#lowBadge').textContent=low;
@@ -2263,12 +2313,12 @@ function showAdj(id){const r=(data.adjusts||[]).find(x=>x.id===id);if(!r)return;
  ${r.refund?`<div class="ln"><span>ได้เงินคืนจากร้านค้า</span><span class="num">−฿${fm(r.refund)}</span></div>`:''}</div>
  <div class="total"><span>${r.loss>0?'ขาดทุน':r.loss<0?'ได้เพิ่ม':'ไม่ขาดทุน'}</span><span class="num">฿${fm(Math.abs(r.loss))}</span></div>
  ${r.edits?.length?'<p class="hint">แก้ไขล่าสุด: '+esc(r.edits.at(-1).reason)+'</p>':''}
- <button type="button" id="ajEdit4310" style="width:100%;margin:8px 0">แก้ไขใบปรับสต๊อก</button><button class="go" id="slipOk">ปิด</button>`;$('#ajEdit4310').onclick=()=>openAdjustEdit4310(r);openSlip427()}
+ ${canCorrectOvercut4311(r)?'<button class="go" type="button" id="ajCorrect4311" style="width:100%;margin:8px 0">คืนจำนวนที่ตัดเกิน / นับผิด</button>':''}<button type="button" id="ajEdit4310" style="width:100%;margin:8px 0">แก้ไขใบปรับสต๊อก</button><button class="go" id="slipOk">ปิด</button>`;$('#ajEdit4310').onclick=()=>openAdjustEdit4310(r);if($('#ajCorrect4311'))$('#ajCorrect4311').onclick=()=>openOvercut4311(r);openSlip427()}
 function openAdjustEdit4310(r){
  if(cfg.url&&!data.v4310){toast('กรุณาอัปเดต Code.gs V4.3.10 ก่อนแก้ไข');return;}
  const snapshot=JSON.stringify(r),count=r.why==='count',waste=['broken','expired','lost'],rows=r.items.map(l=>({pid:l.pid,name:l.name,before:l.before,delta:l.delta}));let busy=false;
  const slip=$('#slip'),options=waste.includes(r.why)?waste:[r.why];
- slip.innerHTML='<h2>แก้ไขใบปรับสต๊อก</h2><p class="hint">'+esc(r.id)+' · '+esc(formatTime41(r.t))+'<br>ระบบแก้ใบเดิม ไม่บันทึกซ้ำ หากมีการเคลื่อนไหวสินค้าภายหลังจะไม่อนุญาตให้แก้จำนวน</p><label>ประเภท<select id="ajEditWhy4310">'+options.map(k=>'<option value="'+esc(k)+'" '+(k===r.why?'selected':'')+'>'+esc(AJN[k]||k)+'</option>').join('')+'</select></label><div id="ajEditRows4310"></div>'+(!count?'<label>เพิ่มสินค้า<select id="ajEditPick4310"><option value="">เลือกสินค้า</option></select></label>':'')+'<label>หมายเหตุ<input id="ajEditNote4310" maxlength="500" value="'+esc(r.note||'')+'"></label><label>เหตุผลที่แก้ไข (จำเป็น)<input id="ajEditReason4310" maxlength="300" placeholder="เช่น กรอกจำนวนผิด"></label><button class="go" id="ajEditSave4310" style="width:100%;margin-top:12px">บันทึกการแก้ไข</button><button id="ajEditBack4310" style="width:100%;margin-top:8px">กลับ</button><button id="slipOk" style="width:100%;margin-top:8px">ปิด</button>';
+ slip.innerHTML='<h2>แก้ไขใบปรับสต๊อก</h2><p class="hint">'+esc(r.id)+' · '+esc(formatTime41(r.t))+'<br>ระบบแก้ใบเดิม ไม่บันทึกซ้ำ หากตัดสต๊อกเกินและมีการขายแล้ว ให้ใช้ปุ่มคืนจำนวนที่ตัดเกิน</p><label>ประเภท<select id="ajEditWhy4310">'+options.map(k=>'<option value="'+esc(k)+'" '+(k===r.why?'selected':'')+'>'+esc(AJN[k]||k)+'</option>').join('')+'</select></label><div id="ajEditRows4310"></div>'+(!count?'<label>เพิ่มสินค้า<select id="ajEditPick4310"><option value="">เลือกสินค้า</option></select></label>':'')+'<label>หมายเหตุ<input id="ajEditNote4310" maxlength="500" value="'+esc(r.note||'')+'"></label><label>เหตุผลที่แก้ไข (จำเป็น)<input id="ajEditReason4310" maxlength="300" placeholder="เช่น กรอกจำนวนผิด"></label><button class="go" id="ajEditSave4310" style="width:100%;margin-top:12px">บันทึกการแก้ไข</button><button id="ajEditBack4310" style="width:100%;margin-top:8px">กลับ</button><button id="slipOk" style="width:100%;margin-top:8px">ปิด</button>';
  const paint=()=>{ $('#ajEditRows4310').innerHTML=rows.map((l,i)=>'<div class="receipt" style="margin:8px 0;padding:12px"><b>'+esc(l.name)+'</b><p class="hint">'+(count?'ยอดก่อนนับ '+fm(l.before):'จำนวนที่ตัดออก')+'</p><div style="display:flex;gap:8px;align-items:center"><input type="number" step="any" min="0" inputmode="decimal" aria-label="'+(count?'จำนวนที่นับจริง':'จำนวนที่ตัด')+'" data-ajeditqty4310="'+i+'" value="'+esc(count?(Number.isFinite(l.before)?l.before+l.delta:''):Math.abs(l.delta))+'" style="min-width:0;flex:1">'+(!count?'<button data-ajeditdel4310="'+i+'">เอาออก</button>':'')+'</div></div>').join('')||'<p class="hint">ไม่มีสินค้า (คืนรายการเดิมทั้งหมดเมื่อบันทึก)</p>';
  if(!count){const ps=prods().filter(p=>!isNS(p)&&!isSet(p)&&!productArchived438(p)&&!rows.some(x=>x.pid===p.id));const cats=[...new Set(ps.map(p=>p.cat||'อื่นๆ'))];$('#ajEditPick4310').innerHTML='<option value="">เลือกสินค้า</option>'+cats.map(c=>'<optgroup label="'+esc(c)+'">'+ps.filter(p=>(p.cat||'อื่นๆ')===c).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</optgroup>').join('');}};
  paint();
@@ -2281,9 +2331,23 @@ function openAdjustEdit4310(r){
  };
  openSlip427();
 }
+function canCorrectOvercut4311(r){return ['count','broken','expired','lost'].includes(r.why)&&(r.items||[]).some(l=>l.delta<0);}
+function openOvercut4311(r){
+ if(cfg.url&&!data.v4311){toast('กรุณาอัปเดต Code.gs V4.3.11 ก่อน');return;}
+ const snapshot=JSON.stringify(r),rows=r.items.map((l,line)=>({line,l,p:byId(l.pid),qty:0})).filter(x=>x.l.delta<0),slip=$('#slip');let busy=false;
+ // Keep the snapshot of the current stock so a later sale cannot silently
+ // change the preview; the server validates the same value under its lock.
+ for(const x of rows)x.expectedStock=x.p?.stock;
+ slip.innerHTML='<h2>คืนจำนวนที่ตัดเกิน</h2><p class="hint">'+esc(r.id)+' · '+esc(formatTime41(r.t))+'<br>กรอกเฉพาะจำนวนที่ตัดเกิน ไม่ใช่ยอดที่นับได้ทั้งหมด ระบบจะเพิ่มจำนวนนี้เข้าสต๊อกปัจจุบัน และลดมูลค่าของเสียในใบเดิม โดยไม่เปลี่ยนบิลขายหรือเงินร้าน</p><div id="overcutRows4311">'+rows.map((x,i)=>'<div class="receipt" style="padding:12px;margin:8px 0"><b>'+esc(x.l.name)+'</b><p class="hint">ตัดไว้ '+fm(-x.l.delta)+' ชิ้น · สต๊อกปัจจุบัน '+fm(x.expectedStock)+'</p><label>จำนวนที่ต้องคืน<input type="number" min="0" max="'+esc(-x.l.delta)+'" step="any" inputmode="decimal" data-overcut4311="'+i+'" value="0" '+(!x.p?'disabled':'')+'></label><div class="hint" data-overcut-preview4311="'+i+'">หลังแก้ไข: '+fm(x.expectedStock)+' ชิ้น</div></div>').join('')+'</div><p class="hint" style="color:var(--bad)">ตรวจสอบสต๊อกจริงก่อนยืนยัน โดยเฉพาะถ้าเคยปรับยอดซ้ำหลังใบนี้</p><label>เหตุผลที่แก้ไข<input id="overcutReason4311" maxlength="300" placeholder="เช่น นับผิด ตัดเกิน"></label><button class="go" id="overcutSave4311" style="width:100%;margin-top:12px">ยืนยันคืนสต๊อก</button><button id="overcutBack4311" style="width:100%;margin-top:8px">กลับ</button><button id="slipOk" style="width:100%;margin-top:8px">ปิด</button>';
+ $('#overcutRows4311').oninput=e=>{const i=e.target.dataset.overcut4311;if(i==null)return;const x=rows[+i];x.qty=e.target.value===''?0:Number(e.target.value);const valid=Number.isFinite(x.qty)&&x.qty>=0&&x.qty<=-x.l.delta;const el=$('[data-overcut-preview4311="'+i+'"]');el.textContent=valid?'หลังแก้ไข: '+fm(x.expectedStock+x.qty)+' ชิ้น':'จำนวนคืนไม่ถูกต้อง';};
+ $('#overcutBack4311').onclick=()=>{if(!busy)showAdj(r.id);};
+ $('#overcutSave4311').onclick=async()=>{if(busy)return;const reason=$('#overcutReason4311').value.trim();if(!reason){toast('กรุณาใส่เหตุผลที่แก้ไข');return;}if(rows.some(x=>!Number.isFinite(x.qty)||x.qty<0||x.qty> -x.l.delta)){toast('จำนวนคืนไม่ถูกต้อง');return;}const selected=rows.filter(x=>x.qty>0);if(!selected.length){toast('กรอกจำนวนที่ต้องคืนอย่างน้อย 1 รายการ');return;}if(!confirm('ยืนยันคืนสต๊อกตามรายการนี้?\n'+selected.map(x=>x.l.name+' +'+fm(x.qty)+' → '+fm(x.expectedStock+x.qty)).join('\n')+'\nตรวจสอบว่าจำนวนหลังแก้ไขตรงกับของจริงแล้ว'))return;
+ busy=true;$('#overcutSave4311').disabled=true;try{const res=await save('correctOvercut4311',{id:r.id,snapshot,reason,rows:selected.map(x=>({line:x.line,qty:x.qty,expectedStock:x.expectedStock}))},'คืนจำนวนที่ตัดเกินแล้ว');if(res?.id)showAdj(res.id);}catch(e){if(!e.shown)toast(e.message);}finally{busy=false;if($('#overcutSave4311'))$('#overcutSave4311').disabled=false;}
+ };openSlip427();
+}
 function renderAjh(){if(!data.lots){$('#ajh').hidden=true;$('#ajOpen').hidden=true;return}$('#ajh').hidden=false;$('#ajOpen').hidden=false;
  const rs=[...(data.adjusts||[])].filter(r=>!sdp||(r.items||[]).some(l=>deptOf(byId(l.pid))===sdp)).sort((a,b)=>b.t-a.t);
- $('#ajh').innerHTML='<h2 style="margin:0 0 8px;font-size:20px">ประวัติตรวจนับ / ตัดของเสีย</h2>'+(rs.length?rs.map(r=>`<div class="er"><span><b class="num">${esc(r.id)}</b> <small class="hint">${esc(AJN[r.why]||'')} · ${new Date(r.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</small><br><small class="hint">${esc(r.items.map(l=>l.name+' '+(l.delta>0?'+':'−')+Math.abs(l.delta)).join(', '))}</small></span><span class="num" style="color:${r.loss>0?'var(--bad)':'var(--ok)'}">${r.loss>0?'−':'+'}฿${fm(Math.abs(r.loss))}</span><span class="rowb"><button data-ajo="${esc(r.id)}">ดู</button><button data-ajedit4310="${esc(r.id)}">แก้ไข</button></span></div>`).join(''):'<p class="empty">ยังไม่มีรายการ</p>')}
+ $('#ajh').innerHTML='<h2 style="margin:0 0 8px;font-size:20px">ประวัติตรวจนับ / ตัดของเสีย</h2>'+(rs.length?rs.map(r=>`<div class="er"><span><b class="num">${esc(r.id)}</b> <small class="hint">${esc(AJN[r.why]||'')} · ${new Date(r.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</small><br><small class="hint">${esc(r.items.map(l=>l.name+' '+(l.delta>0?'+':'−')+Math.abs(l.delta)).join(', '))}</small></span><span class="num" style="color:${r.loss>0?'var(--bad)':'var(--ok)'}">${r.loss>0?'−':'+'}฿${fm(Math.abs(r.loss))}</span><span class="rowb"><button data-ajo="${esc(r.id)}">ดู</button><button data-ajedit4310="${esc(r.id)}">แก้ไข</button>${canCorrectOvercut4311(r)?'<button data-overcutopen4311="'+esc(r.id)+'">คืนที่ตัดเกิน</button>':''}</span></div>`).join(''):'<p class="empty">ยังไม่มีรายการ</p>')}
 $('#ajOpen').addEventListener('click',()=>{aj=[];ajWhy='broken';$('#ajRefund').value='';$('#ajNote').value='';
  $('#rvList').innerHTML=prods().filter(p=>!isNS(p)).map(p=>`<option value="${esc(p.name)}">`).join('');ajRender();$('#ajBox').hidden=false});
 $('#ajClose').addEventListener('click',()=>{$('#ajBox').hidden=true});
@@ -2327,7 +2391,7 @@ $('#countHistory439').onclick=async()=>{if(cfg.url&&!data.v439){toast('กรุ
 $('#countHistClose439').onclick=()=>$('#countHistBox439').hidden=true;
 $('#countHistRows439').onclick=e=>{const b=e.target.closest('[data-countadjust439]');if(!b)return;const r=countRecords439.find(x=>x.id===b.dataset.countadjust439);if(!r)return;const rows=r.items.filter(x=>x.delta);if(rows.some(x=>!byId(x.pid)||byId(x.pid).stock!==x.expected)||Date.now()-r.t>3600000){toast('สต๊อกเปลี่ยนหรือผลนับเกิน 1 ชั่วโมงแล้ว กรุณาตรวจนับใหม่ก่อนปรับยอด');return;}if(!confirm('ต้องการปรับสต๊อกจริงหรือไม่? หากเป็นการขายที่ลืมคีย์ ให้บันทึกบิลขายก่อน ไม่ควรปรับเป็นของเสีย'))return;ajWhy='count';aj=rows.map(x=>({id:x.pid,expected:x.expected,v:x.actual}));$('#ajNote').value='ปรับตามผลนับ '+r.id;$('#ajRefund').value='';$('#countHistBox439').hidden=true;ajRender();$('#ajBox').hidden=false;};
 
-$('#ajh').addEventListener('click',e=>{const edit=e.target.closest('[data-ajedit4310]');if(edit){const r=data.adjusts.find(x=>x.id===edit.dataset.ajedit4310);if(r)openAdjustEdit4310(r);return;}const v=e.target.closest('[data-ajo]');if(v)showAdj(v.dataset.ajo)});
+$('#ajh').addEventListener('click',e=>{const cor=e.target.closest('[data-overcutopen4311]');if(cor){const r=data.adjusts.find(x=>x.id===cor.dataset.overcutopen4311);if(r)openOvercut4311(r);return;}const edit=e.target.closest('[data-ajedit4310]');if(edit){const r=data.adjusts.find(x=>x.id===edit.dataset.ajedit4310);if(r)openAdjustEdit4310(r);return;}const v=e.target.closest('[data-ajo]');if(v)showAdj(v.dataset.ajo)});
 $('#drForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,amt=+f.amt.value;if(!(amt>0))return;
  const expense={date:dkey(Date.now()),desc:'ถอนเงินเจ้าของ',amt,cat:'ถอนเงินเจ้าของ',from:f.from.value,pid:'',qty:0,note:f.note.value.trim()};
  try{await save('addExpense',{expense},`บันทึกถอนเงิน ฿${fm(amt)} แล้ว`);f.reset()}catch(x){}});
@@ -2634,6 +2698,7 @@ function demoApi(action,b){
     const previousStock=p.stock;p.stock+=dl;if(b.why==='count'&&previousStock<=0&&dl>0)reopenRestocked438(p);val+=value;return {pid:p.id,name:p.name,delta:dl,value:Math.round(value*100)/100,lots,...(b.why==='count'?{before:x.expected,actual:x.actual,after:p.stock}:{})}});
    const refund=b.why==='return'?+b.refund||0:0;
    D.adjusts.push({id,t:now,why:b.why,items:its,refund,loss:Math.round((-val-refund)*100)/100,note:b.note||''});result={id}}
+  else if(action==='correctOvercut4311'){result=correctOvercut4311(D,b,Date.now(),()=> 'l_'+uid());}
   else if(action==='editAdjust4310'){const a=editAdjust4310(D,b,Date.now(),()=> 'l_'+uid());result={id:a.id};}
   else if(action==='editReceipt424'){const o=editReceipt424(D,b,()=> 'l_'+uid());result={id:o.receipt.id};}
   else if(action==='editReceiptDiscount421'){const o=correctReceipt421(D,b);result={id:o.receipt.id};}
@@ -2654,7 +2719,7 @@ function demoApi(action,b){
  }catch(e){return {ok:false,error:e.message}}
  LS.set('pos-demo',D);
  const yr=new Date().getFullYear(),savedData=data;let demoMoney;try{data={...D,money:null,tablePayments:tablePayments425(D.tables)};demoMoney={cash:moneyBal('cash'),bank:moneyBal('bank'),personal:personalMoney()};}finally{data=savedData;}
- return {ok:true,v4310:true,v439:true,v438:true,v434:true,v431:true,tableCart432:true,v430:true,v425:true,v424:true,v421:true,v42:true,v40:true,v36:true,splitPayment:true,posV3:true,layout:D.layout||null,result,money:demoMoney,checks:D.checks||[],checksAudit438:D.checksAudit438||[],products:D.products,tables:D.tables.filter(o=>o.kind==='seat'&&!o.inactive||o.state==='open'),tablePayments:tablePayments425(D.tables),lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
+ return {ok:true,v4311:true,v4310:true,v439:true,v438:true,v434:true,v431:true,tableCart432:true,v430:true,v425:true,v424:true,v421:true,v42:true,v40:true,v36:true,splitPayment:true,posV3:true,layout:D.layout||null,result,money:demoMoney,checks:D.checks||[],checksAudit438:D.checksAudit438||[],products:D.products,tables:D.tables.filter(o=>o.kind==='seat'&&!o.inactive||o.state==='open'),tablePayments:tablePayments425(D.tables),lots:D.lots,receipts:D.receipts.filter(r=>Date.now()-r.t<71*864e5),adjusts:D.adjusts.filter(r=>Date.now()-r.t<71*864e5),sales:D.sales.filter(s=>Date.now()-s.t<70*864e5),ledger:D.ledger,expenses:D.expenses.filter(e=>Date.now()-e.t<71*864e5),ytd:D.sales.filter(s=>!s.void&&new Date(s.t).getFullYear()===yr).reduce((a,s)=>a+s.total,0),days:70};
 }
 $('#resetDemo').addEventListener('click',e=>{if(!queueReady||saving||refreshing||checkingOut||OUTBOX.length){toast('ระบบกำลังทำงานหรือคิวไม่ว่าง');return}const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';return}
  LS.set('pos-demo',demoSeed());for(const k of ['pos-inv','pos-draw','pos-capadd','pos-close'])LS.set(k,k==='pos-close'?{}:[]);LS.set('pos-bank0',null);$('#capIn').value='';cart=[];draftChanged();delete b.dataset.sure;b.textContent='ล้างข้อมูลทดลอง';refresh(true);toast('เริ่มข้อมูลทดลองใหม่แล้ว')});
